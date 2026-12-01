@@ -1,14 +1,14 @@
 """
 Analisis tes Mathematical Literacy (4 soal uraian, kisi-kisi dari dosen) untuk uji efektivitas aplikasi.
 
-Jawaban uraian dinilai MANUAL oleh peneliti dengan rubrik (docs/instrumen-cetak-literasi/2-Rubrik-...pdf),
+Jawaban uraian dinilai MANUAL oleh peneliti dengan rubrik (docs/instrumen-cetak-literasi/3-Rubrik-...pdf),
 lalu skor tiap soal (0-6) diketik ke CSV dengan format templat_skor_literasi.csv:
 
     nama,kelompok,jenis,s1,s2,s3,s4
     8A-01,Belajar dengan aplikasi,pretest,2,1,3,0
 
   nama      : kode siswa (jangan nama asli)
-  kelompok  : "Belajar dengan aplikasi" atau "Diajar langsung"
+  kelompok  : "Belajar dengan aplikasi" atau "Tanpa aplikasi (RMT)"
   jenis     : pretest atau posttest
   s1..s4    : skor soal 1 (Reasoning), 2 (Formulating), 3 (Employing), 4 (Interpreting & Evaluating), masing-masing 0-6
 
@@ -23,7 +23,21 @@ import csv
 import os
 import sys
 
-from analisis import KELOMPOK_UJI, cetak_tabel, fmt, kategori_n_gain, n_gain, rata, svg_batang
+from analisis import KELOMPOK_UJI, cetak_tabel, fmt, rata, svg_batang
+
+
+def n_gain(pre, post):
+    """N-gain Hake dalam persen skor: (post - pre) / (100 - pre)."""
+    if pre is None or post is None or pre >= 100:
+        return None  # tidak terdefinisi jika pre-test sudah 100
+    return (post - pre) / (100 - pre)
+
+
+def kategori_n_gain(g):
+    """Kategori Hake: >= 0,7 tinggi, 0,3-0,7 sedang, < 0,3 rendah."""
+    if g is None:
+        return "-"
+    return "tinggi" if g >= 0.7 else "sedang" if g >= 0.3 else "rendah"
 
 INDIKATOR_ML = ["Mathematical Reasoning", "Formulating", "Employing", "Interpreting & Evaluating"]
 SKOR_MAKS = 6  # per soal; total 24

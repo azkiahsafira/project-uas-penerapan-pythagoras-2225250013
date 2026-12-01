@@ -23,7 +23,24 @@ import os
 import sys
 from html import escape
 
-from analisis import KELOMPOK_UJI, baca_csv
+from analisis import KELOMPOK_UJI, ambil
+
+
+def baca_csv(path):
+    """Baris pre-test/post-test (beserta jawaban uraian) dari ekspor tabel `hasil` Supabase atau menu Tes."""
+    with open(path, encoding="utf-8-sig", newline="") as f:
+        baris_baris = list(csv.DictReader(f))
+    data = []
+    for b in baris_baris:
+        if ambil(b, "jenis") not in ("pretest", "posttest"):
+            continue
+        try:
+            jawaban = json.loads(ambil(b, "jawaban") or "{}")
+        except json.JSONDecodeError:
+            jawaban = {}
+        data.append({"jenis": ambil(b, "jenis"), "nama": (ambil(b, "nama") or "").strip(), "kelompok": ambil(b, "kelompok") or "",
+                     "selesai": ambil(b, "selesai", "waktu_selesai") or "", "jawaban": jawaban})
+    return data
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KISI = os.path.join(AKAR, "scripts", "kisi-literasi.json")

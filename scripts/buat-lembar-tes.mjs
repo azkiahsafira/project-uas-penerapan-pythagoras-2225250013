@@ -64,7 +64,7 @@ function lembarHarian(pertemuan) {
       <div>Kelas: 8</div>
       <div>Sekolah: </div>
       <div>Tanggal: </div>
-      <div style="grid-column: 1 / -1">Kelompok:<span class="kotak"></span>Belajar dengan aplikasi PELITA<span class="kotak"></span>Belajar tanpa aplikasi</div>
+      <div style="grid-column: 1 / -1">Kelompok:<span class="kotak"></span>RMT dengan aplikasi PELITA<span class="kotak"></span>RMT tanpa aplikasi</div>
     </div>
   </div>
   <div class="petunjuk"><strong>Petunjuk</strong>

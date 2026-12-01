@@ -40,7 +40,7 @@ Latihan Soal Pertemuan 2 berjenjang seperti "Latihan Berjenjang" di PDF: soal 1�
 (segitiga diputar), soal 7 dst. **soal cerita**. Contoh soal di Kalkulator = Contoh 1–3 PDF (panjang tangga 3–4–5,
 tinggi layang-layang 20–21–29, jarak terpendek 15–20–25) + diagonal layar.
 
-Siswa yang diajar langsung mengerjakan [lembar latihan Pertemuan 2](docs/latihan-cetak) dengan jenjang & konteks yang sama
+Siswa RMT tanpa aplikasi mengerjakan [lembar latihan Pertemuan 2](docs/latihan-cetak) dengan jenjang & konteks yang sama
 (4 angka langsung, 4 dengan gambar diputar, 4 soal cerita), angka baru yang tidak ada di materi PDF maupun pre/post-test.
 
 ## 5. Aturan menulis soal
@@ -60,7 +60,7 @@ Siswa yang diajar langsung mengerjakan [lembar latihan Pertemuan 2](docs/latihan
 Target: ≥ 10 soal per tingkat. Soal tingkat 3 di aplikasi dibuat acak dari tripel × konteks ([src/Latihan.jsx](src/Latihan.jsx)).
 
 ## 7. Instrumen penelitian
-- **Pre-test & post-test**: 10 butir paralel per indikator ([src/tes.js](src/tes.js)); versi cetak di [docs/instrumen-cetak](docs/instrumen-cetak).
+- **Pre-test & post-test Mathematical Literacy**: 4 soal uraian (sama untuk pre & post), dinilai dengan rubrik ([src/data/soal-literasi.json](src/data/soal-literasi.json)); versi cetak di [docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi).
 - **Kuesioner Harian Cognitive Load** (lembar dosen): 10 butir usaha mental skala Paas 1–9 (EL 3, IL 3, GL 4), diisi di akhir Pertemuan 1 dan Pertemuan 2.
 - Kunci jawaban harus sama di `src/tes.js`, `analisis/analisis.py`, dan lembar kunci cetak.
 

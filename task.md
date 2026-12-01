@@ -45,7 +45,7 @@ Tanda: `[x]` selesai · `[ ]` belum · 🔁 = perlu disesuaikan dengan revisi do
 - [x] Animasi & hiasan **dipertahankan apa adanya** (keputusan pengembang); tetap disembunyikan saat tes
 
 - [x] Tes Mathematical Literacy (4 soal uraian, kisi-kisi dosen) disiapkan di aplikasi, cetak, & analisis
-- [x] Tes Mathematical Literacy **dinyalakan** sebagai pre-test & post-test (`VITE_TES_LITERASI=1`, 11 November 2026)
+- [x] Tes Mathematical Literacy menjadi satu-satunya pre-test & post-test (tes 10 soal versi awal dihapus)
 
 ## D. Implementation
 - [ ] Uji coba di 2–3 HP Android (murah & menengah)
@@ -53,8 +53,8 @@ Tanda: `[x]` selesai · `[ ]` belum · 🔁 = perlu disesuaikan dengan revisi do
 - [ ] Pertemuan 2: Sesi 3, Latihan Soal (min. 5 soal), Kuesioner Pertemuan 2, post-test
 
 ## E. Evaluation
-- [ ] Analisis N-gain, cognitive load P1 & P2, **literasi matematis per proses** (script siap: `analisis.py` bagian 3b–3c), jumlah petunjuk, identifikasi sisi miring
-- [ ] Bandingkan kelompok aplikasi vs diajar langsung
+- [ ] Analisis skor & N-gain Mathematical Literacy (`analisis_literasi.py`), cognitive load P1 & P2 (`analisis.py`), jejak belajar
+- [ ] Bandingkan siswa RMT + aplikasi vs siswa RMT tanpa aplikasi
 - [ ] Revisi aplikasi berdasarkan temuan; laporan ADDIE
 
 ## F. Wawancara kebutuhan Android (AI → pengembang)

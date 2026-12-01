@@ -42,11 +42,12 @@ Sebelum menyelesaikan pekerjaan: **`npm run lint` dan `npm run build` harus lolo
 - Menghapus data di Supabase hanya atas permintaan eksplisit pemilik proyek.
 
 ## 6. Struktur penting
-- `src/data/soal-literasi.json` — soal tes Mathematical Literacy (pre/post-test aktif); `src/tes.js` — Kuesioner Harian Cognitive Load (10 butir, skala 1–9, akhir Pertemuan 1 & 2; jenis `beban1`/`beban2`) dan tes 10 soal cadangan.
+- `src/data/soal-literasi.json` — soal pre/post-test Mathematical Literacy (sama dengan lembar cetak); `src/tes.js` — Kuesioner Harian Cognitive Load (10 butir, skala 1–9, akhir Pertemuan 1 & 2; jenis `beban1`/`beban2`).
 - `src/materi.js` — isi 3 sesi materi + fase & langkah RMT tiap langkah (sumber LKPD & modul ajar).
 - `src/alur.js` — urutan 2 pertemuan (P1: pre-test, Sesi 1–2, kuesioner 1; P2: Sesi 3, latihan ≥5, kuesioner 2, post-test).
 - `src/penyimpanan.js` — antrean offline & pengiriman data.
-- `analisis/analisis.py` — kunci jawaban harus **sama** dengan `src/tes.js` (dan nanti `backend/penilaian.py`).
+- `analisis/analisis.py` (kuesioner & jejak belajar) dan `analisis/analisis_literasi.py` (skor rubrik pre/post-test).
+- Bahan cetak dibuat dari isi aplikasi (`scripts/`), jadi setelah mengubah materi/soal/kuesioner, buat ulang PDF-nya.
 - `public/sw.js` — service worker; naikkan `VERSI` bila strategi cache berubah.
 
 ## 7. Alur kerja

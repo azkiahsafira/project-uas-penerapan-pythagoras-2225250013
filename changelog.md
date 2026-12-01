@@ -2,6 +2,21 @@
 
 Format: tanggal · versi · perubahan utama. Rincian lengkap ada di riwayat commit GitHub.
 
+## [3.3] · 1 Desember 2026 — Revisi dosen: uji coba 2 siswa (RMT tanpa aplikasi vs RMT + aplikasi)
+- Desain uji coba dituliskan di README, modul ajar, dan analisis: 2 siswa, 2 pertemuan; siswa 1 belajar dengan pendekatan
+  RMT tanpa aplikasi (PDF dicetak), siswa 2 dengan pendekatan RMT dan bantuan aplikasi; keduanya pre-test & post-test
+  Mathematical Literacy dan Kuesioner Cognitive Load di akhir setiap pertemuan. Tabel padanan kegiatan aplikasi ↔ PDF.
+- **Tes 10 soal versi awal dihapus** dari aplikasi, backend, analisis, dan dokumen: satu-satunya pre-test & post-test adalah
+  tes Mathematical Literacy (4 soal uraian, dinilai dengan rubrik). Sakelar `VITE_TES_LITERASI` tidak diperlukan lagi.
+  Rekap peneliti `/api/peneliti/rekap` kini menampilkan status pre/post-test dan EL/IL/GL per pertemuan.
+- Lembar cetak tes: **1-Pre-test** dan **2-Post-test Mathematical Literacy** (kode siswa, pilihan kelompok) dan
+  **3-Rubrik** dengan tabel rekap skor pre/post & N-gain kedua siswa. Lembar uji coba instrumen kelas IX dihapus.
+- LKPD Sesi 1 diawali **Cek Prasyarat** (2 kuadrat + 2 akar, siap bila benar ≥ 3), sama dengan aplikasi; kuncinya di Kunci LKPD.
+- `analisis.py` kini khusus Kuesioner Harian (EL/IL/GL P1, P2, perubahan, rata-rata, grafik per pertemuan) + jejak belajar;
+  skor tes diolah `analisis_literasi.py`. Label kelompok kertas: "Tanpa aplikasi (RMT)".
+- Lembar validasi ahli, gambar tampilan README, dan dokumen disesuaikan; `render.yaml` (tidak dipakai) dihapus.
+  Bukti percakapan AI diperbarui (336 pesan mahasiswa, 995 jawaban AI). Versi cache PWA `pythagoras-v17`.
+
 ## [3.2] · 25 November 2026 — Instrumen dosen: Kuesioner Harian Cognitive Load, penelitian 2 pertemuan
 - **Kuesioner Harian Cognitive Load** sesuai lembar blanko dosen menggantikan kuesioner Leppink 0–10: 10 butir usaha mental
   ("Seberapa besar usaha berpikir yang kamu keluarkan untuk … hari ini?"), skala Paas **1–9**, butir 1–3 extraneous,

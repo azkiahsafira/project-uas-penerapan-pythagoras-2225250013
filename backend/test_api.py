@@ -11,7 +11,7 @@ import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
 
 from backend import main  # noqa: E402
-from backend.penilaian import nilai_harian, nilai_tes  # noqa: E402
+from backend.penilaian import nilai_harian  # noqa: E402
 from backend.sesi import buat_token, periksa_token  # noqa: E402
 
 klien = TestClient(main.app)
@@ -30,12 +30,6 @@ def masuk(kode="8A-01"):
 
 
 # --- penilaian -------------------------------------------------------------
-def test_nilai_tes_teks_angka_dan_huruf():
-    jawaban = {"0": "Sisi yang berhadapan dengan sudut siku-siku", "1": "81", "2": "11,0", "3": "A", "4": "15",
-               "5": "0", "6": "B", "7": "13", "8": "pilihan salah", "9": ""}
-    assert nilai_tes("pretest", jawaban) == {"benar": 7, "total": 10, "skor": 70}
-
-
 def test_nilai_harian_rata_rata():
     jawaban = {"b1": 2, "b2": 2, "b3": 2, "b4": 5, "b5": 5, "b6": 5, "b7": 8, "b8": 8, "b9": 8, "b10": 8}
     assert nilai_harian(jawaban) == {"EL": 2.0, "IL": 5.0, "GL": 8.0}
@@ -84,15 +78,14 @@ def test_tanpa_token_ditolak():
     assert klien.get("/api/saya", headers={"Authorization": "Bearer palsu.palsu"}).status_code == 401
 
 
-def test_hasil_dinilai_di_server_tanpa_nama():
+def test_hasil_tersimpan_tanpa_nama():
     kepala = masuk()
-    jawaban = {str(i): "salah" for i in range(10)}
-    jawaban.update({"1": "64", "2": "14"})
+    jawaban = {"0": "c = 260 cm", "1": "", "2": "", "3": "", "_instrumen": "literasi"}
     r = klien.post("/api/hasil", headers=kepala, json={
         "id": "h1", "jenis": "posttest", "mulai": "2026-11-17T01:00:00Z", "selesai": "2026-11-17T01:15:00Z", "jawaban": jawaban})
     assert r.json() == {"tersimpan": True, "baru": True}
     baris = main.db.semua("hasil")[0]
-    assert (baris["skor"], baris["benar"], baris["durasi_detik"]) == (20, 2, 900)
+    assert baris["durasi_detik"] == 900 and baris["skor"] is None
     assert baris["nama"] == "8A-01" and baris["sekolah"] == "-"
 
 
@@ -125,7 +118,7 @@ def test_aktivitas_prasyarat_refleksi_dan_petunjuk():
 def test_tes_hanya_sekali_per_kode():
     kepala = masuk()
     isi = {"id": "pre-1", "jenis": "pretest", "mulai": "2026-11-10T01:00:00Z", "selesai": "2026-11-10T01:10:00Z",
-           "jawaban": {str(i): "x" for i in range(10)}}
+           "jawaban": {"0": "x", "_instrumen": "literasi"}}
     assert klien.post("/api/hasil", headers=kepala, json=isi).status_code == 200
     # kiriman ulang yang sama (internet putus-sambung) tetap diterima, tidak dobel
     assert klien.post("/api/hasil", headers=kepala, json=isi).json() == {"tersimpan": True, "baru": False}
@@ -150,17 +143,17 @@ def test_soal_latihan_berjenjang():
     assert len(soal) == 4 and all("cerita" in s and s["dicari"] in ("b", "c") for s in soal)
 
 
-def test_rekap_peneliti_dan_ngain():
+def test_rekap_peneliti_status_tes_dan_kuesioner():
     kepala = masuk()
-    for jenis, benar in (("pretest", ["1", "2"]), ("posttest", ["1", "2", "4", "5", "7"])):
-        jawaban = {str(i): "x" for i in range(10)}
-        kunci = {"pretest": {"1": "81", "2": "11"}, "posttest": {"1": "64", "2": "14", "4": "20", "5": "24", "7": "17"}}[jenis]
-        jawaban.update({k: kunci[k] for k in benar})
-        klien.post("/api/hasil", headers=kepala, json={"id": jenis, "jenis": jenis, "mulai": "2026-11-10T01:00:00Z",
-                                                       "selesai": "2026-11-10T01:10:00Z", "jawaban": jawaban})
+    klien.post("/api/hasil", headers=kepala, json={"id": "pre", "jenis": "pretest", "mulai": "2026-11-10T01:00:00Z",
+                                                   "selesai": "2026-11-10T01:10:00Z", "jawaban": {"0": "x", "_instrumen": "literasi"}})
+    jawaban = {"b1": 2, "b2": 2, "b3": 2, "b4": 5, "b5": 5, "b6": 5, "b7": 8, "b8": 8, "b9": 8, "b10": 8}
+    klien.post("/api/hasil", headers=kepala, json={"id": "k1", "jenis": "beban1", "mulai": "2026-11-10T02:00:00Z",
+                                                   "selesai": "2026-11-10T02:05:00Z", "jawaban": jawaban})
     assert klien.get("/api/peneliti/rekap").status_code == 403
     data = klien.get("/api/peneliti/rekap", headers={"X-Kunci-Peneliti": main.KUNCI_PENELITI}).json()["siswa"][0]
-    assert (data["pretest"], data["posttest"], data["n_gain"]) == (20, 50, 0.38)
+    assert (data["pretest"], data["posttest"], data["beban2"]) == (True, False, None)
+    assert data["beban1"] == {"EL": 2.0, "IL": 5.0, "GL": 8.0}
 
 
 def test_kuesioner_harian_tersimpan_dan_hanya_sekali_per_pertemuan():

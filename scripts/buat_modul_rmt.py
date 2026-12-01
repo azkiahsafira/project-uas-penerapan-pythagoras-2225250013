@@ -142,6 +142,10 @@ def kotak_cek(cek):
     return f'<div class="tanya"><b>Pertanyaan:</b> {escape(cek["tanya"])}<div class="jawab"></div></div>'
 
 
+# Cek prasyarat versi cetak (soal di aplikasi diacak dari kumpulan angka yang sama, src/bantuan.js)
+PRASYARAT = [("6² = …", "36"), ("12² = …", "144"), ("√49 = …", "7"), ("√169 = …", "13")]
+
+
 def pertemuan(sesi):
     """Sesi 1 & 2 di Pertemuan 1, Sesi 3 di Pertemuan 2 (sama dengan alur aplikasi, src/alur.js)."""
     return 1 if sesi["id"] <= 2 else 2
@@ -156,6 +160,11 @@ def lkpd(sesi):
            f'<p><b>💡 Mengapa penting:</b> {escape(sesi["makna"])}</p>'
            '<p class="kecil">Petunjuk: kerjakan berurutan. Bagian Fase I melatih cara berpikir, Fase II membangun konsep, '
            'Fase III berlatih. Tulis langkah dan alasanmu, bukan hanya jawabannya.</p></div>']
+    if sesi["id"] == 1:  # sama dengan Cek Prasyarat di menu Belajar (src/Prasyarat.jsx): 2 kuadrat + 2 akar, siap bila benar ≥ 3
+        isi.append('<div class="langkah"><h3>✅ Cek Prasyarat (sebelum Sesi 1)</h3>'
+                   '<p>Hitung tanpa kalkulator. Kalau benar kurang dari 3, pelajari dulu bagian kuadrat & akar bersama guru.</p>'
+                   + "".join(f'<div class="tanya"><b>{i}.</b> {escape(t)}<div class="jawab"></div></div>' for i, (t, _) in enumerate(PRASYARAT, 1))
+                   + '<p class="kecil">Benar: ……… dari 4</p></div>')
     fase_lalu = None
     for no, l in enumerate(sesi["langkah"], 1):
         fase = LANGKAH[str(l["rmt"]["langkah"])]["fase"]
@@ -180,6 +189,10 @@ def lkpd(sesi):
 
 def kunci():
     isi = [kepala("Kunci Jawaban LKPD Sesi 1–3", "Untuk guru · jangan dibagikan ke siswa", identitas=False)]
+    isi.append('<h2>Cek Prasyarat (sebelum Sesi 1)</h2><table><tr><th>Soal</th><th style="width:14%">Jawaban</th><th>Penjelasan</th></tr>'
+               + "".join(f'<tr><td>{escape(t)}</td><td><b>{j}</b></td><td>{"kuadrat: angka dikali dirinya sendiri" if "²" in t else "akar: bilangan yang jika dikuadratkan menghasilkan angka di dalam akar"}</td></tr>'
+                         for t, j in PRASYARAT)
+               + '</table><p class="kecil">Siap lanjut bila benar minimal 3 dari 4 (sama dengan aplikasi).</p>')
     for sesi in SESI:
         baris = ""
         for no, l in enumerate(sesi["langkah"], 1):
@@ -225,14 +238,17 @@ def modul():
            'refleksi metakognitif.</p>']
     isi.append(
         '<h2>B. Alur dua pertemuan (sama dengan kelompok yang memakai aplikasi)</h2>'
+        '<p>Uji coba melibatkan <b>2 siswa</b>: siswa pertama belajar dengan <b>pendekatan RMT tanpa aplikasi</b> memakai '
+        'modul & LKPD ini, siswa kedua belajar dengan <b>pendekatan RMT dan bantuan aplikasi PELITA</b>. Isi materi, urutan '
+        'langkah RMT, soal pre-test/post-test, dan kuesioner keduanya sama; yang berbeda hanya medianya (kertas atau aplikasi).</p>'
         '<table><tr><th style="width:16%">Pertemuan</th><th>Kegiatan berurutan</th><th style="width:14%">Waktu</th></tr>'
-        '<tr><td><b>Pertemuan 1</b><br><span class="kecil">3 JP</span></td><td>1) Pre-test Mathematical Literacy · '
+        '<tr><td><b>Pertemuan 1</b><br><span class="kecil">3 JP</span></td><td>1) Pre-test Mathematical Literacy (docs/instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.pdf) · '
         '2) Cek prasyarat singkat (kuadrat & akar) · 3) <b>Sesi 1</b> dengan LKPD Sesi 1 · 4) <b>Sesi 2</b> dengan LKPD Sesi 2 · '
         '5) <b>Kuesioner Cognitive Load Pertemuan 1</b> (docs/instrumen-cetak/3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf)</td>'
         '<td>30 + 5 + 35 + 35 + 10 menit</td></tr>'
         '<tr><td><b>Pertemuan 2</b><br><span class="kecil">3 JP</span></td><td>1) <b>Sesi 3</b> dengan LKPD Sesi 3 · '
         '2) <b>Latihan Soal</b> (Fase III, minimal 5 soal) · 3) <b>Kuesioner Cognitive Load Pertemuan 2</b> '
-        '(docs/instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf) · 4) Post-test Mathematical Literacy</td>'
+        '(docs/instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf) · 4) Post-test Mathematical Literacy (docs/instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.pdf)</td>'
         '<td>40 + 35 + 10 + 30 menit</td></tr></table>'
         '<p class="kecil">Kuesioner diisi di akhir kegiatan belajar setiap pertemuan, sebelum post-test, agar yang dinilai siswa '
         'adalah usaha berpikir saat belajar hari itu. Identitas di semua lembar memakai <b>kode siswa</b> (mis. 8A-01), bukan nama.</p>')

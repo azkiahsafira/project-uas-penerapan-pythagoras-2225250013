@@ -24,7 +24,7 @@ Alamat aplikasi: **https://pelita-azkiah-safira-pythagoras.vercel.app/**
 ## B. Untuk peneliti / guru
 
 ### 1. Alur 2 pertemuan
-| Pertemuan | Kelompok aplikasi | Kelompok diajar langsung |
+| Pertemuan | Siswa RMT + aplikasi | Siswa RMT tanpa aplikasi (PDF dicetak) |
 | --- | --- | --- |
 | 1 | Tes → Pre-test, Belajar → cek prasyarat, Sesi 1, Sesi 2, lalu Tes → Kuesioner Pertemuan 1 | lembar pre-test, LKPD Sesi 1 & 2, Kuesioner Cognitive Load Pertemuan 1 (cetak) |
 | 2 | Belajar → Sesi 3, Latihan Soal (min. 5 soal), Tes → Kuesioner Pertemuan 2, lalu Post-test | LKPD Sesi 3, lembar latihan, Kuesioner Cognitive Load Pertemuan 2, lembar post-test |
@@ -39,10 +39,11 @@ Ikuti checklist di [deploy.md](deploy.md) bagian 4 (hapus data uji, siapkan kode
 ### 4. Analisis
 ```bash
 cd analisis
-python analisis.py data.csv --aktivitas aktivitas.csv --kertas data_kertas.csv
+python analisis_literasi.py skor_literasi.csv
+python analisis.py data.csv --kertas data_kertas.csv --aktivitas aktivitas.csv
 ```
-Hasil: nilai pre/post, N-gain, ketercapaian indikator, skor IL/EL/GL, perbandingan kelompok, jejak belajar, grafik SVG.
-Jawaban lembar kertas diketik ke `data_kertas.csv` (lihat [analisis/README.md](analisis/README.md)).
+Hasil: skor & N-gain pre/post-test Mathematical Literacy, EL/IL/GL per pertemuan, perbandingan kedua siswa, jejak belajar,
+grafik SVG. Skor rubrik diketik ke `skor_literasi.csv` dan kuesioner kertas ke `data_kertas.csv` (lihat [analisis/README.md](analisis/README.md)).
 
 ## C. Masalah yang sering terjadi
 | Masalah | Solusi |

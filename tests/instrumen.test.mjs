@@ -1,26 +1,12 @@
-// Pengujian instrumen penelitian & isi materi: kunci tes, Kuesioner Harian Cognitive Load, kesesuaian materi, tes Mathematical Literacy,
+// Pengujian instrumen penelitian & isi materi: Kuesioner Harian Cognitive Load, kesesuaian materi, tes Mathematical Literacy,
 // dan aturan "soal latihan tidak boleh membocorkan butir tes" (konten.md §5).
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { SESI } from '../src/materi.js'
-import { KUESIONER_HARIAN, POSTTEST, PRETEST, SKALA_PAAS, nilaiHarian, nilaiTes } from '../src/tes.js'
+import { KUESIONER_HARIAN, SKALA_PAAS, nilaiHarian } from '../src/tes.js'
 
 const baca = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
-const jawabanBenar = (soal) => Object.fromEntries(soal.map((s, i) => [i, String(s.jawab)]))
-
-test('pre-test & post-test paralel: 10 butir, tipe sama per nomor, nilai 100 bila semua benar', () => {
-  assert.equal(PRETEST.length, 10)
-  assert.deepEqual(
-    PRETEST.map((s) => s.tipe),
-    POSTTEST.map((s) => s.tipe),
-  )
-  for (const soal of [PRETEST, POSTTEST]) {
-    assert.deepEqual(nilaiTes(soal, jawabanBenar(soal)), { benar: 10, total: 10, skor: 100 })
-    for (const s of soal.filter((x) => x.tipe === 'pilihan')) assert.ok(s.opsi.includes(s.jawab), s.tanya)
-  }
-  assert.equal(nilaiTes(PRETEST, { 4: '15,0' }).benar, 1) // koma desimal diterima
-})
 
 test('Kuesioner Harian Cognitive Load: 10 butir (3 EL, 3 IL, 4 GL) urut seperti lembar dosen, skala Paas 1–9', () => {
   assert.equal(KUESIONER_HARIAN.length, 10)
@@ -44,17 +30,17 @@ test('materi: 3 sesi, kunci setiap cek pilihan ada di opsinya, tanpa kata "geome
   assert.doesNotMatch(JSON.stringify(SESI).toLowerCase(), /geometri/)
 })
 
-test('angka latihan tidak sama dengan tripel butir pre/post-test', () => {
+test('angka latihan tidak sama dengan tripel soal pre/post-test Mathematical Literacy', () => {
   const latihan = baca('src/Latihan.jsx')
   const awal = latihan.indexOf('const TRIPEL = [')
   const blok = latihan.slice(awal, latihan.indexOf(']\n', awal))
   const tripel = [...blok.matchAll(/\[(\d+), (\d+), (\d+)\]/g)].map((m) => m.slice(1, 4).map(Number))
   assert.ok(tripel.length >= 8)
   for (const [a, b, c] of tripel) assert.equal(a * a + b * b, c * c, `${a}-${b}-${c} bukan tripel`)
-  for (const soal of [...PRETEST, ...POSTTEST]) {
-    const angka = (soal.tanya.match(/\d+/g) || []).map(Number).filter((n) => n > 2)
+  for (const soal of JSON.parse(baca('src/data/soal-literasi.json'))) {
+    const angka = new Set(((soal.teks + ' ' + soal.tanya).match(/\d+/g) || []).map(Number))
     for (const t of tripel)
-      assert.ok(!(angka.length >= 2 && angka.every((n) => t.includes(n))), `latihan ${t} membocorkan: ${soal.tanya}`)
+      assert.ok(!t.every((n) => angka.has(n)), `latihan ${t} membocorkan: ${soal.judul}`)
   }
 })
 

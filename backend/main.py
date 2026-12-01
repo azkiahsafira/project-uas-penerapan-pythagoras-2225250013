@@ -28,12 +28,12 @@ from pydantic import BaseModel, Field
 try:  # dijalankan sebagai paket: uvicorn backend.main:app, pytest
     from .asisten import AsistenGagal, cek_cadangan, daftar_penyedia, siku_mandiri, tanya_siku
     from .basisdata import buat_penyimpanan
-    from .penilaian import nilai_harian, nilai_tes
+    from .penilaian import nilai_harian
     from .sesi import buat_token, periksa_token
 except ImportError:  # dijalankan dari dalam folder backend (Vercel, Root Directory = backend)
     from asisten import AsistenGagal, cek_cadangan, daftar_penyedia, siku_mandiri, tanya_siku
     from basisdata import buat_penyimpanan
-    from penilaian import nilai_harian, nilai_tes
+    from penilaian import nilai_harian
     from sesi import buat_token, periksa_token
 
 # Cukup SATU rahasia di server (SUPABASE_SERVICE_KEY). Kunci tanda tangan token diturunkan darinya
@@ -52,7 +52,7 @@ POLA_KODE = re.compile(r"^[0-9]{1,2}[A-Z]?-[0-9]{1,3}$")  # contoh: 8A-07
 
 app = FastAPI(
     title="API Penerapan Teorema Pythagoras",
-    description="Backend penelitian: masuk dengan kode siswa, menilai tes di server, menyimpan hasil & aktivitas belajar.",
+    description="Backend penelitian: masuk dengan kode siswa, menilai kuesioner di server, menyimpan hasil & aktivitas belajar.",
     version="2.0.0",
 )
 app.add_middleware(CORSMiddleware, allow_origins=ASAL, allow_methods=["*"], allow_headers=["*"])
@@ -213,10 +213,7 @@ def kirim_hasil(data: Hasil, siswa=Depends(siswa_masuk)):
     if data.jenis in ("beban1", "beban2"):  # Kuesioner Harian Cognitive Load akhir Pertemuan 1 / 2
         beban = nilai_harian(data.jawaban)
         baris.update(il=beban["IL"], el=beban["EL"], gl=beban["GL"])
-    elif data.jawaban.get("_instrumen") == "literasi":
-        pass  # tes Mathematical Literacy (uraian): dinilai manual dengan rubrik, skor dibiarkan kosong
-    else:
-        baris.update(nilai_tes(data.jenis, data.jawaban))
+    # pretest/posttest = tes Mathematical Literacy (uraian): dinilai manual dengan rubrik, skor dibiarkan kosong
     diterima, _ = db.tambah("hasil", [baris])
     return {"tersimpan": True, "baru": diterima == 1}
 
@@ -320,17 +317,16 @@ def soal_latihan(tingkat: int = 1, jumlah: int = 5, _siswa=Depends(siswa_masuk))
 # ---------------------------------------------------------------------------
 @app.get("/api/peneliti/rekap", dependencies=[Depends(peneliti)])
 def rekap():
-    per = defaultdict(dict)
+    """Pantauan peneliti per kode siswa: pre/post-test sudah dikumpulkan atau belum (dinilai manual dengan rubrik),
+    serta EL/IL/GL Kuesioner Harian Pertemuan 1 (beban1) dan Pertemuan 2 (beban2)."""
+    per = defaultdict(lambda: {"pretest": False, "posttest": False, "beban1": None, "beban2": None})
     for h in db.semua("hasil"):
         s = per[h["nama"]]
         s["kode"], s["kelompok"] = h["nama"], h.get("kelompok")
         if h["jenis"] in ("pretest", "posttest"):
-            s[h["jenis"]] = h.get("skor")
-        else:
-            s.update(IL=h.get("il"), EL=h.get("el"), GL=h.get("gl"))
-    for s in per.values():
-        pre, post = s.get("pretest"), s.get("posttest")
-        s["n_gain"] = round((post - pre) / (100 - pre), 2) if pre is not None and post is not None and pre < 100 else None
+            s[h["jenis"]] = True
+        elif h["jenis"] in ("beban1", "beban2"):
+            s[h["jenis"]] = {"EL": h.get("el"), "IL": h.get("il"), "GL": h.get("gl")}
     return {"siswa": sorted(per.values(), key=lambda s: s["kode"])}
 
 

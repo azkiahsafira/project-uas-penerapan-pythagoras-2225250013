@@ -1,8 +1,8 @@
-"""Lembar Latihan Soal Pertemuan 2 (setelah Sesi 3) untuk siswa yang diajar langsung (tanpa aplikasi).
+"""Lembar Latihan Soal Pertemuan 2 (setelah Sesi 3) untuk siswa RMT tanpa aplikasi.
 
 Setara dengan menu Latihan Soal di aplikasi: berjenjang seperti "Latihan Berjenjang" di materi PDF
 (tingkat 1 angka langsung -> tingkat 2 dengan gambar yang diputar -> tingkat 3 soal cerita), memakai
-Strategi 5 Langkah, dan target minimal 10 soal. Semua angka BARU: tidak sama dengan contoh/latihan di
+Strategi 5 Langkah, dan target minimal 5 soal (sama dengan aplikasi). Semua angka BARU: tidak sama dengan contoh/latihan di
 materi PDF dan tidak memakai tripel butir pre-test/post-test (konten.md §5).
 
 Pemakaian:  python scripts/buat_lembar_latihan.py

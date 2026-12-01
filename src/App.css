@@ -672,34 +672,6 @@ code {
 /* =========================================================================
    Tes, kuesioner, dan riwayat hasil
    ========================================================================= */
-.opsi-tes {
-  display: grid;
-  gap: 8px;
-}
-
-label.pilihan {
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
-  padding: 12px 14px;
-  transition:
-    border-color 0.15s,
-    background-color 0.15s;
-}
-
-label.pilihan:hover {
-  border-color: color-mix(in srgb, var(--accent) 50%, var(--border));
-}
-
-label.pilihan.dipilih {
-  border-color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.huruf {
-  font-weight: 700;
-  color: var(--accent-teks);
-}
-
 .nomor {
   display: flex;
   flex-wrap: wrap;

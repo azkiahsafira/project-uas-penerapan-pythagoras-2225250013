@@ -13,7 +13,7 @@ Pengujian dilakukan berlapis: dari kode (otomatis), fitur, perangkat Android, sa
 | Analisis Python | `python analisis/analisis.py analisis/contoh_data.csv --aktivitas analisis/contoh_aktivitas.csv --kertas analisis/templat_kertas.csv` | laporan & grafik terbentuk tanpa peringatan kunci |
 | Kunci jawaban sinkron | bandingkan `src/tes.js`, `analisis/analisis.py`, `backend/penilaian.py` | kunci ketiganya sama |
 | Backend FastAPI | `backend/.venv/Scripts/python -m pytest backend -q` | 17 uji lulus |
-| Analisis Python | `backend/.venv/Scripts/python -m pytest analisis -q` | 17 uji lulus: N-gain, koreksi, kunci sama dengan backend, literasi, skor rubrik, ekspor jawaban uraian |
+| Analisis Python | `backend/.venv/Scripts/python -m pytest analisis -q` | uji lulus: kuesioner harian (kertas & ekspor), kategori skala 1–9, skor rubrik & N-gain literasi, ekspor jawaban uraian |
 | Otomatis di GitHub | workflow [periksa.yml](.github/workflows/periksa.yml) | setiap push: lint, `npm test`, build, dan pytest backend + analisis |
 
 Uji unit yang direncanakan:
@@ -29,7 +29,7 @@ Uji unit yang direncanakan:
 | 2 | Sesi 1 → 3 berurutan | sesi berikutnya terbuka setelah sesi sebelumnya selesai |
 | 3 | Salah 1× lalu 2× pada cek pemahaman | petunjuk muncul, lalu jawaban dibuka; pesan semangat tampil |
 | 4 | Benar pada cek pemahaman | layar perayaan ±2 detik, lalu kembali ke penjelasan |
-| 5 | Latihan 10 soal | progres "10 dari 10", setiap soal tercatat |
+| 5 | Latihan 5 soal | progres "5 dari 5", setiap soal tercatat |
 | 6 | Pre-test → Kuesioner P1 → Kuesioner P2 → post-test | menu lain & hiasan & musik hilang saat tes; hasil tersimpan |
 | 7 | Mode pesawat (offline) lalu online | aplikasi tetap jalan; data terkirim otomatis saat online |
 | 8 | Tombol Bacakan | teks dibaca, bagian yang dibaca disorot, musik mengecil |
@@ -43,10 +43,10 @@ Uji unit yang direncanakan:
 | 16 | Soal ke-3, 6, 9 | pertanyaan refleksi; "Soal berikutnya" terkunci sampai dijawab |
 | 17 | Kode baru, belum pre-test | Belajar & Latihan terkunci ("Kerjakan pre-test dulu"); kedua kuesioner & post-test "Belum dibuka" |
 | 18 | Pre-test dikumpulkan | pre-test "✓ Sudah dikerjakan"; Belajar terbuka; Latihan masih terkunci sampai Sesi 3 selesai |
-| 19 | Sesi 3 selesai, latihan < 10 soal | post-test "Dibuka setelah Latihan Soal minimal 10 soal (baru n)" |
+| 19 | Sesi 3 selesai, latihan < 5 soal | Kuesioner Pertemuan 2 belum dibuka ("Latihan Soal minimal 5 soal") |
 | 20 | Kirim pre-test kedua (kode sama) ke backend | ditolak 409 `sudah_dikerjakan` |
 | 21 | Kode kelompok "Uji coba peneliti" | semua bagian terbuka; data tidak ikut analisis |
-| 22 | `VITE_TES_LITERASI=1`, kerjakan pre-test | 4 soal cerita dengan kotak uraian; setelah dikumpulkan "akan dinilai oleh guru", skor kosong |
+| 22 | Kerjakan pre-test | 4 soal cerita dengan kotak uraian; setelah dikumpulkan "akan dinilai oleh guru", skor kosong |
 
 ## 3. Uji perangkat Android
 

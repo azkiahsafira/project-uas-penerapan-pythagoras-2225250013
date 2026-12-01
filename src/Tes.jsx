@@ -1,15 +1,12 @@
 import { useEffect, useState } from 'react'
-import { BAGIAN_KUESIONER, KUESIONER_HARIAN, NAMA_DIMENSI, POSTTEST, PRETEST, SKALA_PAAS, nilaiHarian, nilaiTes } from './tes.js'
+import { BAGIAN_KUESIONER, KUESIONER_HARIAN, NAMA_DIMENSI, SKALA_PAAS, nilaiHarian } from './tes.js'
 import FormKode from './Masuk.jsx'
 import { daftarHasil, hapusHasil, identitasTerakhir, kirimTertunda, serverAktif, simpanHasil, unduhCsv } from './penyimpanan.js'
-import { keAngka } from './pythagoras.js'
 import { kunciTes } from './alur.js'
 import SOAL_LITERASI from './data/soal-literasi.json'
 
-// Sakelar tes Mathematical Literacy (4 soal uraian dari kisi-kisi dosen). Bila VITE_TES_LITERASI=1 di .env,
-// pre-test & post-test memakai soal ini dan dinilai manual oleh peneliti dengan rubrik
-// (docs/instrumen-cetak-literasi). Bawaan: mati, sehingga tes 10 soal yang lama tetap dipakai.
-export const TES_LITERASI = import.meta.env.VITE_TES_LITERASI === '1'
+// Pre-test & post-test = tes Mathematical Literacy (4 soal uraian dari kisi-kisi dosen), soal SAMA dengan lembar cetak
+// (docs/instrumen-cetak-literasi). Jawaban dinilai manual oleh peneliti dengan rubrik, jadi aplikasi tidak memberi skor.
 const URAIAN = SOAL_LITERASI.map((s) => ({ ...s, tipe: 'uraian' }))
 const KET_LITERASI =
   '4 soal cerita. Tuliskan langkah penyelesaianmu selengkap mungkin: apa yang diketahui, rumus, perhitungan, dan kesimpulan. Kerjakan sendiri.'
@@ -21,10 +18,8 @@ const INSTRUMEN = {
   pretest: {
     judul: 'Pre-test',
     waktu: 'Awal Pertemuan 1',
-    ket: TES_LITERASI
-      ? `${KET_LITERASI} Tidak apa-apa jika belum bisa, kerjakan semampunya.`
-      : '10 soal tentang teorema Pythagoras. Kerjakan sendiri tanpa kalkulator atau bantuan orang lain. Tidak apa-apa jika belum bisa, kerjakan semampunya.',
-    soal: TES_LITERASI ? URAIAN : PRETEST,
+    ket: `${KET_LITERASI} Tidak apa-apa jika belum bisa, kerjakan semampunya.`,
+    soal: URAIAN,
   },
   beban1: {
     judul: 'Kuesioner Pertemuan 1',
@@ -41,8 +36,8 @@ const INSTRUMEN = {
   posttest: {
     judul: 'Post-test',
     waktu: 'Akhir Pertemuan 2 (setelah Kuesioner Pertemuan 2)',
-    ket: TES_LITERASI ? KET_LITERASI : '10 soal tentang teorema Pythagoras. Kerjakan sendiri tanpa kalkulator atau bantuan orang lain.',
-    soal: TES_LITERASI ? URAIAN : POSTTEST,
+    ket: KET_LITERASI,
+    soal: URAIAN,
   },
 }
 const judulInstrumen = (jenis) => INSTRUMEN[jenis]?.judul ?? jenis
@@ -116,46 +111,18 @@ function PengerjaanTes({ jenis, onKumpul }) {
         ))}
       </div>
 
-      {s.tipe === 'uraian' ? (
-        <>
-          <p className="soal">
-            <strong>{s.judul}.</strong> {s.teks} <strong>{s.tanya}</strong>
-          </p>
-          <label>
-            Jawaban dan langkah penyelesaianmu
-            <textarea
-              className="jawaban-uraian"
-              rows={9}
-              value={jawaban[idx] ?? ''}
-              onChange={(e) => setJawaban((j) => ({ ...j, [idx]: e.target.value }))}
-            />
-          </label>
-        </>
-      ) : (
-        <p className="soal">{s.tanya}</p>
-      )}
-      {s.tipe === 'uraian' ? null : s.tipe === 'pilihan' ? (
-        <div className="opsi-tes">
-          {s.opsi.map((o, k) => (
-            <label key={o} className={`radio pilihan ${jawaban[idx] === o ? 'dipilih' : ''}`}>
-              <input type="radio" name={`soal-${idx}`} checked={jawaban[idx] === o} onChange={() => setJawaban((j) => ({ ...j, [idx]: o }))} />
-              <span className="huruf">{'ABCD'[k]}.</span> {o}
-            </label>
-          ))}
-        </div>
-      ) : (
-        <label>
-          Jawaban (angka)
-          <input
-            type="text"
-            inputMode="decimal"
-            autoComplete="off"
-            value={jawaban[idx] ?? ''}
-            onChange={(e) => setJawaban((j) => ({ ...j, [idx]: e.target.value }))}
-          />
-          {terjawab(idx) && !Number.isFinite(keAngka(jawaban[idx])) && <span className="error">Isi dengan angka.</span>}
-        </label>
-      )}
+      <p className="soal">
+        <strong>{s.judul}.</strong> {s.teks} <strong>{s.tanya}</strong>
+      </p>
+      <label>
+        Jawaban dan langkah penyelesaianmu
+        <textarea
+          className="jawaban-uraian"
+          rows={9}
+          value={jawaban[idx] ?? ''}
+          onChange={(e) => setJawaban((j) => ({ ...j, [idx]: e.target.value }))}
+        />
+      </label>
 
       <div className="navigasi">
         <button type="button" disabled={idx === 0} onClick={() => setIdx(idx - 1)}>Sebelumnya</button>
@@ -301,11 +268,7 @@ function RiwayatHasil() {
                 <td>{h.kelompok}</td>
                 <td>{judulInstrumen(h.jenis)}</td>
                 <td>
-                  {h.beban
-                    ? `EL ${h.beban.EL} · IL ${h.beban.IL} · GL ${h.beban.GL}`
-                    : h.skor === null || h.skor === undefined
-                      ? 'uraian (dinilai manual)'
-                      : `${h.skor} (${h.benar}/${h.total})`}
+                  {h.beban ? `EL ${h.beban.EL} · IL ${h.beban.IL} · GL ${h.beban.GL}` : 'uraian (dinilai manual)'}
                 </td>
                 <td>{Math.round(h.durasiDetik / 60)} mnt</td>
                 {serverAktif && <td>{h.terkirim ? '✓ terkirim' : 'belum'}</td>}
@@ -375,14 +338,8 @@ export default function Tes({ onFokus }) {
   const kumpul = (jawaban) => {
     const selesai = new Date()
     const kuesioner = INSTRUMEN[jenis].kuesioner === true
-    const uraian = TES_LITERASI && !kuesioner
     // soal uraian Mathematical Literacy dinilai manual dengan rubrik, jadi skor dikosongkan
-    const nilai =
-      kuesioner
-        ? { beban: nilaiHarian(jawaban) }
-        : uraian
-          ? { benar: null, total: null, skor: null }
-          : nilaiTes(INSTRUMEN[jenis].soal, jawaban)
+    const nilai = kuesioner ? { beban: nilaiHarian(jawaban) } : { benar: null, total: null, skor: null }
     const data = {
       id: `${selesai.getTime()}-${Math.random().toString(36).slice(2, 8)}`,
       jenis,
@@ -390,7 +347,7 @@ export default function Tes({ onFokus }) {
       mulai: mulai.toISOString(),
       selesai: selesai.toISOString(),
       durasiDetik: Math.round((selesai - mulai) / 1000),
-      jawaban: uraian ? { ...jawaban, _instrumen: 'literasi' } : jawaban,
+      jawaban: kuesioner ? jawaban : { ...jawaban, _instrumen: 'literasi' },
       ...nilai,
     }
     setTersimpan(simpanHasil(data))

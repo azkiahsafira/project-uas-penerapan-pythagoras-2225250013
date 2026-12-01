@@ -164,38 +164,41 @@ harus berurutan; Kuesioner Pertemuan 1 terbuka setelah Sesi 1 & 2; **Sesi 3 baru
 Kuesioner Pertemuan 2. Pre-test, kedua kuesioner, dan post-test **hanya sekali** per kode siswa (backend juga menolak percobaan kedua). Kode kelompok
 `Uji coba peneliti` (mis. `8Z-99`, untuk demo ke dosen) tidak dikunci dan tidak ikut dianalisis.
 
-Siswa yang belajar dengan aplikasi mengerjakan pre-test, post-test, dan kuesioner di menu Tes (tercatat sebagai kelompok "Belajar dengan aplikasi"). Siswa yang diajar langsung mengerjakan **lembar cetak** yang soalnya sama persis: tes Mathematical Literacy & rubrik ([docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi)) dan Kuesioner Cognitive Load Pertemuan 1 & 2 ([docs/instrumen-cetak](docs/instrumen-cetak), `node scripts/buat-lembar-tes.mjs`).
-Untuk mengajar siswa tersebut dipakai [Modul Ajar & LKPD model RMT](docs/pembelajaran-tanpa-aplikasi) yang isinya sama dengan menu Belajar, [materi PDF](docs/materi/Materi-Teorema-Pythagoras.pdf), dan di Pertemuan 2 ia mengerjakan
-[lembar latihan soal](docs/latihan-cetak) (12 soal berjenjang setara menu Latihan Soal, kunci terpisah; `python scripts/buat_lembar_latihan.py`).
+**Desain uji coba (arahan dosen):** 2 siswa, 2 pertemuan. **Siswa 1** belajar matematika dengan **pendekatan RMT tanpa
+aplikasi** (guru mengajar dengan lembar cetak). **Siswa 2** belajar dengan **pendekatan RMT dan bantuan aplikasi PELITA**.
+Keduanya mengerjakan pre-test Mathematical Literacy sebelum pembelajaran, Kuesioner Cognitive Load di akhir setiap
+pertemuan, dan post-test Mathematical Literacy di akhir pembelajaran. Isi kedua jalur **sama** (soal tes, butir kuesioner,
+materi, langkah RMT); yang berbeda hanya medianya.
+
+| Kegiatan | Siswa 2: RMT + aplikasi | Siswa 1: RMT tanpa aplikasi (PDF dicetak) |
+| --- | --- | --- |
+| Pre-test (awal P1) | menu Tes → Pre-test | [1-Pre-test-Mathematical-Literacy.pdf](docs/instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.pdf) |
+| Cek prasyarat, Sesi 1–2 (P1) | menu Belajar | [LKPD Sesi 1 & 2](docs/pembelajaran-tanpa-aplikasi) (cek prasyarat ada di LKPD Sesi 1) |
+| Kuesioner akhir P1 | menu Tes → Kuesioner Pertemuan 1 | [3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf](docs/instrumen-cetak/3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf) |
+| Sesi 3 (P2) | menu Belajar | [LKPD Sesi 3](docs/pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.pdf) |
+| Latihan Soal (P2) | menu Latihan Soal (min. 5 soal) | [lembar latihan](docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf) (min. 5 soal) |
+| Kuesioner akhir P2 | menu Tes → Kuesioner Pertemuan 2 | [4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf](docs/instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf) |
+| Post-test (akhir P2) | menu Tes → Post-test | [2-Post-test-Mathematical-Literacy.pdf](docs/instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.pdf) |
+
+Guru memakai [Modul Ajar RMT](docs/pembelajaran-tanpa-aplikasi/0-Modul-Ajar-RMT-Teorema-Pythagoras.pdf) untuk kedua siswa,
+serta [kunci LKPD](docs/pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.pdf),
+[kunci latihan](docs/latihan-cetak/2-Kunci-Latihan-Pertemuan-2.pdf), dan
+[rubrik tes](docs/instrumen-cetak-literasi/3-Rubrik-Penilaian-Mathematical-Literacy.pdf). Materi ringkas:
+[docs/materi](docs/materi/Materi-Teorema-Pythagoras.pdf). Semua PDF dibuat otomatis dari isi aplikasi
+(`python scripts/buat_modul_rmt.py`, `python scripts/buat_tes_literasi.py`, `node scripts/buat-lembar-tes.mjs`,
+`python scripts/buat_lembar_latihan.py`), sehingga isinya selalu sama dengan aplikasi.
 
 Sebelum uji ke siswa (tahap Development ADDIE), aplikasi divalidasi ahli memakai **lembar validasi ahli materi dan ahli media**
 ([docs/validasi](docs/validasi), dibuat dengan `node scripts/buat-lembar-validasi.mjs`).
 
 ### Instrumen
 
-- **Tes 10 soal pilihan/isian (versi awal, tidak dipakai lagi)** ([src/tes.js](src/tes.js)): disimpan di kode hanya sebagai cadangan bila `VITE_TES_LITERASI` dikosongkan. Indikatornya:
-
-  | No | Indikator |
-  | -- | --------- |
-  | 1 | Mengenali sisi miring segitiga siku-siku |
-  | 2 | Menghitung kuadrat bilangan |
-  | 3 | Menghitung akar kuadrat |
-  | 4 | Menentukan bentuk rumus Pythagoras |
-  | 5 | Menghitung sisi miring |
-  | 6 | Menghitung sisi siku-siku |
-  | 7 | Soal cerita: mencari sisi siku-siku |
-  | 8 | Soal cerita: mencari sisi miring (jarak) |
-  | 9 | Menentukan tripel Pythagoras |
-  | 10 | Soal cerita: diagonal layar |
-
-  Nilai = jumlah benar ÷ 10 × 100.
-
-- **Tes Mathematical Literacy (aktif sebagai pre-test & post-test)**: 4 soal uraian penerapan teorema Pythagoras sesuai
-  kisi-kisi dosen ([src/data/soal-literasi.json](src/data/soal-literasi.json)), satu per indikator: Mathematical Reasoning,
-  Formulating, Employing, Interpreting & Evaluating; skor per tahap 0–6, total 24. Bila `VITE_TES_LITERASI=1`, pre-test dan
-  post-test di aplikasi memakai soal ini (jawaban uraian, dinilai manual dengan rubrik). Lembar cetak & rubrik:
-  [docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi) (`python scripts/buat_tes_literasi.py`); analisis:
-  `python analisis/analisis_literasi.py skor_literasi.csv`.
+- **Pre-test & post-test Mathematical Literacy**: 4 soal uraian penerapan teorema Pythagoras sesuai kisi-kisi dosen
+  ([src/data/soal-literasi.json](src/data/soal-literasi.json)), satu per indikator: Mathematical Reasoning, Formulating,
+  Employing, Interpreting & Evaluating; skor per tahap, maks. 6 per soal, total 24. Pre-test dan post-test memakai soal yang
+  sama, di aplikasi maupun di kertas. Jawaban uraian dinilai manual dengan rubrik
+  ([docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi), `python scripts/buat_tes_literasi.py`); analisis:
+  `python analisis/analisis_literasi.py skor_literasi.csv` (skor /24, nilai 0–100, N-gain).
 
 - **Kuesioner Harian Cognitive Load** (lembar dari dosen; rujukan Paas 1992, Paas dkk. 2003, Sweller dkk. 1998, Leppink dkk. 2013, Klepsch dkk. 2017): 10 butir usaha mental skala **1–9** (1 = sangat rendah, 5 = sedang, 9 = amat sangat tinggi), diisi di **akhir Pertemuan 1 dan akhir Pertemuan 2**. Setiap butir berbentuk "Seberapa besar usaha berpikir yang kamu keluarkan untuk … hari ini?".
   Skor tiap komponen per pertemuan adalah rata-rata butirnya, lalu dibandingkan Pertemuan 1 vs 2 dan dirata-rata:
@@ -350,11 +353,12 @@ Untuk menyambungkan aplikasi ke backend, isi `VITE_API_URL` di `.env` (mis. `htt
 
 ## Analisis Data (Python)
 
-Script [analisis/analisis.py](analisis/analisis.py) mengolah CSV ekspor tabel `hasil` dari Supabase: nilai pre/post-test, N-gain, ketercapaian indikator, **literasi matematis per proses (merumuskan, menerapkan, menafsirkan)**, skor cognitive load (EL, IL, GL) Pertemuan 1, Pertemuan 2 & rata-ratanya, perbandingan kelompok, serta grafik SVG. Dengan opsi `--aktivitas`, script juga menganalisis tabel `aktivitas`: rata-rata waktu dan jumlah salah tiap langkah materi, waktu tiap sesi, langkah yang paling lama/paling banyak salah (indikasi intrinsic load), serta rekap Latihan Soal Pertemuan 2 per siswa (jumlah soal, persentase benar, rata-rata waktu per soal). Hanya memakai library bawaan Python. Petunjuk lengkap ada di [analisis/README.md](analisis/README.md).
+Script [analisis/analisis_literasi.py](analisis/analisis_literasi.py) mengolah skor rubrik pre-test & post-test Mathematical Literacy (skor /24, nilai, N-gain, skor per indikator, perbandingan kedua siswa). Script [analisis/analisis.py](analisis/analisis.py) mengolah Kuesioner Harian Cognitive Load (EL, IL, GL Pertemuan 1, Pertemuan 2, perubahan & rata-ratanya, perbandingan kelompok) dari CSV ekspor tabel `hasil` dan lembar kertas, serta grafik SVG. Dengan opsi `--aktivitas`, script juga menganalisis tabel `aktivitas`: rata-rata waktu dan jumlah salah tiap langkah materi, waktu tiap sesi, langkah yang paling lama/paling banyak salah (indikasi intrinsic load), serta rekap Latihan Soal Pertemuan 2 per siswa (jumlah soal, persentase benar, rata-rata waktu per soal). Hanya memakai library bawaan Python. Petunjuk lengkap ada di [analisis/README.md](analisis/README.md).
 
 ```bash
 cd analisis
-python analisis.py data.csv --aktivitas aktivitas.csv
+python analisis.py data.csv --kertas data_kertas.csv --aktivitas aktivitas.csv
+python analisis_literasi.py skor_literasi.csv
 ```
 
 ## Bukti Pengerjaan dengan AI

@@ -57,7 +57,7 @@ const MATERI = [
     butir: [
       'Bahasa Indonesia yang digunakan baku, komunikatif, dan mudah dipahami siswa SMP.',
       'Istilah dan simbol matematika (a², √, c² = a² + b²) digunakan secara konsisten.',
-      'Butir pre-test dan post-test sesuai dengan indikator materi dan setara (paralel) tingkat kesulitannya.',
+      'Soal pre-test dan post-test Mathematical Literacy (4 soal uraian) sesuai dengan indikator literasi matematis dan materi, dengan rubrik penskoran per tahap yang jelas.',
       'Kunci jawaban dan penilaian tes benar.',
     ],
   },
@@ -79,7 +79,7 @@ const MEDIA = [
     butir: [
       'Menu dan tombol mudah dipahami tanpa penjelasan tambahan.',
       'Masuk dengan kode siswa (kelas + nomor absen) mudah dilakukan.',
-      'Urutan pertemuan (pre-test → Sesi 1–3 → Latihan → post-test → kuesioner) jelas, beserta keterangan bagian yang belum dibuka.',
+      'Urutan 2 pertemuan (P1: pre-test → Sesi 1–2 → kuesioner; P2: Sesi 3 → Latihan → kuesioner → post-test) jelas, beserta keterangan bagian yang belum dibuka.',
       'Siswa dapat kembali ke langkah sebelumnya dan melanjutkan progres belajar.',
     ],
   },
