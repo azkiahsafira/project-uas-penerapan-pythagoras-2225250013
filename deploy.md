@@ -56,7 +56,7 @@
   update public.siswa set aktif = (kode = '8A-01');  -- ganti 8A-01 dengan kode siswa penelitian
   select kode, aktif from public.siswa where aktif;
   ```
-- **Tes Mathematical Literacy** adalah satu-satunya pre-test & post-test (4 soal uraian, sama dengan
+- **Tes Mathematical Literacy**: pre-test & post-test di setiap pertemuan (2 soal uraian per tes, sama dengan
   `docs/instrumen-cetak-literasi/`). Jawaban dinilai dengan rubrik, skornya diketik ke `analisis/skor_literasi.csv`, lalu
   `python analisis/analisis_literasi.py`.
 - **Demo ke dosen tanpa mengikuti urutan pertemuan:** aktifkan kode `8Z-99` (kelompok `Uji coba peneliti`) dengan
@@ -67,7 +67,7 @@
 - [ ] Coba buka aplikasi di 1 HP siswa: bisa di-install, materi terbuka, tidak ada geser ke samping
 - [ ] Cetak tes Mathematical Literacy (`docs/instrumen-cetak-literasi/`), Kuesioner Cognitive Load Pertemuan 1 & 2 (`docs/instrumen-cetak/`), LKPD & modul ajar RMT (`docs/pembelajaran-tanpa-aplikasi/`), materi PDF (`docs/materi/`), dan lembar latihan
   Pertemuan 2 (`docs/latihan-cetak/`, kunci dicetak terpisah untuk guru)
-- [ ] Supabase: jalankan bagian **Versi 4** di `supabase/schema.sql` (mengizinkan jenis `beban1` & `beban2`) sebelum Pertemuan 1
+- [ ] Supabase: jalankan bagian **Versi 4 & 5** di `supabase/schema.sql` (mengizinkan jenis `beban1`, `beban2`, `pretest1`, `posttest1`, `pretest2`, `posttest2`) sebelum Pertemuan 1
 
 ## 5. Pencadangan data
 - Setelah **setiap pertemuan**: Supabase → Table Editor → `hasil` & `aktivitas` → **Export to CSV**.

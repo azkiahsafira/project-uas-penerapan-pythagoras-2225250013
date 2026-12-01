@@ -1,5 +1,9 @@
-﻿nama,kelompok,jenis,s1,s2,s3,s4
-Siswa A,Belajar dengan aplikasi,pretest,2,1,3,0
-Siswa A,Belajar dengan aplikasi,posttest,5,6,6,4
-Siswa B,Tanpa aplikasi (RMT),pretest,1,2,2,1
-Siswa B,Tanpa aplikasi (RMT),posttest,4,4,5,3
+﻿nama,kelompok,jenis,s1,s2
+Siswa A,Belajar dengan aplikasi,pretest1,2,1
+Siswa A,Belajar dengan aplikasi,posttest1,5,6
+Siswa A,Belajar dengan aplikasi,pretest2,1,0
+Siswa A,Belajar dengan aplikasi,posttest2,5,4
+Siswa B,Tanpa aplikasi (RMT),pretest1,1,2
+Siswa B,Tanpa aplikasi (RMT),posttest1,4,4
+Siswa B,Tanpa aplikasi (RMT),pretest2,1,1
+Siswa B,Tanpa aplikasi (RMT),posttest2,4,3

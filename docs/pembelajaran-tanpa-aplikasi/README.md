@@ -8,8 +8,8 @@ Penelitian berlangsung **2 pertemuan**, sama dengan kelompok yang memakai aplika
 
 | Pertemuan | Urutan kegiatan |
 | --- | --- |
-| **Pertemuan 1** | pre-test → cek prasyarat → Sesi 1 → Sesi 2 → **Kuesioner Cognitive Load Pertemuan 1** |
-| **Pertemuan 2** | Sesi 3 → Latihan Soal (minimal 5 soal) → **Kuesioner Cognitive Load Pertemuan 2** → post-test |
+| **Pertemuan 1** | **Pre-test P1** → cek prasyarat → Sesi 1 → Sesi 2 → **Kuesioner Cognitive Load P1** → **Post-test P1** |
+| **Pertemuan 2** | **Pre-test P2** → Sesi 3 → Latihan Soal (minimal 5 soal) → **Kuesioner Cognitive Load P2** → **Post-test P2** |
 
 | Berkas | Untuk | Isi |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Penelitian berlangsung **2 pertemuan**, sama dengan kelompok yang memakai aplika
 | [4-Kunci-Jawaban-LKPD.pdf](4-Kunci-Jawaban-LKPD.pdf) | Mahasiswa (pengajar) | Kunci & penjelasan LKPD Sesi 1–3 |
 | [../latihan-cetak](../latihan-cetak) | Siswa & mahasiswa | Latihan Soal Pertemuan 2 (Fase III) dan kuncinya |
 | [../instrumen-cetak](../instrumen-cetak) | Siswa | Kuesioner Cognitive Load Pertemuan 1 dan Pertemuan 2 |
-| [../instrumen-cetak-literasi](../instrumen-cetak-literasi) | Siswa & mahasiswa | 1-Pre-test & 2-Post-test Mathematical Literacy, 3-Rubrik + tabel rekap skor |
+| [../instrumen-cetak-literasi](../instrumen-cetak-literasi) | Siswa & mahasiswa | Pre-test & post-test Pertemuan 1 (no. 1–2) dan Pertemuan 2 (no. 3–4), 5-Rubrik + tabel rekap skor |
 | [../materi/Materi-Teorema-Pythagoras.pdf](../materi/Materi-Teorema-Pythagoras.pdf) | Siswa | Materi ringkas |
 
 **Paket siap cetak per pertemuan** (folder untuk mahasiswa yang mengajar & menguji: *1 Pertemuan 1 - dibagikan ke siswa*,

@@ -194,7 +194,7 @@ def kirim_aktivitas(data: KirimAktivitas, siswa=Depends(siswa_masuk)):
 
 class Hasil(BaseModel):
     id: str
-    jenis: str = Field(pattern="^(pretest|posttest|beban1|beban2)$")
+    jenis: str = Field(pattern="^(pretest1|posttest1|pretest2|posttest2|beban1|beban2)$")  # tiap pertemuan: pre, kuesioner, post
     mulai: str
     selesai: str
     jawaban: dict
@@ -213,7 +213,7 @@ def kirim_hasil(data: Hasil, siswa=Depends(siswa_masuk)):
     if data.jenis in ("beban1", "beban2"):  # Kuesioner Harian Cognitive Load akhir Pertemuan 1 / 2
         beban = nilai_harian(data.jawaban)
         baris.update(il=beban["IL"], el=beban["EL"], gl=beban["GL"])
-    # pretest/posttest = tes Mathematical Literacy (uraian): dinilai manual dengan rubrik, skor dibiarkan kosong
+    # pre/post-test tiap pertemuan = tes Mathematical Literacy (uraian): dinilai manual dengan rubrik, skor dibiarkan kosong
     diterima, _ = db.tambah("hasil", [baris])
     return {"tersimpan": True, "baru": diterima == 1}
 
@@ -317,13 +317,14 @@ def soal_latihan(tingkat: int = 1, jumlah: int = 5, _siswa=Depends(siswa_masuk))
 # ---------------------------------------------------------------------------
 @app.get("/api/peneliti/rekap", dependencies=[Depends(peneliti)])
 def rekap():
-    """Pantauan peneliti per kode siswa: pre/post-test sudah dikumpulkan atau belum (dinilai manual dengan rubrik),
+    """Pantauan peneliti per kode siswa: pre/post-test tiap pertemuan sudah dikumpulkan atau belum (dinilai manual dengan rubrik),
     serta EL/IL/GL Kuesioner Harian Pertemuan 1 (beban1) dan Pertemuan 2 (beban2)."""
-    per = defaultdict(lambda: {"pretest": False, "posttest": False, "beban1": None, "beban2": None})
+    per = defaultdict(lambda: {"pretest1": False, "posttest1": False, "pretest2": False, "posttest2": False,
+                               "beban1": None, "beban2": None})
     for h in db.semua("hasil"):
         s = per[h["nama"]]
         s["kode"], s["kelompok"] = h["nama"], h.get("kelompok")
-        if h["jenis"] in ("pretest", "posttest"):
+        if h["jenis"] in ("pretest1", "posttest1", "pretest2", "posttest2"):
             s[h["jenis"]] = True
         elif h["jenis"] in ("beban1", "beban2"):
             s[h["jenis"]] = {"EL": h.get("el"), "IL": h.get("il"), "GL": h.get("gl")}

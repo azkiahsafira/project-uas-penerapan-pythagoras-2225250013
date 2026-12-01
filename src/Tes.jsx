@@ -5,39 +5,59 @@ import { daftarHasil, hapusHasil, identitasTerakhir, kirimTertunda, serverAktif,
 import { kunciTes } from './alur.js'
 import SOAL_LITERASI from './data/soal-literasi.json'
 
-// Pre-test & post-test = tes Mathematical Literacy (4 soal uraian dari kisi-kisi dosen), soal SAMA dengan lembar cetak
-// (docs/instrumen-cetak-literasi). Jawaban dinilai manual oleh peneliti dengan rubrik, jadi aplikasi tidak memberi skor.
-const URAIAN = SOAL_LITERASI.map((s) => ({ ...s, tipe: 'uraian' }))
+// Pre-test & post-test = tes Mathematical Literacy (soal uraian dari kisi-kisi dosen), soal SAMA dengan lembar cetak
+// (docs/instrumen-cetak-literasi). SETIAP pertemuan punya pre-test & post-test sendiri dengan 2 soal sesuai materinya:
+// Pertemuan 1 (Sesi 1–2) = soal berpertemuan 1, Pertemuan 2 (Sesi 3) = soal berpertemuan 2. Pre-test dan post-test satu
+// pertemuan memakai soal yang sama. Jawaban dinilai manual dengan rubrik, jadi aplikasi tidak memberi skor.
+const soalPertemuan = (p) => SOAL_LITERASI.filter((s) => s.pertemuan === p).map((s) => ({ ...s, tipe: 'uraian' }))
 const KET_LITERASI =
-  '4 soal cerita. Tuliskan langkah penyelesaianmu selengkap mungkin: apa yang diketahui, rumus, perhitungan, dan kesimpulan. Kerjakan sendiri.'
-
-// Urutan = urutan pengerjaan dalam 2 pertemuan (alur.js)
+  '2 soal cerita. Tuliskan langkah penyelesaianmu selengkap mungkin: apa yang diketahui, rumus, perhitungan, dan kesimpulan. Kerjakan sendiri.'
 const KET_KUESIONER =
   '10 pertanyaan tentang seberapa besar usaha berpikirmu hari ini. Pilih angka 1 sampai 9. Tidak ada jawaban benar atau salah, dan tidak memengaruhi nilai.'
+
+// Urutan = urutan pengerjaan dalam 2 pertemuan (alur.js)
 const INSTRUMEN = {
-  pretest: {
-    judul: 'Pre-test',
-    waktu: 'Awal Pertemuan 1',
+  pretest1: {
+    judul: 'Pre-test Pertemuan 1',
+    pertemuan: 1,
+    waktu: 'Awal Pertemuan 1, sebelum belajar',
     ket: `${KET_LITERASI} Tidak apa-apa jika belum bisa, kerjakan semampunya.`,
-    soal: URAIAN,
+    soal: soalPertemuan(1),
   },
   beban1: {
     judul: 'Kuesioner Pertemuan 1',
+    pertemuan: 1,
     waktu: 'Akhir Pertemuan 1 (setelah Sesi 1 & 2)',
     ket: KET_KUESIONER,
     kuesioner: true,
   },
+  posttest1: {
+    judul: 'Post-test Pertemuan 1',
+    pertemuan: 1,
+    waktu: 'Akhir Pertemuan 1 (setelah Kuesioner Pertemuan 1)',
+    ket: `${KET_LITERASI} Soalnya sama dengan Pre-test Pertemuan 1.`,
+    soal: soalPertemuan(1),
+  },
+  pretest2: {
+    judul: 'Pre-test Pertemuan 2',
+    pertemuan: 2,
+    waktu: 'Awal Pertemuan 2, sebelum Sesi 3',
+    ket: `${KET_LITERASI} Tidak apa-apa jika belum bisa, kerjakan semampunya.`,
+    soal: soalPertemuan(2),
+  },
   beban2: {
     judul: 'Kuesioner Pertemuan 2',
+    pertemuan: 2,
     waktu: 'Akhir Pertemuan 2 (setelah Sesi 3 & Latihan Soal)',
     ket: KET_KUESIONER,
     kuesioner: true,
   },
-  posttest: {
-    judul: 'Post-test',
+  posttest2: {
+    judul: 'Post-test Pertemuan 2',
+    pertemuan: 2,
     waktu: 'Akhir Pertemuan 2 (setelah Kuesioner Pertemuan 2)',
-    ket: KET_LITERASI,
-    soal: URAIAN,
+    ket: `${KET_LITERASI} Soalnya sama dengan Pre-test Pertemuan 2.`,
+    soal: soalPertemuan(2),
   },
 }
 const judulInstrumen = (jenis) => INSTRUMEN[jenis]?.judul ?? jenis
@@ -347,7 +367,8 @@ export default function Tes({ onFokus }) {
       mulai: mulai.toISOString(),
       selesai: selesai.toISOString(),
       durasiDetik: Math.round((selesai - mulai) / 1000),
-      jawaban: kuesioner ? jawaban : { ...jawaban, _instrumen: 'literasi' },
+      // kunci jawaban "0", "1" = urutan soal dalam tes pertemuan itu (_pertemuan), dipakai analisis/ekspor_jawaban_literasi.py
+      jawaban: kuesioner ? jawaban : { ...jawaban, _instrumen: 'literasi', _pertemuan: INSTRUMEN[jenis].pertemuan },
       ...nilai,
     }
     setTersimpan(simpanHasil(data))
@@ -398,39 +419,46 @@ export default function Tes({ onFokus }) {
     <section>
       <h2>Tes dan Kuesioner Penelitian</h2>
       <p className="ket">
-        Dikerjakan oleh siswa yang belajar dengan aplikasi ini, dalam 2 pertemuan: pre-test di awal Pertemuan 1, kuesioner di akhir
-        Pertemuan 1, kuesioner di akhir Pertemuan 2, lalu post-test. Setiap instrumen hanya dikerjakan satu kali.
+        Dikerjakan oleh siswa yang belajar dengan aplikasi ini. Setiap pertemuan: pre-test di awal, lalu belajar, kuesioner, dan
+        post-test di akhir. Setiap instrumen hanya dikerjakan satu kali.
       </p>
       {pesanKunci && (
         <p className="info-terkunci" role="alert">
           🔒 {pesanKunci}
         </p>
       )}
-      <div className="daftar-sesi">
-        {Object.entries(INSTRUMEN).map(([k, ins], i) => {
-          const { terkunci, sudah } = kunciTes(k)
-          return (
-            <article key={k} className={`kartu sesi warna-${i + 1} ${sudah ? 'sudah' : ''}`}>
-              {ins.waktu && <p className="ket">{ins.waktu}</p>}
-              <h3>{ins.judul}</h3>
-              <p>{ins.ket}</p>
-              {terkunci && <p className="ket">🔒 {terkunci}</p>}
-              <button
-                type="button"
-                className="hitung"
-                disabled={sudah || !!terkunci}
-                onClick={() => {
-                  setPesanKunci(null)
-                  setJenis(k)
-                  keTahap('identitas')
-                }}
-              >
-                {sudah ? '✓ Sudah dikerjakan' : terkunci ? 'Belum dibuka' : 'Mulai'}
-              </button>
-            </article>
-          )
-        })}
-      </div>
+      {[1, 2].map((p) => (
+        <div key={p}>
+          <h3 className="jarak-atas">Pertemuan {p}</h3>
+          <div className="daftar-sesi">
+            {Object.entries(INSTRUMEN)
+              .filter(([, ins]) => ins.pertemuan === p)
+              .map(([k, ins], i) => {
+                const { terkunci, sudah } = kunciTes(k)
+                return (
+                  <article key={k} className={`kartu sesi warna-${i + 1} ${sudah ? 'sudah' : ''}`}>
+                    {ins.waktu && <p className="ket">{ins.waktu}</p>}
+                    <h3>{ins.judul}</h3>
+                    <p>{ins.ket}</p>
+                    {terkunci && <p className="ket">🔒 {terkunci}</p>}
+                    <button
+                      type="button"
+                      className="hitung"
+                      disabled={sudah || !!terkunci}
+                      onClick={() => {
+                        setPesanKunci(null)
+                        setJenis(k)
+                        keTahap('identitas')
+                      }}
+                    >
+                      {sudah ? '✓ Sudah dikerjakan' : terkunci ? 'Belum dibuka' : 'Mulai'}
+                    </button>
+                  </article>
+                )
+              })}
+          </div>
+        </div>
+      ))}
 
       <h2 className="jarak-atas">Hasil Tersimpan</h2>
       <p className="ket">

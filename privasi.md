@@ -14,7 +14,7 @@ Pengguna aplikasi adalah **siswa SMP (anak di bawah umur)**. Dokumen ini mengiku
 ## 2. Data yang dikumpulkan
 | Data | Dipakai untuk | Tidak dikumpulkan |
 | --- | --- | --- |
-| Kode siswa (kelas + absen, mis. `8A-07`), kelas | menghubungkan pre-test, post-test, kuesioner | nama asli, alamat, nomor HP, foto wajah |
+| Kode siswa (kelas + absen, mis. `8A-07`), kelas | menghubungkan pre-test, post-test, dan kuesioner tiap pertemuan | nama asli, alamat, nomor HP, foto wajah |
 | Jawaban tes & kuesioner, durasi | analisis N-gain & beban kognitif | lokasi, kontak, akun media sosial |
 | Aktivitas belajar (waktu per langkah, salah, petunjuk, Bacakan) | melihat bagian materi yang sulit | rekaman layar / suara |
 

@@ -1,18 +1,24 @@
 """
-Analisis tes Mathematical Literacy (4 soal uraian, kisi-kisi dari dosen) untuk uji efektivitas aplikasi.
+Analisis tes Mathematical Literacy per pertemuan (soal uraian dari kisi-kisi dosen).
 
-Jawaban uraian dinilai MANUAL oleh peneliti dengan rubrik (docs/instrumen-cetak-literasi/3-Rubrik-...pdf),
-lalu skor tiap soal (0-6) diketik ke CSV dengan format templat_skor_literasi.csv:
+Desain: SETIAP pertemuan punya pre-test dan post-test sendiri (soal pre = soal post dalam satu pertemuan):
+  Pertemuan 1 (Sesi 1-2): 2 soal  -> jenis pretest1 / posttest1
+  Pertemuan 2 (Sesi 3)  : 2 soal  -> jenis pretest2 / posttest2
+Soal tiap pertemuan & indikatornya dibaca dari scripts/kisi-literasi.json (kolom "pertemuan").
 
-    nama,kelompok,jenis,s1,s2,s3,s4
-    8A-01,Belajar dengan aplikasi,pretest,2,1,3,0
+Jawaban uraian dinilai MANUAL dengan rubrik (docs/instrumen-cetak-literasi/5-Rubrik-...pdf), lalu skor tiap soal (0-6)
+diketik ke CSV dengan format templat_skor_literasi.csv:
+
+    nama,kelompok,jenis,s1,s2
+    8A-01,Belajar dengan aplikasi,pretest1,2,1
 
   nama      : kode siswa (jangan nama asli)
   kelompok  : "Belajar dengan aplikasi" atau "Tanpa aplikasi (RMT)"
-  jenis     : pretest atau posttest
-  s1..s4    : skor soal 1 (Reasoning), 2 (Formulating), 3 (Employing), 4 (Interpreting & Evaluating), masing-masing 0-6
+  jenis     : pretest1, posttest1, pretest2, atau posttest2
+  s1, s2    : skor soal 1 dan soal 2 pada tes pertemuan itu, masing-masing 0-6 (maks 12 per tes)
 
-Menghitung skor total (maks 24), selisih, N-gain, skor per indikator pre -> post, dan perbandingan kelompok.
+Menghitung per pertemuan: skor pre & post (/12), nilai (0-100), selisih, N-gain; gabungan kedua pertemuan (/24);
+skor per indikator pre -> post; dan perbandingan kelompok.
 
 Pemakaian:  python analisis_literasi.py skor_literasi.csv [--keluaran hasil_analisis]
 Hanya memakai library bawaan Python.
@@ -20,10 +26,21 @@ Hanya memakai library bawaan Python.
 
 import argparse
 import csv
+import json
 import os
 import sys
 
 from analisis import KELOMPOK_UJI, cetak_tabel, fmt, rata, svg_batang
+
+AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KISI = json.load(open(os.path.join(AKAR, "scripts", "kisi-literasi.json"), encoding="utf-8"))
+PERTEMUAN = (1, 2)
+SKOR_MAKS = 6  # per soal
+# indikator tiap soal per pertemuan, urut seperti di lembar tes, mis. {1: ["Formulating", "Employing"], ...}
+INDIKATOR = {p: [k["indikator"].split(" ")[0].rstrip(",") for k in KISI if k["pertemuan"] == p] for p in PERTEMUAN}
+SOAL_PER_TES = len(INDIKATOR[1])
+MAKS_TES = SKOR_MAKS * SOAL_PER_TES  # 12
+JENIS = [f"{j}{p}" for p in PERTEMUAN for j in ("pretest", "posttest")]
 
 
 def n_gain(pre, post):
@@ -39,22 +56,18 @@ def kategori_n_gain(g):
         return "-"
     return "tinggi" if g >= 0.7 else "sedang" if g >= 0.3 else "rendah"
 
-INDIKATOR_ML = ["Mathematical Reasoning", "Formulating", "Employing", "Interpreting & Evaluating"]
-SKOR_MAKS = 6  # per soal; total 24
-TOTAL_MAKS = SKOR_MAKS * len(INDIKATOR_ML)
-
 
 def baca_skor(path):
-    """Baca CSV skor rubrik; tiap baris = satu tes (pre/post) satu siswa."""
+    """Baca CSV skor rubrik; tiap baris = satu tes (pre/post satu pertemuan) satu siswa."""
     data, peringatan = [], []
     with open(path, encoding="utf-8-sig", newline="") as f:
         for i, b in enumerate(csv.DictReader(f), start=2):
             jenis = (b.get("jenis") or "").strip().lower().replace("-", "")
-            if jenis not in ("pretest", "posttest"):
-                peringatan.append(f"baris {i}: jenis '{b.get('jenis')}' bukan pretest/posttest, dilewati.")
+            if jenis not in JENIS:
+                peringatan.append(f"baris {i}: jenis '{b.get('jenis')}' bukan {'/'.join(JENIS)}, dilewati.")
                 continue
             skor = []
-            for k in range(1, len(INDIKATOR_ML) + 1):
+            for k in range(1, SOAL_PER_TES + 1):
                 teks = (b.get(f"s{k}") or "").strip().replace(",", ".")
                 try:
                     n = float(teks)
@@ -69,8 +82,12 @@ def baca_skor(path):
     return data, peringatan
 
 
+def persen(total, maks):
+    return None if total is None else 100 * total / maks
+
+
 def rekap(data):
-    """Gabungkan pre & post per siswa. Bila satu tes tercatat dua kali, yang dipakai yang pertama."""
+    """Gabungkan pre & post tiap pertemuan per siswa. Bila satu tes tercatat dua kali, yang dipakai yang pertama."""
     siswa, peringatan = {}, []
     for d in data:
         s = siswa.setdefault(d["nama"].lower(), {"nama": d["nama"], "kelompok": d["kelompok"]})
@@ -81,84 +98,97 @@ def rekap(data):
         s["kelompok"] = s["kelompok"] or d["kelompok"]
     hasil = []
     for s in siswa.values():
-        pre, post = s.get("pretest"), s.get("posttest")
-        tot_pre = sum(pre) if pre else None
-        tot_post = sum(post) if post else None
-        persen = lambda t: None if t is None else 100 * t / TOTAL_MAKS
-        hasil.append({
-            "nama": s["nama"], "kelompok": s["kelompok"], "pre": pre, "post": post,
-            "total_pre": tot_pre, "total_post": tot_post,
-            "selisih": None if tot_pre is None or tot_post is None else tot_post - tot_pre,
-            "n_gain": n_gain(persen(tot_pre), persen(tot_post)),
-        })
+        h = {"nama": s["nama"], "kelompok": s["kelompok"]}
+        for p in PERTEMUAN:
+            pre, post = s.get(f"pretest{p}"), s.get(f"posttest{p}")
+            tp, tq = (sum(pre) if pre else None), (sum(post) if post else None)
+            h[p] = {"pre": pre, "post": post, "total_pre": tp, "total_post": tq,
+                    "selisih": None if tp is None or tq is None else tq - tp,
+                    "n_gain": n_gain(persen(tp, MAKS_TES), persen(tq, MAKS_TES))}
+        lengkap = all(h[p]["total_pre"] is not None and h[p]["total_post"] is not None for p in PERTEMUAN)
+        gp = sum(h[p]["total_pre"] for p in PERTEMUAN) if lengkap else None
+        gq = sum(h[p]["total_post"] for p in PERTEMUAN) if lengkap else None
+        h["gabungan"] = {"total_pre": gp, "total_post": gq,
+                         "n_gain": n_gain(persen(gp, 2 * MAKS_TES), persen(gq, 2 * MAKS_TES))}
+        hasil.append(h)
     return hasil, peringatan
 
 
 def laporan(hasil):
-    print("=" * 70)
-    print("ANALISIS TES MATHEMATICAL LITERACY (4 soal uraian, skor maks 24)")
-    print("=" * 70)
+    print("=" * 74)
+    print(f"ANALISIS TES MATHEMATICAL LITERACY PER PERTEMUAN ({SOAL_PER_TES} soal uraian per tes, skor maks {MAKS_TES})")
+    print("=" * 74)
+    for p in PERTEMUAN:
+        cetak_tabel(
+            f"PERTEMUAN {p}: PRE-TEST -> POST-TEST (soal: {', '.join(INDIKATOR[p])})",
+            ["Nama", "Kelompok", f"Pre (/{MAKS_TES})", f"Post (/{MAKS_TES})", "Nilai pre", "Nilai post", "Selisih", "N-gain", "Kategori"],
+            [[h["nama"], h["kelompok"], fmt(h[p]["total_pre"], 1), fmt(h[p]["total_post"], 1),
+              fmt(persen(h[p]["total_pre"], MAKS_TES)), fmt(persen(h[p]["total_post"], MAKS_TES)), fmt(h[p]["selisih"], 1),
+              fmt(h[p]["n_gain"], 2), kategori_n_gain(h[p]["n_gain"])] for h in hasil],
+        )
     cetak_tabel(
-        "1. SKOR TOTAL, SELISIH, DAN N-GAIN",
-        ["Nama", "Kelompok", "Pre (/24)", "Post (/24)", "Selisih", "N-gain", "Kategori"],
-        [[h["nama"], h["kelompok"], fmt(h["total_pre"], 1), fmt(h["total_post"], 1), fmt(h["selisih"], 1),
-          fmt(h["n_gain"], 2), kategori_n_gain(h["n_gain"])] for h in hasil],
+        f"GABUNGAN PERTEMUAN 1 + 2 (skor maks {2 * MAKS_TES})",
+        ["Nama", "Kelompok", "Pre", "Post", "N-gain", "Kategori"],
+        [[h["nama"], h["kelompok"], fmt(h["gabungan"]["total_pre"], 1), fmt(h["gabungan"]["total_post"], 1),
+          fmt(h["gabungan"]["n_gain"], 2), kategori_n_gain(h["gabungan"]["n_gain"])] for h in hasil],
     )
-    print("   N-gain dihitung dari persentase skor (skor/24 x 100). Kategori Hake: >= 0,7 tinggi; 0,3-0,7 sedang; < 0,3 rendah.")
+    print("   N-gain dihitung dari persentase skor. Kategori Hake: >= 0,7 tinggi; 0,3-0,7 sedang; < 0,3 rendah.")
 
-    def sel(h, k):
-        pre = None if h["pre"] is None else h["pre"][k]
-        post = None if h["post"] is None else h["post"][k]
+    def sel(h, p, k):
+        pre = None if h[p]["pre"] is None else h[p]["pre"][k]
+        post = None if h[p]["post"] is None else h[p]["post"][k]
         return f"{fmt(pre, 1)} -> {fmt(post, 1)}"
 
-    cetak_tabel(
-        "2. SKOR PER INDIKATOR (0-6, pre -> post)",
-        ["Nama", "Kelompok", *INDIKATOR_ML],
-        [[h["nama"], h["kelompok"], *(sel(h, k) for k in range(len(INDIKATOR_ML)))] for h in hasil],
-    )
+    kolom = [f"P{p} {ind}" for p in PERTEMUAN for ind in INDIKATOR[p]]
+    cetak_tabel("SKOR PER INDIKATOR (0-6, pre -> post)", ["Nama", "Kelompok", *kolom],
+                [[h["nama"], h["kelompok"], *(sel(h, p, k) for p in PERTEMUAN for k in range(SOAL_PER_TES))] for h in hasil])
     kelompok = sorted({h["kelompok"] for h in hasil if h["kelompok"]})
     if len(kelompok) > 1:
         cetak_tabel(
-            "3. PERBANDINGAN KELOMPOK (rata-rata)",
-            ["Kelompok", "Siswa", "Pre", "Post", "N-gain", *INDIKATOR_ML],
-            [
-                [k, len(hs := [h for h in hasil if h["kelompok"] == k]), fmt(rata(h["total_pre"] for h in hs), 1),
-                 fmt(rata(h["total_post"] for h in hs), 1), fmt(rata(h["n_gain"] for h in hs), 2),
-                 *(f"{fmt(rata(h['pre'][i] for h in hs if h['pre']), 1)} -> {fmt(rata(h['post'][i] for h in hs if h['post']), 1)}"
-                   for i in range(len(INDIKATOR_ML)))]
-                for k in kelompok
-            ],
+            "PERBANDINGAN KELOMPOK (rata-rata N-gain)",
+            ["Kelompok", "Siswa", "N-gain P1", "N-gain P2", "N-gain gabungan"],
+            [[k, len(hs := [h for h in hasil if h["kelompok"] == k]), fmt(rata(h[1]["n_gain"] for h in hs), 2),
+              fmt(rata(h[2]["n_gain"] for h in hs), 2), fmt(rata(h["gabungan"]["n_gain"] for h in hs), 2)] for k in kelompok],
         )
         print("   Dengan 1 siswa per kelompok, hasil dibaca sebagai perbandingan dua kasus (deskriptif), bukan uji statistik.")
-    belum = [h["nama"] for h in hasil if h["pre"] is None or h["post"] is None]
+    belum = [f"{h['nama']} (P{p})" for h in hasil for p in PERTEMUAN if h[p]["pre"] is None or h[p]["post"] is None]
     if belum:
         print("\nCatatan: pre-test/post-test belum lengkap untuk: " + ", ".join(belum))
 
 
 def simpan(hasil, folder):
     os.makedirs(folder, exist_ok=True)
+    bulat = lambda v, d=3: None if v is None else round(v, d)
     with open(os.path.join(folder, "rekap_mathematical_literacy.csv"), "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["nama", "kelompok", "total_pre", "total_post", "selisih", "n_gain", "kategori",
-                    *(f"pre_{k}" for k in INDIKATOR_ML), *(f"post_{k}" for k in INDIKATOR_ML)])
+        kepala = ["nama", "kelompok"]
+        for p in PERTEMUAN:
+            kepala += [f"P{p}_pre", f"P{p}_post", f"P{p}_selisih", f"P{p}_n_gain", f"P{p}_kategori",
+                       *(f"P{p}_pre_{k}" for k in INDIKATOR[p]), *(f"P{p}_post_{k}" for k in INDIKATOR[p])]
+        w.writerow(kepala + ["gabungan_pre", "gabungan_post", "gabungan_n_gain", "gabungan_kategori"])
         for h in hasil:
-            w.writerow([h["nama"], h["kelompok"], h["total_pre"], h["total_post"], h["selisih"],
-                        None if h["n_gain"] is None else round(h["n_gain"], 3), kategori_n_gain(h["n_gain"]),
-                        *(h["pre"] or [None] * 4), *(h["post"] or [None] * 4)])
+            baris = [h["nama"], h["kelompok"]]
+            for p in PERTEMUAN:
+                r = h[p]
+                baris += [r["total_pre"], r["total_post"], r["selisih"], bulat(r["n_gain"]), kategori_n_gain(r["n_gain"]),
+                          *(r["pre"] or [None] * SOAL_PER_TES), *(r["post"] or [None] * SOAL_PER_TES)]
+            g = h["gabungan"]
+            w.writerow(baris + [g["total_pre"], g["total_post"], bulat(g["n_gain"]), kategori_n_gain(g["n_gain"])])
     warna = [("#9aa6f0", "#4b5bdc"), ("#f6b3cf", "#db2777"), ("#a7e3c3", "#1e7a3c")]
+    label = [f"P{p} {ind}" for p in PERTEMUAN for ind in INDIKATOR[p]]
     seri = []
     for k, kel in enumerate(sorted({h["kelompok"] or "-" for h in hasil})):
         hs = [h for h in hasil if (h["kelompok"] or "-") == kel]
         w_pre, w_post = warna[k % len(warna)]
-        bulat = lambda v: None if v is None else round(v, 1)
-        seri.append((f"{kel} - pre", w_pre, [bulat(rata(h["pre"][i] for h in hs if h["pre"])) for i in range(4)]))
-        seri.append((f"{kel} - post", w_post, [bulat(rata(h["post"][i] for h in hs if h["post"])) for i in range(4)]))
-    svg_batang("Mathematical Literacy per Indikator (skor 0-6)", INDIKATOR_ML, seri, SKOR_MAKS,
+        for nama, kunci, wr in ((f"{kel} - pre", "pre", w_pre), (f"{kel} - post", "post", w_post)):
+            seri.append((nama, wr, [bulat(rata(h[p][kunci][i] for h in hs if h[p][kunci]), 1)
+                                    for p in PERTEMUAN for i in range(SOAL_PER_TES)]))
+    svg_batang("Mathematical Literacy per Indikator & Pertemuan (skor 0-6)", label, seri, SKOR_MAKS,
                os.path.join(folder, "grafik_mathematical_literacy.svg"))
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Analisis tes Mathematical Literacy (skor rubrik)")
+    parser = argparse.ArgumentParser(description="Analisis tes Mathematical Literacy per pertemuan (skor rubrik)")
     parser.add_argument("csv", help="CSV skor rubrik (lihat templat_skor_literasi.csv)")
     parser.add_argument("--keluaran", default="hasil_analisis", help="folder untuk rekap CSV dan grafik")
     args = parser.parse_args()

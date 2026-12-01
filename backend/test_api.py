@@ -82,7 +82,7 @@ def test_hasil_tersimpan_tanpa_nama():
     kepala = masuk()
     jawaban = {"0": "c = 260 cm", "1": "", "2": "", "3": "", "_instrumen": "literasi"}
     r = klien.post("/api/hasil", headers=kepala, json={
-        "id": "h1", "jenis": "posttest", "mulai": "2026-11-17T01:00:00Z", "selesai": "2026-11-17T01:15:00Z", "jawaban": jawaban})
+        "id": "h1", "jenis": "posttest1", "mulai": "2026-11-17T01:00:00Z", "selesai": "2026-11-17T01:15:00Z", "jawaban": jawaban})
     assert r.json() == {"tersimpan": True, "baru": True}
     baris = main.db.semua("hasil")[0]
     assert baris["durasi_detik"] == 900 and baris["skor"] is None
@@ -117,7 +117,7 @@ def test_aktivitas_prasyarat_refleksi_dan_petunjuk():
 
 def test_tes_hanya_sekali_per_kode():
     kepala = masuk()
-    isi = {"id": "pre-1", "jenis": "pretest", "mulai": "2026-11-10T01:00:00Z", "selesai": "2026-11-10T01:10:00Z",
+    isi = {"id": "pre-1", "jenis": "pretest1", "mulai": "2026-11-10T01:00:00Z", "selesai": "2026-11-10T01:10:00Z",
            "jawaban": {"0": "x", "_instrumen": "literasi"}}
     assert klien.post("/api/hasil", headers=kepala, json=isi).status_code == 200
     # kiriman ulang yang sama (internet putus-sambung) tetap diterima, tidak dobel
@@ -131,7 +131,7 @@ def test_tes_hanya_sekali_per_kode():
 
 def test_tes_literasi_uraian_tanpa_skor_otomatis():
     kepala = masuk()
-    isi = {"id": "ml-1", "jenis": "pretest", "mulai": "2026-11-10T01:00:00Z", "selesai": "2026-11-10T01:30:00Z",
+    isi = {"id": "ml-1", "jenis": "pretest1", "mulai": "2026-11-10T01:00:00Z", "selesai": "2026-11-10T01:30:00Z",
            "jawaban": {"0": "c² = 100² + 240² = 67.600, c = 260 cm, beli tangga B", "1": "...", "_instrumen": "literasi"}}
     assert klien.post("/api/hasil", headers=kepala, json=isi).status_code == 200
     baris = main.db.semua("hasil")[0]
@@ -145,14 +145,14 @@ def test_soal_latihan_berjenjang():
 
 def test_rekap_peneliti_status_tes_dan_kuesioner():
     kepala = masuk()
-    klien.post("/api/hasil", headers=kepala, json={"id": "pre", "jenis": "pretest", "mulai": "2026-11-10T01:00:00Z",
+    klien.post("/api/hasil", headers=kepala, json={"id": "pre", "jenis": "pretest1", "mulai": "2026-11-10T01:00:00Z",
                                                    "selesai": "2026-11-10T01:10:00Z", "jawaban": {"0": "x", "_instrumen": "literasi"}})
     jawaban = {"b1": 2, "b2": 2, "b3": 2, "b4": 5, "b5": 5, "b6": 5, "b7": 8, "b8": 8, "b9": 8, "b10": 8}
     klien.post("/api/hasil", headers=kepala, json={"id": "k1", "jenis": "beban1", "mulai": "2026-11-10T02:00:00Z",
                                                    "selesai": "2026-11-10T02:05:00Z", "jawaban": jawaban})
     assert klien.get("/api/peneliti/rekap").status_code == 403
     data = klien.get("/api/peneliti/rekap", headers={"X-Kunci-Peneliti": main.KUNCI_PENELITI}).json()["siswa"][0]
-    assert (data["pretest"], data["posttest"], data["beban2"]) == (True, False, None)
+    assert (data["pretest1"], data["posttest1"], data["pretest2"], data["beban2"]) == (True, False, False, None)
     assert data["beban1"] == {"EL": 2.0, "IL": 5.0, "GL": 8.0}
 
 
@@ -169,5 +169,17 @@ def test_kuesioner_harian_tersimpan_dan_hanya_sekali_per_pertemuan():
     ulang = klien.post("/api/hasil", headers=kepala, json={"id": "k-lagi", "jenis": "beban1", "mulai": "2026-11-25T02:00:00Z",
                                                           "selesai": "2026-11-25T02:05:00Z", "jawaban": jawaban})
     assert ulang.status_code == 409
-    assert klien.post("/api/hasil", headers=kepala, json={"id": "k-x", "jenis": "leppink", "mulai": "2026-11-25T02:00:00Z",
+    for lama in ("pretest", "posttest", "leppink"):  # jenis lama (sebelum tes per pertemuan) ditolak
+        assert klien.post("/api/hasil", headers=kepala, json={"id": "k-x", "jenis": lama, "mulai": "2026-11-25T02:00:00Z",
                                                           "selesai": "2026-11-25T02:05:00Z", "jawaban": jawaban}).status_code == 422
+
+
+def test_pre_post_tiap_pertemuan_tersimpan_terpisah():
+    """Pertemuan 1 & 2 masing-masing punya pre-test dan post-test; tiap jenis hanya sekali per kode siswa."""
+    kepala = masuk()
+    for jenis in ("pretest1", "posttest1", "pretest2", "posttest2"):
+        isi = {"id": jenis, "jenis": jenis, "mulai": "2026-11-10T01:00:00Z", "selesai": "2026-11-10T01:20:00Z",
+               "jawaban": {"0": "x", "1": "y", "_instrumen": "literasi", "_pertemuan": int(jenis[-1])}}
+        assert klien.post("/api/hasil", headers=kepala, json=isi).status_code == 200
+        assert klien.post("/api/hasil", headers=kepala, json={**isi, "id": jenis + "-ulang"}).status_code == 409
+    assert sorted(b["jenis"] for b in main.db.semua("hasil")) == ["posttest1", "posttest2", "pretest1", "pretest2"]

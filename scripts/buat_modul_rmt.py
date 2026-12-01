@@ -11,8 +11,8 @@ Hasil (HTML, cetak ke PDF dengan browser):
   docs/pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.html
   docs/pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.html                 (pegangan mahasiswa pengajar)
 Penelitian berlangsung 2 pertemuan (sama dengan kelompok aplikasi):
-  Pertemuan 1 = pre-test, Sesi 1 & Sesi 2, Kuesioner Cognitive Load Pertemuan 1
-  Pertemuan 2 = Sesi 3, Latihan Soal (docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf), Kuesioner Pertemuan 2, post-test
+  Pertemuan 1 = Pre-test P1, Sesi 1 & Sesi 2, Kuesioner Cognitive Load Pertemuan 1, Post-test P1
+  Pertemuan 2 = Pre-test P2, Sesi 3, Latihan Soal (docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf), Kuesioner P2, Post-test P2
 """
 import json
 import os
@@ -242,15 +242,19 @@ def modul():
         'modul & LKPD ini, siswa kedua belajar dengan <b>pendekatan RMT dan bantuan aplikasi PELITA</b>. Isi materi, urutan '
         'langkah RMT, soal pre-test/post-test, dan kuesioner keduanya sama; yang berbeda hanya medianya (kertas atau aplikasi).</p>'
         '<table><tr><th style="width:16%">Pertemuan</th><th>Kegiatan berurutan</th><th style="width:14%">Waktu</th></tr>'
-        '<tr><td><b>Pertemuan 1</b><br><span class="kecil">3 JP</span></td><td>1) Pre-test Mathematical Literacy (docs/instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.pdf) · '
+        '<tr><td><b>Pertemuan 1</b><br><span class="kecil">3 JP</span></td><td>1) <b>Pre-test Pertemuan 1</b> (2 soal) · '
         '2) Cek prasyarat singkat (kuadrat & akar) · 3) <b>Sesi 1</b> dengan LKPD Sesi 1 · 4) <b>Sesi 2</b> dengan LKPD Sesi 2 · '
-        '5) <b>Kuesioner Cognitive Load Pertemuan 1</b> (docs/instrumen-cetak/3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf)</td>'
-        '<td>30 + 5 + 35 + 35 + 10 menit</td></tr>'
-        '<tr><td><b>Pertemuan 2</b><br><span class="kecil">3 JP</span></td><td>1) <b>Sesi 3</b> dengan LKPD Sesi 3 · '
-        '2) <b>Latihan Soal</b> (Fase III, minimal 5 soal) · 3) <b>Kuesioner Cognitive Load Pertemuan 2</b> '
-        '(docs/instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf) · 4) Post-test Mathematical Literacy (docs/instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.pdf)</td>'
-        '<td>40 + 35 + 10 + 30 menit</td></tr></table>'
-        '<p class="kecil">Kuesioner diisi di akhir kegiatan belajar setiap pertemuan, sebelum post-test, agar yang dinilai siswa '
+        '5) <b>Kuesioner Cognitive Load Pertemuan 1</b> · 6) <b>Post-test Pertemuan 1</b> (soal sama dengan pre-test P1)</td>'
+        '<td>15 + 5 + 35 + 35 + 10 + 15 menit</td></tr>'
+        '<tr><td><b>Pertemuan 2</b><br><span class="kecil">3 JP</span></td><td>1) <b>Pre-test Pertemuan 2</b> (2 soal) · '
+        '2) <b>Sesi 3</b> dengan LKPD Sesi 3 · 3) <b>Latihan Soal</b> (Fase III, minimal 5 soal) · '
+        '4) <b>Kuesioner Cognitive Load Pertemuan 2</b> · 5) <b>Post-test Pertemuan 2</b> (soal sama dengan pre-test P2)</td>'
+        '<td>15 + 40 + 30 + 10 + 15 menit</td></tr></table>'
+        '<p class="kecil">Soal tes Mathematical Literacy dibagi sesuai materi: Pertemuan 1 (Sesi 1–2, rumus & menghitung sisi miring) '
+        '= soal Tali Penyangga Tenda (Formulating) dan Ukuran Layar Televisi (Employing); Pertemuan 2 (Sesi 3, penerapan) = soal '
+        'Memilih Tangga (Reasoning) dan Papan Miring untuk Gerobak (Interpreting & Evaluating). Lembarnya di '
+        'docs/instrumen-cetak-literasi/ (1–4), rubrik di nomor 5. '
+        'Kuesioner diisi di akhir kegiatan belajar setiap pertemuan, sebelum post-test, agar yang dinilai siswa '
         'adalah usaha berpikir saat belajar hari itu. Identitas di semua lembar memakai <b>kode siswa</b> (mis. 8A-01), bukan nama.</p>')
     for sesi in SESI:
         baris = ""
@@ -261,15 +265,16 @@ def modul():
                       f'<td>{escape(l["rmt"]["fungsi"])}</td><td>{escape(l["isi"][0])}{ada_cek}</td></tr>')
         ke = pertemuan(sesi)
         if sesi["id"] == 1:
-            buka = ('Salam dan doa. Siswa mengerjakan <b>pre-test</b> (30 menit), lalu cek prasyarat singkat. '
+            buka = ('Salam dan doa. Siswa mengerjakan <b>Pre-test Pertemuan 1</b> (15 menit), lalu cek prasyarat singkat. '
                     '<b>Intensionalitas:</b> sampaikan tujuan. <b>Makna:</b> ')
             tutup_akhir = ''
         elif sesi["id"] == 2:
             buka = 'Lanjutan Pertemuan 1. <b>Intensionalitas:</b> sampaikan tujuan Sesi 2. <b>Makna:</b> '
-            tutup_akhir = (' Lalu siswa mengisi <b>Kuesioner Cognitive Load Pertemuan 1</b> (10 menit). '
-                           'Pertemuan 1 selesai.')
+            tutup_akhir = (' Lalu siswa mengisi <b>Kuesioner Cognitive Load Pertemuan 1</b> (10 menit) dan mengerjakan '
+                           '<b>Post-test Pertemuan 1</b> (15 menit). Pertemuan 1 selesai.')
         else:
-            buka = ('Salam dan doa, ulas singkat Sesi 1–2. <b>Intensionalitas:</b> sampaikan tujuan. <b>Makna:</b> ')
+            buka = ('Salam dan doa. Siswa mengerjakan <b>Pre-test Pertemuan 2</b> (15 menit), lalu ulas singkat Sesi 1–2. '
+                    '<b>Intensionalitas:</b> sampaikan tujuan. <b>Makna:</b> ')
             tutup_akhir = ' Lanjut ke Latihan Soal.'
         isi.append(f'<h2 class="halaman-baru">Pertemuan {ke} · Sesi {sesi["id"]}: {escape(sesi["judul"].split(": ", 1)[1])}</h2>'
                    f'<p><b>Tujuan pembelajaran:</b> {escape(sesi["tujuan"])}</p>'
@@ -285,22 +290,24 @@ def modul():
                    f'<th style="width:20%">Fungsi kognitif</th><th>Isi singkat & cek pemahaman</th></tr>{baris}</table>')
     isi.append('<h2 class="halaman-baru">Pertemuan 2 · Latihan Soal (Fase III), Kuesioner, dan Post-test</h2>'
                '<p>Setelah Sesi 3, siswa mengerjakan <b>Lembar Latihan Soal Pertemuan 2</b> (docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf, '
-               '35 menit, minimal 5 soal): soal berjenjang dari angka langsung, gambar yang diputar, sampai soal cerita, memakai '
+               '30 menit, minimal 5 soal): soal berjenjang dari angka langsung, gambar yang diputar, sampai soal cerita, memakai '
                'Strategi 5 Langkah. Guru memediasi dengan petunjuk bertingkat: (1) pertanyaan umum, (2) arahkan ke label sisi/sketsa, '
                '(3) sebutkan rumus yang tepat, (4) tunjukkan langkah tanpa hasil akhir.</p>'
                '<p>Sesudah latihan, siswa mengisi <b>Kuesioner Cognitive Load Pertemuan 2</b> (10 menit), lalu mengerjakan '
-               '<b>post-test</b> Mathematical Literacy (30 menit).</p>'
+               '<b>Post-test Pertemuan 2</b> (15 menit, soal sama dengan pre-test Pertemuan 2).</p>'
                '<h2>Asesmen</h2><table><tr><th style="width:22%">Jenis (RMT)</th><th>Bentuk</th></tr>'
                '<tr><td>Formatif</td><td>Cek pemahaman di tiap langkah LKPD, pengamatan guru terhadap fungsi kognitif dan bahasa '
                'matematika siswa, isian refleksi.</td></tr>'
-               '<tr><td>Sumatif</td><td>Tes Mathematical Literacy (4 soal uraian, rubrik per tahap, skor maks. 24).</td></tr>'
-               '<tr><td>Evaluatif</td><td>Nilai = total skor ÷ 24 × 100, dibandingkan sebelum dan sesudah pembelajaran.</td></tr></table>'
+               '<tr><td>Sumatif</td><td>Pre-test & post-test Mathematical Literacy di setiap pertemuan (2 soal uraian per tes, '
+               'rubrik per tahap, skor maks. 12 per tes).</td></tr>'
+               '<tr><td>Evaluatif</td><td>Nilai = total skor ÷ 12 × 100; N-gain pre → post dihitung per pertemuan dan gabungan '
+               'kedua pertemuan (skor maks. 24).</td></tr></table>'
                '<h2>Daftar bahan cetak</h2><ul>'
                '<li>LKPD Sesi 1 & 2 (Pertemuan 1), LKPD Sesi 3 (Pertemuan 2), dan Kunci Jawaban LKPD (folder ini)</li>'
                '<li>Materi ringkas: docs/materi/Materi-Teorema-Pythagoras.pdf</li>'
                '<li>Latihan Soal Pertemuan 2 dan kuncinya: docs/latihan-cetak/</li>'
                '<li>Kuesioner Cognitive Load Pertemuan 1 & 2: docs/instrumen-cetak/</li>'
-               '<li>Tes & rubrik Mathematical Literacy: docs/instrumen-cetak-literasi/</li></ul>')
+               '<li>Pre-test & post-test Pertemuan 1 dan 2, serta rubriknya: docs/instrumen-cetak-literasi/</li></ul>')
     return halaman("Modul Ajar RMT Teorema Pythagoras", "".join(isi))
 
 

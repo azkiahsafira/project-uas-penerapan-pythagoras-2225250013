@@ -34,8 +34,8 @@ const KODE_SESI_LATIHAN = 4 // kolom `sesi` tabel aktivitas (sama dengan data se
 export const TARGET_SOAL = TARGET_LATIHAN
 
 // Tripel Pythagoras (a, b, c) agar jawaban selalu bilangan bulat. Diambil dari materi PDF dan kelipatannya;
-// sengaja TIDAK memakai tripel butir pre-test/post-test (5-12-13, 6-8-10, 7-24-25, 8-15-17, 9-12-15,
-// 12-16-20, 27-36-45, 30-40-50) agar latihan tidak membocorkan soal tes (konten.md §5).
+// angkanya tidak sama dengan soal pre-test/post-test Mathematical Literacy (120-160-200, 72-96-120, 100-240-260,
+// 80-150-170) agar latihan tidak membocorkan soal tes (konten.md §5; diuji di tests/instrumen.test.mjs).
 const TRIPEL = [
   [3, 4, 5],
   [15, 20, 25],
@@ -403,7 +403,7 @@ export default function Latihan() {
     )
   }
 
-  // Pertemuan 2: dibuka setelah pre-test dan Sesi 3 (alur.js)
+  // Pertemuan 2: dibuka setelah Sesi 3 (alur.js)
   const terkunci = kunciLatihan()
   if (terkunci) return <Terkunci judul="Latihan Soal belum dibuka" pesan={terkunci} />
 

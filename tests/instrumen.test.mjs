@@ -3,6 +3,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { JENIS_INSTRUMEN, TARGET_LATIHAN, kunciBelajar, kunciSesi, kunciTes } from '../src/alur.js'
 import { SESI } from '../src/materi.js'
 import { KUESIONER_HARIAN, SKALA_PAAS, nilaiHarian } from '../src/tes.js'
 
@@ -44,12 +45,12 @@ test('angka latihan tidak sama dengan tripel soal pre/post-test Mathematical Lit
   }
 })
 
-test('tes Mathematical Literacy: 4 soal di aplikasi sama persis dengan rubrik, skor maks 6 per soal', () => {
+test('tes Mathematical Literacy: 4 soal (2 per pertemuan) sama persis dengan rubrik, skor maks 6 per soal', () => {
   const soal = JSON.parse(baca('src/data/soal-literasi.json'))
   const kisi = JSON.parse(baca('scripts/kisi-literasi.json'))
   assert.equal(soal.length, 4)
   soal.forEach((s, i) => {
-    assert.deepEqual([s.judul, s.teks, s.tanya], [kisi[i].judul, kisi[i].teks, kisi[i].tanya])
+    assert.deepEqual([s.pertemuan, s.judul, s.teks, s.tanya], [kisi[i].pertemuan, kisi[i].judul, kisi[i].teks, kisi[i].tanya])
     assert.equal(
       kisi[i].tahap.reduce((t, x) => t + x.skor, 0),
       6,
@@ -57,6 +58,24 @@ test('tes Mathematical Literacy: 4 soal di aplikasi sama persis dengan rubrik, s
   })
   assert.deepEqual(
     soal.map((s) => s.indikator.split(' ')[0]),
-    ['Mathematical', 'Formulating', 'Employing', 'Interpreting,'],
+    ['Formulating', 'Employing', 'Mathematical', 'Interpreting,'],
   )
+})
+
+test('alur 2 pertemuan: tiap pertemuan pre-test → belajar → kuesioner → post-test', () => {
+  const st = (x = {}) => ({ bebas: false, sesi: [], latihan: 0, ...Object.fromEntries(JENIS_INSTRUMEN.map((j) => [j, false])), ...x })
+  const buka = (jenis, x) => kunciTes(jenis, st(x)).terkunci === null
+  assert.ok(buka('pretest1') && !buka('beban1') && kunciBelajar(st()) !== null)
+  assert.ok(buka('beban1', { pretest1: true, sesi: [1, 2] }) && !buka('posttest1', { pretest1: true, sesi: [1, 2] }))
+  assert.ok(buka('posttest1', { pretest1: true, sesi: [1, 2], beban1: true }))
+  const p1 = { pretest1: true, sesi: [1, 2], beban1: true }
+  assert.match(kunciSesi(3, st(p1)), /Post-test Pertemuan 1/)
+  assert.ok(buka('pretest2', { ...p1, posttest1: true }))
+  assert.match(kunciSesi(3, st({ ...p1, posttest1: true })), /Pre-test Pertemuan 2/)
+  const p2 = { ...p1, posttest1: true, pretest2: true }
+  assert.equal(kunciSesi(3, st(p2)), null)
+  assert.ok(!buka('beban2', { ...p2, sesi: [1, 2, 3], latihan: TARGET_LATIHAN - 1 }))
+  assert.ok(buka('beban2', { ...p2, sesi: [1, 2, 3], latihan: TARGET_LATIHAN }))
+  assert.ok(!buka('posttest2', { ...p2, sesi: [1, 2, 3], latihan: 9 }) && buka('posttest2', { ...p2, beban2: true }))
+  assert.ok(buka('posttest2', { bebas: true })) // kode uji coba peneliti tidak dikunci
 })

@@ -1,13 +1,13 @@
 # Analisis Data Penelitian (Python)
 
 Desain uji coba: **2 siswa, 2 pertemuan**. Siswa 1 belajar dengan pendekatan **RMT tanpa aplikasi** (lembar cetak),
-siswa 2 dengan pendekatan **RMT dan bantuan aplikasi PELITA**. Keduanya mengerjakan pre-test & post-test Mathematical
-Literacy dan Kuesioner Harian Cognitive Load di akhir setiap pertemuan. Semua script hanya memakai library bawaan Python 3.
+siswa 2 dengan pendekatan **RMT dan bantuan aplikasi PELITA**. Keduanya mengerjakan pre-test & post-test di setiap pertemuan (Mathematical
+Literacy) dan Kuesioner Harian Cognitive Load di akhir kegiatan belajar setiap pertemuan. Semua script hanya memakai library bawaan Python 3.
 
 | Script | Mengolah |
 | --- | --- |
-| [ekspor_jawaban_literasi.py](ekspor_jawaban_literasi.py) | mencetak jawaban uraian pre/post-test dari aplikasi + rubrik, agar mudah dinilai |
-| [analisis_literasi.py](analisis_literasi.py) | skor rubrik pre/post-test kedua siswa: total /24, nilai 0–100, N-gain, skor per indikator |
+| [ekspor_jawaban_literasi.py](ekspor_jawaban_literasi.py) | mencetak jawaban uraian keempat tes dari aplikasi + rubrik, agar mudah dinilai |
+| [analisis_literasi.py](analisis_literasi.py) | skor rubrik pre/post-test tiap pertemuan: total /12, nilai 0–100, N-gain per pertemuan & gabungan (/24), skor per indikator |
 | [analisis.py](analisis.py) | Kuesioner Harian Cognitive Load (EL, IL, GL) Pertemuan 1 & 2, plus jejak belajar di aplikasi (`--aktivitas`) |
 
 ## Langkah
@@ -18,10 +18,10 @@ Literacy dan Kuesioner Harian Cognitive Load di akhir setiap pertemuan. Semua sc
 2. **Pre-test & post-test Mathematical Literacy**
    - Siswa dengan aplikasi: `python ekspor_jawaban_literasi.py hasil.csv` → `lembar_penilaian_literasi.html` (soal + jawaban + rubrik)
      dan `skor_literasi.csv` (baris siswa sudah terisi, kolom skor kosong).
-   - Siswa tanpa aplikasi: nilai lembar kertas ([1-Pre-test](../docs/instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.pdf),
-     [2-Post-test](../docs/instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.pdf)) dengan
-     [rubrik](../docs/instrumen-cetak-literasi/3-Rubrik-Penilaian-Mathematical-Literacy.pdf), lalu tambahkan barisnya ke `skor_literasi.csv`.
-   - Format ([templat_skor_literasi.csv](templat_skor_literasi.csv)): `nama,kelompok,jenis,s1,s2,s3,s4` (skor tiap soal 0–6).
+   - Siswa tanpa aplikasi: nilai keempat lembar kertas ([instrumen-cetak-literasi](../docs/instrumen-cetak-literasi) nomor 1–4)
+     dengan [rubrik](../docs/instrumen-cetak-literasi/5-Rubrik-Penilaian-Mathematical-Literacy.pdf), lalu tambahkan barisnya ke `skor_literasi.csv`.
+   - Format ([templat_skor_literasi.csv](templat_skor_literasi.csv)): `nama,kelompok,jenis,s1,s2`; `jenis` = `pretest1`,
+     `posttest1`, `pretest2`, atau `posttest2`; `s1`, `s2` = skor soal 1 dan 2 pada tes itu (0–6).
    - Jalankan `python analisis_literasi.py skor_literasi.csv`.
 3. **Kuesioner Harian Cognitive Load**
    - Siswa dengan aplikasi: datanya sudah ada di `hasil.csv` (jenis `beban1` = akhir Pertemuan 1, `beban2` = akhir Pertemuan 2).
@@ -41,8 +41,8 @@ Literacy dan Kuesioner Harian Cognitive Load di akhir setiap pertemuan. Semua sc
 
    | File | Isi |
    | ---- | --- |
-   | `rekap_mathematical_literacy.csv` | skor tiap soal, total, nilai, N-gain pre → post per siswa |
-   | `grafik_mathematical_literacy.svg` | skor per indikator, pre vs post |
+   | `rekap_mathematical_literacy.csv` | skor tiap soal, total, N-gain Pertemuan 1, Pertemuan 2, dan gabungan per siswa |
+   | `grafik_mathematical_literacy.svg` | skor per indikator & pertemuan, pre vs post |
    | `rekap_siswa.csv` | EL/IL/GL Pertemuan 1, Pertemuan 2, rata-rata, dan perubahan P1 → P2 per siswa |
    | `grafik_beban.svg` | EL, IL, GL per siswa (rata-rata kedua pertemuan) |
    | `grafik_beban_pertemuan.svg` | EL, IL, GL Pertemuan 1 vs Pertemuan 2 per kelompok |
@@ -64,8 +64,8 @@ Contoh keluarannya ada di folder [contoh_hasil/](contoh_hasil/).
 
 | Analisis | Rumus / aturan |
 | -------- | -------------- |
-| Skor Mathematical Literacy | jumlah skor rubrik 4 soal (maks. 24); nilai = skor ÷ 24 × 100 |
-| N-gain (Hake) | (nilai post − nilai pre) ÷ (100 − nilai pre); ≥ 0,7 tinggi, 0,3–0,7 sedang, < 0,3 rendah |
+| Skor Mathematical Literacy | per tes: jumlah skor rubrik 2 soal (maks. 12), nilai = skor ÷ 12 × 100; gabungan P1 + P2 maks. 24 |
+| N-gain (Hake) | (nilai post − nilai pre) ÷ (100 − nilai pre), dihitung per pertemuan dan gabungan; ≥ 0,7 tinggi, 0,3–0,7 sedang, < 0,3 rendah |
 | Cognitive load per pertemuan | rata-rata butir tiap komponen (EL = butir 1–3, IL = 4–6, GL = 7–10; skala usaha mental Paas 1–9) |
 | Cognitive load keseluruhan | rata-rata Pertemuan 1 & 2, serta perubahan P2 − P1. Kategori: < 3,67 rendah, 3,67–6,33 sedang, ≥ 6,34 tinggi. Harapan: EL rendah, IL terkelola, GL tinggi |
 | Perbandingan kelompok | RMT dengan aplikasi vs RMT tanpa aplikasi. Karena tiap kelompok 1 siswa, dibaca sebagai perbandingan dua kasus (deskriptif), bukan uji statistik |

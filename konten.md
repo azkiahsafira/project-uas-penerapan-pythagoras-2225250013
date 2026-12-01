@@ -41,14 +41,14 @@ Latihan Soal Pertemuan 2 berjenjang seperti "Latihan Berjenjang" di PDF: soal 1�
 tinggi layang-layang 20–21–29, jarak terpendek 15–20–25) + diagonal layar.
 
 Siswa RMT tanpa aplikasi mengerjakan [lembar latihan Pertemuan 2](docs/latihan-cetak) dengan jenjang & konteks yang sama
-(4 angka langsung, 4 dengan gambar diputar, 4 soal cerita), angka baru yang tidak ada di materi PDF maupun pre/post-test.
+(4 angka langsung, 4 dengan gambar diputar, 4 soal cerita), angka baru yang tidak ada di materi PDF maupun soal pre/post-test.
 
 ## 5. Aturan menulis soal
 - Angka memakai **tripel Pythagoras** agar hasil bilangan bulat (3–4–5, 5–12–13, 8–15–17, 7–24–25, 20–21–29, 9–40–41 dan kelipatannya).
 - Satuan selalu ditulis (cm, m, km, inci) dan masuk akal untuk konteksnya.
 - Kalimat ≤ 2 kalimat untuk soal tingkat 1–2; soal cerita tingkat 3 boleh 2–3 kalimat.
 - Kalimat pertanyaan jelas menyebut **apa yang dicari**.
-- **Soal latihan & materi tidak boleh memakai angka/konteks yang sama dengan butir pre-test/post-test** ([src/tes.js](src/tes.js)).
+- **Soal latihan & materi tidak boleh memakai angka/konteks yang sama dengan soal pre-test/post-test** ([src/data/soal-literasi.json](src/data/soal-literasi.json)).
 
 ## 6. Bank soal latihan (berjenjang)
 | Tingkat | Bentuk | Contoh |
@@ -60,7 +60,7 @@ Siswa RMT tanpa aplikasi mengerjakan [lembar latihan Pertemuan 2](docs/latihan-c
 Target: ≥ 10 soal per tingkat. Soal tingkat 3 di aplikasi dibuat acak dari tripel × konteks ([src/Latihan.jsx](src/Latihan.jsx)).
 
 ## 7. Instrumen penelitian
-- **Pre-test & post-test Mathematical Literacy**: 4 soal uraian (sama untuk pre & post), dinilai dengan rubrik ([src/data/soal-literasi.json](src/data/soal-literasi.json)); versi cetak di [docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi).
+- **Pre-test & post-test Mathematical Literacy di setiap pertemuan**: 2 soal uraian per pertemuan (pre = post dalam satu pertemuan), dinilai dengan rubrik ([src/data/soal-literasi.json](src/data/soal-literasi.json)); versi cetak di [docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi).
 - **Kuesioner Harian Cognitive Load** (lembar dosen): 10 butir usaha mental skala Paas 1–9 (EL 3, IL 3, GL 4), diisi di akhir Pertemuan 1 dan Pertemuan 2.
 - Kunci jawaban harus sama di `src/tes.js`, `analisis/analisis.py`, dan lembar kunci cetak.
 

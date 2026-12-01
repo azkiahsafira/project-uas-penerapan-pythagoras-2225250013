@@ -11,8 +11,9 @@
 
 import { createClient } from '@supabase/supabase-js'
 
-const url = import.meta.env.VITE_SUPABASE_URL
-const kunci = import.meta.env.VITE_SUPABASE_ANON_KEY
+const env = import.meta.env ?? {} // ?? {}: modul tetap bisa diimpor di pengujian Node (tanpa Vite)
+const url = env.VITE_SUPABASE_URL
+const kunci = env.VITE_SUPABASE_ANON_KEY
 
 export const supabase = url && kunci ? createClient(url, kunci, { auth: { persistSession: false } }) : null
 

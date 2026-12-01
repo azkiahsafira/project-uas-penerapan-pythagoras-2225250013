@@ -49,8 +49,8 @@ Tanda: `[x]` selesai · `[ ]` belum · 🔁 = perlu disesuaikan dengan revisi do
 
 ## D. Implementation
 - [ ] Uji coba di 2–3 HP Android (murah & menengah)
-- [ ] Pertemuan 1: bagikan kode siswa, pre-test, Sesi 1 & 2, Kuesioner Pertemuan 1
-- [ ] Pertemuan 2: Sesi 3, Latihan Soal (min. 5 soal), Kuesioner Pertemuan 2, post-test
+- [ ] Pertemuan 1: bagikan kode siswa, Pre-test P1, Sesi 1 & 2, Kuesioner P1, Post-test P1
+- [ ] Pertemuan 2: Pre-test P2, Sesi 3, Latihan Soal (min. 5 soal), Kuesioner P2, Post-test P2
 
 ## E. Evaluation
 - [ ] Analisis skor & N-gain Mathematical Literacy (`analisis_literasi.py`), cognitive load P1 & P2 (`analisis.py`), jejak belajar

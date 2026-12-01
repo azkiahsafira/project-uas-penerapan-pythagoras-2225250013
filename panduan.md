@@ -15,7 +15,7 @@ Alamat aplikasi: **https://pelita-azkiah-safira-pythagoras.vercel.app/**
 | **Belajar** | Sesi 1 → 2 → 3, berurutan | Jawab pertanyaan kecil di tiap langkah; tekan 🔊 **Bacakan** bila ingin mendengar |
 | **Kalkulator** | Hitung sisi miring/alas/tinggi + langkahnya | Untuk memeriksa hitunganmu |
 | **Latihan Soal** | Pertemuan 2 (setelah Sesi 3), minimal 5 soal | Baca pembahasan setelah menjawab |
-| **Tes** | Pre-test, Kuesioner Pertemuan 1 & 2, post-test | Kerjakan sendiri; menu lain terkunci selama tes |
+| **Tes** | Pre-test, kuesioner, dan post-test di tiap pertemuan | Kerjakan sendiri; menu lain terkunci selama tes |
 
 - Tombol **✨ Animasi** dan **🎵 Musik** ada di bawah/pojok layar; bisa dimatikan kapan saja.
 - Ketuk **Siku, Raka, Nisa**, atau sahabat kawaii (Kuadra, Lila, Hipo, Akar) untuk mendengar sapaan mereka.
@@ -26,8 +26,8 @@ Alamat aplikasi: **https://pelita-azkiah-safira-pythagoras.vercel.app/**
 ### 1. Alur 2 pertemuan
 | Pertemuan | Siswa RMT + aplikasi | Siswa RMT tanpa aplikasi (PDF dicetak) |
 | --- | --- | --- |
-| 1 | Tes → Pre-test, Belajar → cek prasyarat, Sesi 1, Sesi 2, lalu Tes → Kuesioner Pertemuan 1 | lembar pre-test, LKPD Sesi 1 & 2, Kuesioner Cognitive Load Pertemuan 1 (cetak) |
-| 2 | Belajar → Sesi 3, Latihan Soal (min. 5 soal), Tes → Kuesioner Pertemuan 2, lalu Post-test | LKPD Sesi 3, lembar latihan, Kuesioner Cognitive Load Pertemuan 2, lembar post-test |
+| 1 | Tes → Pre-test P1, Belajar → cek prasyarat, Sesi 1, Sesi 2, Tes → Kuesioner P1, Tes → Post-test P1 | folder *1 Pertemuan 1*: Pre-test P1, LKPD Sesi 1 & 2, Kuesioner P1, Post-test P1 |
+| 2 | Tes → Pre-test P2, Belajar → Sesi 3, Latihan Soal (min. 5 soal), Tes → Kuesioner P2, Tes → Post-test P2 | folder *2 Pertemuan 2*: Pre-test P2, LKPD Sesi 3, latihan, Kuesioner P2, Post-test P2 |
 
 ### 2. Sebelum mulai
 Ikuti checklist di [deploy.md](deploy.md) bagian 4 (hapus data uji, siapkan kode siswa, cetak lembar).
@@ -42,7 +42,7 @@ cd analisis
 python analisis_literasi.py skor_literasi.csv
 python analisis.py data.csv --kertas data_kertas.csv --aktivitas aktivitas.csv
 ```
-Hasil: skor & N-gain pre/post-test Mathematical Literacy, EL/IL/GL per pertemuan, perbandingan kedua siswa, jejak belajar,
+Hasil: skor & N-gain pre/post-test Mathematical Literacy tiap pertemuan, EL/IL/GL per pertemuan, perbandingan kedua siswa, jejak belajar,
 grafik SVG. Skor rubrik diketik ke `skor_literasi.csv` dan kuesioner kertas ke `data_kertas.csv` (lihat [analisis/README.md](analisis/README.md)).
 
 ## C. Masalah yang sering terjadi

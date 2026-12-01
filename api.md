@@ -61,7 +61,7 @@ Balasan 200: `{ "diterima": 1, "duplikat": 0 }` — `id` dari aplikasi membuat p
 
 ### `POST /hasil`
 ```json
-{ "id": "1794-def", "jenis": "posttest", "mulai": "...", "selesai": "...",
+{ "id": "1794-def", "jenis": "posttest1", "mulai": "...", "selesai": "...",
   "jawaban": { "0": "B", "1": "64", "2": "14" } }
 ```
 Untuk Kuesioner Harian (`jenis` = `beban1` akhir Pertemuan 1, `beban2` akhir Pertemuan 2): `"jawaban": { "b1": 3, "b2": 4, "...": 5, "b10": 7 }` (angka 1–9). Server menghitung EL = rata-rata b1–b3, IL = b4–b6, GL = b7–b10.

@@ -3,11 +3,14 @@
 Soal dibaca dari src/data/soal-literasi.json (sama persis dengan pre-test & post-test di menu Tes aplikasi),
 kisi-kisi & skor per tahap dari scripts/kisi-literasi.json (sama dengan Tabel 2 tugas kisi-kisi dosen).
 Kedua siswa penelitian (RMT tanpa aplikasi & RMT dengan aplikasi) mengerjakan soal yang sama.
+SETIAP pertemuan punya pre-test & post-test sendiri (2 soal sesuai materi pertemuan itu; soal pre = soal post).
 
 Pemakaian:  python scripts/buat_tes_literasi.py
-Hasil:      docs/instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.html   (awal Pertemuan 1)
-            docs/instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.html  (akhir Pertemuan 2)
-            docs/instrumen-cetak-literasi/3-Rubrik-Penilaian-Mathematical-Literacy.html (untuk peneliti)
+Hasil:      docs/instrumen-cetak-literasi/1-Pre-test-Pertemuan-1.html   (awal Pertemuan 1)
+            docs/instrumen-cetak-literasi/2-Post-test-Pertemuan-1.html  (akhir Pertemuan 1)
+            docs/instrumen-cetak-literasi/3-Pre-test-Pertemuan-2.html   (awal Pertemuan 2)
+            docs/instrumen-cetak-literasi/4-Post-test-Pertemuan-2.html  (akhir Pertemuan 2)
+            docs/instrumen-cetak-literasi/5-Rubrik-Penilaian-Mathematical-Literacy.html (pegangan mahasiswa)
 """
 import json
 import os
@@ -152,16 +155,27 @@ def halaman(judul, isi):
 SEMANGAT = ["Baca pelan-pelan, ya!", "Gambar dulu segitiganya!", "Cek lagi sisi miringnya!", "Hampir selesai, semangat!"]
 
 
-WAKTU_TES = {"pretest": ("Pre-test", "Awal Pertemuan 1, sebelum pembelajaran"),
-             "posttest": ("Post-test", "Akhir Pertemuan 2, setelah Kuesioner Cognitive Load Pertemuan 2")}
+WAKTU_TES = {
+    ("pretest", 1): "Awal Pertemuan 1, sebelum belajar",
+    ("posttest", 1): "Akhir Pertemuan 1, setelah Kuesioner Cognitive Load Pertemuan 1",
+    ("pretest", 2): "Awal Pertemuan 2, sebelum Sesi 3",
+    ("posttest", 2): "Akhir Pertemuan 2, setelah Kuesioner Cognitive Load Pertemuan 2",
+}
 
 
-def lembar_tes(jenis):
-    """Lembar pre-test / post-test (soal sama) untuk siswa kelas 8, baik yang belajar dengan maupun tanpa aplikasi."""
+def soal_pertemuan(p):
+    """(soal, kisi) milik pertemuan p, urut seperti di aplikasi."""
+    return [(s, k) for s, k in zip(SOAL, KISI) if s["pertemuan"] == p]
+
+
+def lembar_tes(jenis, pertemuan):
+    """Lembar pre-test / post-test satu pertemuan (soal pre = soal post) untuk siswa kelas 8, dengan maupun tanpa aplikasi."""
     kelas = 8
-    nama_tes, waktu = WAKTU_TES[jenis]
+    pasangan = soal_pertemuan(pertemuan)
+    nama_tes = f'{"Pre-test" if jenis == "pretest" else "Post-test"} Pertemuan {pertemuan}'
+    waktu = WAKTU_TES[(jenis, pertemuan)]
     # kode siswa sama dengan kode masuk aplikasi (kelas + huruf kelas - nomor absen), tanpa nama asli (privasi.md)
-    judul = f"{nama_tes} Mathematical Literacy"
+    judul = f"{nama_tes} · Mathematical Literacy"
     sub = f"Penerapan Teorema Pythagoras dalam Menyelesaikan Masalah · Matematika SMP Kelas VIII · {waktu}"
     tes = ('<div style="grid-column: 1 / -1">Kelompok:<span class="kotak"></span>RMT dengan aplikasi PELITA'
            '<span class="kotak"></span>RMT tanpa aplikasi</div>')
@@ -171,23 +185,24 @@ def lembar_tes(jenis):
            f'<p class="kecil" style="margin:6px 0 0">Kode siswa = kelas + huruf kelas, tanda -, lalu nomor absen '
            f'(contoh: <b>{kelas}A-07</b>). Tidak perlu menulis nama.</p></div>',
            '<div class="petunjuk"><strong>Petunjuk</strong><ol>'
-           '<li>Ada 4 soal cerita, satu soal per halaman. Kerjakan sendiri dan jujur; tidak apa-apa jika belum bisa, '
+           f'<li>Ada {len(pasangan)} soal cerita, satu soal per halaman. Kerjakan sendiri dan jujur; tidak apa-apa jika belum bisa, '
            'kerjakan semampunya.</li>'
            '<li>Setiap soal dikerjakan <b>per tahap</b>. Tulis jawabanmu di kotak tahap yang sesuai, berurutan mulai dari '
            'Tahap 1. Boleh menggambar.</li>'
            '<li>Jika belum bisa menyelesaikan satu tahap, tetap lanjutkan ke tahap berikutnya. Langkah yang benar tetap '
            'diberi nilai walaupun jawaban akhir keliru.</li>'
            '<li>Kotak <b>Skor</b> diisi oleh peneliti, siswa tidak perlu mengisinya.</li></ol></div>']
+    maks = sum(t["skor"] for _, k in pasangan for t in k["tahap"])
     # rekap skor di halaman 1 (diisi peneliti) agar total mudah dibaca saat lembar di-scan
     isi.append('<div class="rekap"><h2>Rekap skor (diisi peneliti)</h2><table><tr><th>Soal</th><th>Indikator</th>'
                '<th class="c" style="width:16%">Skor maks.</th><th class="c" style="width:18%">Skor siswa</th></tr>'
                + "".join(f'<tr><td>Soal {i} · {escape(k["judul"])}</td><td>{escape(k["indikator"])}</td>'
-                         f'<td class="c">{sum(t["skor"] for t in k["tahap"])}</td><td></td></tr>' for i, k in enumerate(KISI, 1))
-               + f'<tr><th colspan="2">Total skor</th><th class="c">{sum(t["skor"] for k in KISI for t in k["tahap"])}</th><td></td></tr>'
-               '<tr><th colspan="2">Nilai = total skor ÷ 24 × 100</th><th class="c">100</th><td></td></tr></table></div>')
-    n = len(SOAL)
+                         f'<td class="c">{sum(t["skor"] for t in k["tahap"])}</td><td></td></tr>' for i, (_, k) in enumerate(pasangan, 1))
+               + f'<tr><th colspan="2">Total skor</th><th class="c">{maks}</th><td></td></tr>'
+               f'<tr><th colspan="2">Nilai = total skor ÷ {maks} × 100</th><th class="c">100</th><td></td></tr></table></div>')
+    n = len(pasangan)
     lembar = []
-    for i, (s, k) in enumerate(zip(SOAL, KISI), 1):
+    for i, (s, k) in enumerate(pasangan, 1):
         tahap = "".join(f'<div class="tahap{" dua" if t["skor"] > 1 else ""}"><div class="tahap-kepala">'
                         f'<span><b>Tahap {m}</b> · {escape(t["label"])}</span>'
                         f'<span class="tahap-skor">Skor:<span></span>/ {t["skor"]}</span></div><div class="tahap-isi"></div></div>'
@@ -205,12 +220,15 @@ def lembar_tes(jenis):
 
 def rubrik():
     isi = [f'<div class="kepala">{MEREK}<span class="ucap">Untuk peneliti 📝</span>{MASKOT_KEPALA}<h1>Rubrik Penilaian Tes Mathematical Literacy</h1>'
-           '<p class="sub">Pre-test & post-test · siswa SMP kelas VIII · untuk peneliti, jangan dibagikan ke siswa · skor maksimum 6 per soal, total 24</p>'
+           '<p class="sub">Pre-test & post-test Pertemuan 1 dan Pertemuan 2 · siswa SMP kelas VIII · pegangan mahasiswa, jangan dibagikan ke siswa · skor maksimum 6 per soal, 12 per tes</p>'
            f'<p class="penyusun">{PENYUSUN_HTML}</p></div>']
     for i, k in enumerate(KISI, 1):
+        if i == 1 or KISI[i - 2]["pertemuan"] != k["pertemuan"]:
+            isi.append(f'<h2 class="rubrik-soal">Pertemuan {k["pertemuan"]} · pre-test & post-test (soal sama)</h2>')
         baris = "".join(f'<tr><td>Tahap {n}<br><span class="kecil">{escape(t["label"])}</span></td><td>{escape(t["isi"])}</td><td class="c">{t["skor"]}</td></tr>'
                         for n, t in enumerate(k["tahap"], 1))
-        isi.append(f'<h2 class="rubrik-soal">Soal {i} · {escape(k["indikator"])}</h2><p class="kecil">{escape(k["deskripsi"])}</p>'
+        no = [j for j, x in enumerate(KISI) if x["pertemuan"] == k["pertemuan"]].index(i - 1) + 1
+        isi.append(f'<h3 class="rubrik-soal">Soal {no} · {escape(k["indikator"])}</h3><p class="kecil">{escape(k["deskripsi"])}</p>'
                    f'<p><b>{escape(k["judul"])}.</b> {escape(k["teks"])} <b>{escape(k["tanya"])}</b></p>'
                    f'<table><tr><th style="width:17%">Tahap</th><th>Kisi-kisi jawaban</th><th class="c" style="width:9%">Skor</th></tr>'
                    f'{baris}<tr><th colspan="2">Skor maksimum</th><th class="c">{sum(t["skor"] for t in k["tahap"])}</th></tr></table>')
@@ -218,26 +236,32 @@ def rubrik():
                '<li>Skor penuh diberikan bila tahapan penyelesaian benar, prosedur tepat, dan kesimpulan sesuai konteks.</li>'
                '<li>Skor parsial tetap diberikan bila tahapan berpikir benar tetapi terjadi kesalahan hitung pada tahap berikutnya.</li>'
                '<li>Instrumen mengukur <b>proses</b> mathematical literacy, bukan hanya ketepatan jawaban akhir.</li></ul>')
-    kolom = "".join(f'<th class="c">S{i}</th>' for i in range(1, 5))
-    kosong = "".join('<td></td>' for _ in range(4))
-    # rekap penelitian: 2 siswa (RMT tanpa aplikasi & RMT dengan aplikasi), pre-test vs post-test
-    baris = "".join(f'<tr><td rowspan="2" style="height:30px">{kel}</td><td rowspan="2"></td><td>Pre-test</td>{kosong}<td></td><td></td>'
-                    f'<td rowspan="2"></td></tr><tr><td style="height:30px">Post-test</td>{kosong}<td></td><td></td></tr>'
-                    for kel in ("RMT tanpa aplikasi", "RMT dengan aplikasi PELITA"))
-    isi.append('<h2 class="halaman-baru">Lembar rekap skor pre-test & post-test</h2>'
-               '<p class="kecil">Diisi peneliti setelah menilai lembar jawaban (kertas untuk siswa tanpa aplikasi; jawaban di '
-               'aplikasi dicetak lewat analisis/ekspor_jawaban_literasi.py). Skor tiap soal 0–6. Nilai = total skor ÷ 24 × 100. '
-               'N-gain = (nilai post − nilai pre) ÷ (100 − nilai pre); ≥ 0,7 tinggi, 0,3–0,7 sedang, &lt; 0,3 rendah.</p>'
-               f'<table><tr><th>Kelompok</th><th>Kode siswa</th><th>Tes</th>{kolom}<th class="c">Total<br>(0–24)</th>'
-               f'<th class="c">Nilai<br>(0–100)</th><th class="c">N-gain</th></tr>{baris}</table>')
+    kosong = "<td></td><td></td>"
+    # rekap penelitian: 2 siswa (RMT tanpa aplikasi & RMT dengan aplikasi), pre-test vs post-test di tiap pertemuan
+    baris = "".join(
+        f'<tr><td rowspan="4" style="height:28px">{kel}</td><td rowspan="4"></td>'
+        + "</tr><tr>".join(f'{f"<td rowspan=2>P{p}</td>" if j == "Pre-test" else ""}<td>{j}</td>{kosong}<td></td><td></td>'
+                           f'{"<td rowspan=2></td>" if j == "Pre-test" else ""}'
+                           for p in (1, 2) for j in ("Pre-test", "Post-test")) + '</tr>'
+        for kel in ("RMT tanpa aplikasi", "RMT dengan aplikasi PELITA"))
+    isi.append('<h2 class="halaman-baru">Lembar rekap skor pre-test & post-test per pertemuan</h2>'
+               '<p class="kecil">Diisi setelah menilai lembar jawaban (kertas untuk siswa tanpa aplikasi; jawaban di aplikasi '
+               'dicetak lewat analisis/ekspor_jawaban_literasi.py). Skor tiap soal 0–6, total per tes 12. '
+               'Nilai = total skor ÷ 12 × 100. N-gain = (nilai post − nilai pre) ÷ (100 − nilai pre); '
+               '≥ 0,7 tinggi, 0,3–0,7 sedang, &lt; 0,3 rendah.</p>'
+               '<table><tr><th>Kelompok</th><th>Kode siswa</th><th>Pertemuan</th><th>Tes</th><th class="c">Soal 1</th>'
+               '<th class="c">Soal 2</th><th class="c">Total<br>(0–12)</th><th class="c">Nilai<br>(0–100)</th>'
+               f'<th class="c">N-gain</th></tr>{baris}</table>')
     return halaman("Rubrik Penilaian Tes Mathematical Literacy", "".join(isi))
 
 
 if __name__ == "__main__":
     os.makedirs(KELUAR, exist_ok=True)
-    for nama, isi in [("1-Pre-test-Mathematical-Literacy.html", lembar_tes("pretest")),
-                      ("2-Post-test-Mathematical-Literacy.html", lembar_tes("posttest")),
-                      ("3-Rubrik-Penilaian-Mathematical-Literacy.html", rubrik())]:
+    for nama, isi in [("1-Pre-test-Pertemuan-1.html", lembar_tes("pretest", 1)),
+                      ("2-Post-test-Pertemuan-1.html", lembar_tes("posttest", 1)),
+                      ("3-Pre-test-Pertemuan-2.html", lembar_tes("pretest", 2)),
+                      ("4-Post-test-Pertemuan-2.html", lembar_tes("posttest", 2)),
+                      ("5-Rubrik-Penilaian-Mathematical-Literacy.html", rubrik())]:
         with open(os.path.join(KELUAR, nama), "w", encoding="utf-8") as f:
             f.write(isi)
         print("tersimpan:", os.path.join("docs", "instrumen-cetak-literasi", nama))

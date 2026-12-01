@@ -503,7 +503,7 @@ export default function Belajar() {
               {selamat.id === 1
                 ? 'Sesi 2 sekarang sudah terbuka. Istirahat sebentar, lalu lanjut ya!'
                 : selamat.id === 2
-                  ? 'Pertemuan 1 selesai! Sekarang isi Kuesioner Pertemuan 1 di menu Tes. Sesi 3 dibuka di Pertemuan 2.'
+                  ? 'Kegiatan belajar Pertemuan 1 selesai! Sekarang di menu Tes isi Kuesioner Pertemuan 1, lalu Post-test Pertemuan 1. Sesi 3 dibuka di Pertemuan 2.'
                   : 'Kamu sudah menyelesaikan semua sesi. Lanjut terapkan ilmumu di menu Latihan Soal ya!'}
             </p>
             <button type="button" className="hitung" autoFocus onClick={() => setSelamat(null)}>
@@ -537,7 +537,7 @@ export default function Belajar() {
           </button>
         </p>
       )}
-      {/* Pertemuan 1: Belajar baru dibuka setelah pre-test dikumpulkan; Sesi 3 di Pertemuan 2 (alur.js) */}
+      {/* Pertemuan 1: Belajar baru dibuka setelah Pre-test P1; Sesi 3 setelah Post-test P1 & Pre-test P2 (alur.js) */}
       {kunciUmum && (
         <p className="info-terkunci" role="status">
           🔒 {kunciUmum}

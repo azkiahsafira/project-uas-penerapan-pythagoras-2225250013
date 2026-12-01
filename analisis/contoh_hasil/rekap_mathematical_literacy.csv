@@ -1,3 +1,3 @@
-﻿nama,kelompok,total_pre,total_post,selisih,n_gain,kategori,pre_Mathematical Reasoning,pre_Formulating,pre_Employing,pre_Interpreting & Evaluating,post_Mathematical Reasoning,post_Formulating,post_Employing,post_Interpreting & Evaluating
-Siswa A,Belajar dengan aplikasi,6.0,21.0,15.0,0.833,tinggi,2.0,1.0,3.0,0.0,5.0,6.0,6.0,4.0
-Siswa B,Tanpa aplikasi (RMT),6.0,16.0,10.0,0.556,sedang,1.0,2.0,2.0,1.0,4.0,4.0,5.0,3.0
+﻿nama,kelompok,P1_pre,P1_post,P1_selisih,P1_n_gain,P1_kategori,P1_pre_Formulating,P1_pre_Employing,P1_post_Formulating,P1_post_Employing,P2_pre,P2_post,P2_selisih,P2_n_gain,P2_kategori,P2_pre_Mathematical,P2_pre_Interpreting,P2_post_Mathematical,P2_post_Interpreting,gabungan_pre,gabungan_post,gabungan_n_gain,gabungan_kategori
+Siswa A,Belajar dengan aplikasi,3.0,11.0,8.0,0.889,tinggi,2.0,1.0,5.0,6.0,1.0,9.0,8.0,0.727,tinggi,1.0,0.0,5.0,4.0,4.0,20.0,0.8,tinggi
+Siswa B,Tanpa aplikasi (RMT),3.0,8.0,5.0,0.556,sedang,1.0,2.0,4.0,4.0,2.0,7.0,5.0,0.5,sedang,1.0,1.0,4.0,3.0,5.0,15.0,0.526,sedang

@@ -2,7 +2,8 @@
 // Bila VITE_API_URL kosong (backend belum dipasang), aplikasi tetap jalan dengan cara lama:
 // kode siswa diperiksa formatnya saja dan data dikirim langsung ke Supabase.
 
-export const API = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '')
+const env = import.meta.env ?? {} // ?? {}: modul tetap bisa diimpor di pengujian Node (tanpa Vite)
+export const API = (env.VITE_API_URL || '').replace(/\/$/, '')
 export const apiAktif = API !== ''
 
 const KUNCI_TOKEN = 'pythagoras-token'

@@ -3,9 +3,9 @@ Menyiapkan penilaian tes Mathematical Literacy (uraian) dari data aplikasi.
 
 Masukan : CSV ekspor tabel `hasil` dari Supabase (Table Editor -> hasil -> Export to CSV).
 Keluaran:
-  1. lembar_penilaian_literasi.html : untuk tiap siswa & tes (pre/post), soal + jawaban uraian siswa + rubrik per tahap
+  1. lembar_penilaian_literasi.html : untuk tiap siswa & tes (pre/post Pertemuan 1 & 2), soal + jawaban uraian + rubrik per tahap
      dengan kotak skor. Buka di browser lalu cetak/isi; skor parsial tetap diberikan per tahap (pedoman dosen).
-  2. skor_literasi.csv              : baris nama,kelompok,jenis dengan kolom s1..s4 KOSONG. Isi skor (0-6) tiap soal,
+  2. skor_literasi.csv              : baris nama,kelompok,jenis dengan kolom s1, s2 KOSONG. Isi skor (0-6) tiap soal,
      lalu jalankan:  python analisis_literasi.py skor_literasi.csv
      Bila skor_literasi.csv sudah ada, file tidak ditimpa (skor yang sudah diketik aman); hasil ditulis ke
      skor_literasi_baru.csv.
@@ -32,7 +32,7 @@ def baca_csv(path):
         baris_baris = list(csv.DictReader(f))
     data = []
     for b in baris_baris:
-        if ambil(b, "jenis") not in ("pretest", "posttest"):
+        if ambil(b, "jenis") not in URUTAN_JENIS:
             continue
         try:
             jawaban = json.loads(ambil(b, "jawaban") or "{}")
@@ -44,7 +44,9 @@ def baca_csv(path):
 
 AKAR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 KISI = os.path.join(AKAR, "scripts", "kisi-literasi.json")
-URUTAN_JENIS = {"pretest": 0, "posttest": 1}
+URUTAN_JENIS = {"pretest1": 0, "posttest1": 1, "pretest2": 2, "posttest2": 3}
+NAMA_JENIS = {"pretest1": "Pre-test Pertemuan 1", "posttest1": "Post-test Pertemuan 1",
+              "pretest2": "Pre-test Pertemuan 2", "posttest2": "Post-test Pertemuan 2"}
 
 
 def muat_kisi(path=KISI):
@@ -53,7 +55,7 @@ def muat_kisi(path=KISI):
 
 
 def jawaban_literasi(data):
-    """Ambil baris pre/post-test berjenis uraian literasi, tanpa data demo; urut per siswa lalu pre -> post.
+    """Ambil baris pre/post-test berjenis uraian literasi, tanpa data demo; urut per siswa lalu P1 pre, P1 post, P2 pre, P2 post.
     Bila satu tes tercatat ganda, yang dipakai yang pertama (sama dengan aturan analisis)."""
     terpilih, sudah = [], set()
     for d in sorted(data, key=lambda x: x["selesai"]):
@@ -73,7 +75,8 @@ def lembar_html(baris, kisi):
     bagian = []
     for d in baris:
         kartu = []
-        for i, k in enumerate(kisi):
+        soal = [k for k in kisi if k["pertemuan"] == int(d["jenis"][-1])]  # kunci "0", "1" = urutan soal di tes itu
+        for i, k in enumerate(soal):
             jawab = str(d["jawaban"].get(str(i), "")).strip() or "(tidak dijawab)"
             tahap = "".join(f'<tr><td>Tahap {n}</td><td>{escape(t["isi"])}</td><td class="c">{t["skor"]}</td><td></td></tr>'
                             for n, t in enumerate(k["tahap"], 1))
@@ -83,9 +86,9 @@ def lembar_html(baris, kisi):
                 f'<div class="jawab"><b>Jawaban siswa:</b><br>{escape(jawab).replace(chr(10), "<br>")}</div>'
                 f'<table><tr><th>Tahap</th><th>Kisi-kisi</th><th class="c">Maks</th><th class="c">Skor</th></tr>{tahap}'
                 f'<tr><th colspan="2">Jumlah soal {i + 1}</th><th class="c">6</th><th></th></tr></table>')
-        judul = f'{escape(d["nama"])} · {escape(d["kelompok"] or "-")} · {"Pre-test" if d["jenis"] == "pretest" else "Post-test"}'
+        judul = f'{escape(d["nama"])} · {escape(d["kelompok"] or "-")} · {NAMA_JENIS[d["jenis"]]}'
         bagian.append(f'<section><h2>{judul}</h2>{"".join(kartu)}'
-                      '<p class="total">Total (s1 + s2 + s3 + s4) = ……… / 24</p></section>')
+                      f'<p class="total">Total (s1 + s2) = ……… / {6 * len(soal)}</p></section>')
     gaya = ("body{font-family:'Segoe UI',Arial,sans-serif;color:#1d2a4d;font-size:11pt;margin:24px}"
             "section{break-after:page}h2{color:#1d4ed8;border-bottom:2px solid #bfdbfe}"
             ".jawab{border:1px solid #f9a8d4;background:#fff5fa;border-radius:8px;padding:8px;margin:6px 0}"
@@ -101,9 +104,9 @@ def lembar_html(baris, kisi):
 def tulis_csv_skor(baris, path):
     with open(path, "w", encoding="utf-8-sig", newline="") as f:
         w = csv.writer(f)
-        w.writerow(["nama", "kelompok", "jenis", "s1", "s2", "s3", "s4"])
+        w.writerow(["nama", "kelompok", "jenis", "s1", "s2"])
         for d in baris:
-            w.writerow([d["nama"], d["kelompok"], d["jenis"], "", "", "", ""])
+            w.writerow([d["nama"], d["kelompok"], d["jenis"], "", ""])
 
 
 def main():

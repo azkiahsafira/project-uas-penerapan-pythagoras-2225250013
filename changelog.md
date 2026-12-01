@@ -2,6 +2,20 @@
 
 Format: tanggal · versi · perubahan utama. Rincian lengkap ada di riwayat commit GitHub.
 
+## [3.4] · 1 Desember 2026 — Pre-test & post-test di setiap pertemuan
+- Sesuai arahan dosen, **setiap pertemuan** kini punya pre-test dan post-test sendiri:
+  Pertemuan 1 = Pre-test P1 → cek prasyarat → Sesi 1–2 → Kuesioner P1 → Post-test P1;
+  Pertemuan 2 = Pre-test P2 → Sesi 3 → Latihan Soal → Kuesioner P2 → Post-test P2. Urutan dikunci di `src/alur.js`
+  (Sesi 3 terbuka setelah Post-test P1 dan Pre-test P2); menu Tes dikelompokkan per pertemuan.
+- 4 soal Mathematical Literacy dari kisi-kisi dosen dibagi sesuai materi (tanpa soal baru): Pertemuan 1 = Tali Penyangga
+  Tenda (Formulating) & Ukuran Layar Televisi (Employing); Pertemuan 2 = Memilih Tangga (Reasoning) & Papan Miring untuk
+  Gerobak (Interpreting & Evaluating). Pre = post dalam satu pertemuan; skor maks. 12 per tes.
+- Jenis data baru `pretest1`, `posttest1`, `pretest2`, `posttest2` (backend, `schema.sql` Versi 5); jawaban mencatat `_pertemuan`.
+- Analisis skor per pertemuan (N-gain P1, P2, dan gabungan /24); format skor `nama,kelompok,jenis,s1,s2`.
+- Lembar cetak: 1-Pre-test P1, 2-Post-test P1, 3-Pre-test P2, 4-Post-test P2, 5-Rubrik (rekap per pertemuan); modul ajar,
+  paket folder per pertemuan, petunjuk, validasi ahli, narasi video, screenshot, dan dokumen disesuaikan.
+  Bukti percakapan AI diperbarui (339 pesan mahasiswa, 1019 jawaban AI). Versi cache PWA `pythagoras-v18`.
+
 ## [3.3] · 1 Desember 2026 — Revisi dosen: uji coba 2 siswa (RMT tanpa aplikasi vs RMT + aplikasi)
 - Desain uji coba dituliskan di README, modul ajar, dan analisis: 2 siswa, 2 pertemuan; siswa 1 belajar dengan pendekatan
   RMT tanpa aplikasi (PDF dicetak), siswa 2 dengan pendekatan RMT dan bantuan aplikasi; keduanya pre-test & post-test

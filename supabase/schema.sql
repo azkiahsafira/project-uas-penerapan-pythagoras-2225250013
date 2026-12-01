@@ -3,7 +3,7 @@
 
 create table if not exists public.hasil (
   id            text primary key,              -- dibuat oleh aplikasi
-  jenis         text not null check (jenis in ('pretest', 'posttest', 'leppink', 'beban1', 'beban2')),  -- lihat Versi 4
+  jenis         text not null,                  -- lihat Versi 5 untuk daftar jenis yang diizinkan
   nama          text not null,
   kelas         text not null,
   sekolah       text not null,
@@ -123,3 +123,13 @@ alter table public.aktivitas add constraint aktivitas_jenis_check
 alter table public.hasil drop constraint if exists hasil_jenis_check;
 alter table public.hasil add constraint hasil_jenis_check
   check (jenis in ('pretest', 'posttest', 'leppink', 'beban1', 'beban2'));
+
+
+-- =====================================================================
+-- Versi 5: pre-test & post-test di SETIAP pertemuan (revisi dosen).
+-- pretest1/posttest1 = Pertemuan 1, pretest2/posttest2 = Pertemuan 2 (tes Mathematical Literacy uraian,
+-- dinilai manual). Jenis lama tetap diizinkan hanya agar data lama (bila ada) tidak ditolak.
+-- =====================================================================
+alter table public.hasil drop constraint if exists hasil_jenis_check;
+alter table public.hasil add constraint hasil_jenis_check
+  check (jenis in ('pretest1', 'posttest1', 'pretest2', 'posttest2', 'beban1', 'beban2', 'pretest', 'posttest', 'leppink'));

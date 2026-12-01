@@ -16,7 +16,7 @@ siswa meningkat: merumuskan situasi nyata ke model matematika, menerapkan konsep
 
 | Kode | Tujuan | Ukuran keberhasilan |
 | --- | --- | --- |
-| T1 | Meningkatkan literasi matematis pada materi Pythagoras | N-gain pre-test → post-test ≥ 0,3 (sedang) |
+| T1 | Meningkatkan literasi matematis pada materi Pythagoras | N-gain pre-test → post-test tiap pertemuan ≥ 0,3 (sedang) |
 | T2 | Menekan beban yang tidak perlu (extraneous load) | Skor EL Kuesioner Harian ≤ 4 (skala 1–9) |
 | T3 | Mendorong pemahaman (germane load) | Skor GL Kuesioner Harian ≥ 6 (skala 1–9) |
 | T4 | Siswa makin mandiri | Jumlah petunjuk yang dipakai menurun dari soal awal ke soal lanjutan |
@@ -78,7 +78,7 @@ siswa meningkat: merumuskan situasi nyata ke model matematika, menerapkan konsep
 - **F7 Refleksi singkat** — satu pertanyaan "Mengapa…?" setelah soal kunci.
 - **F8 Cek kewajaran** — peringatan bila sisi miring tidak terpanjang.
 - **F9 Latihan berjenjang** (Pertemuan 2, minimal 5 soal).
-- **F10 Pre-test, post-test, Kuesioner Harian Cognitive Load** (pre-test awal P1, kuesioner akhir P1 & P2, post-test akhir P2), menu lain dikunci saat tes.
+- **F10 Pre-test, Kuesioner Harian Cognitive Load, post-test di setiap pertemuan** (P1 & P2), menu lain dikunci saat tes.
 - **F11 Pencatatan aktivitas** — waktu, salah, petunjuk dipakai, per langkah/soal → Supabase lewat backend.
 
 ### Lanjutan (bila waktu cukup)

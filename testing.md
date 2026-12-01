@@ -30,7 +30,7 @@ Uji unit yang direncanakan:
 | 3 | Salah 1× lalu 2× pada cek pemahaman | petunjuk muncul, lalu jawaban dibuka; pesan semangat tampil |
 | 4 | Benar pada cek pemahaman | layar perayaan ±2 detik, lalu kembali ke penjelasan |
 | 5 | Latihan 5 soal | progres "5 dari 5", setiap soal tercatat |
-| 6 | Pre-test → Kuesioner P1 → Kuesioner P2 → post-test | menu lain & hiasan & musik hilang saat tes; hasil tersimpan |
+| 6 | Pre-test P1 → Kuesioner P1 → Post-test P1 → Pre-test P2 → Kuesioner P2 → Post-test P2 | menu lain & hiasan & musik hilang saat tes; hasil tersimpan |
 | 7 | Mode pesawat (offline) lalu online | aplikasi tetap jalan; data terkirim otomatis saat online |
 | 8 | Tombol Bacakan | teks dibaca, bagian yang dibaca disorot, musik mengecil |
 | 9 | Tombol Animasi mati / Musik mati | animasi berhenti / musik berhenti, pilihan diingat |
@@ -41,12 +41,12 @@ Uji unit yang direncanakan:
 | 14 | Jawab sisi miring lebih pendek dari sisi lain | peringatan cek kewajaran, belum dinilai salah |
 | 15 | 3 soal benar tanpa bantuan | langkah 1–2 disembunyikan, petunjuk tinggal 3 tahap; salah sekali → bantuan muncul lagi |
 | 16 | Soal ke-3, 6, 9 | pertanyaan refleksi; "Soal berikutnya" terkunci sampai dijawab |
-| 17 | Kode baru, belum pre-test | Belajar & Latihan terkunci ("Kerjakan pre-test dulu"); kedua kuesioner & post-test "Belum dibuka" |
-| 18 | Pre-test dikumpulkan | pre-test "✓ Sudah dikerjakan"; Belajar terbuka; Latihan masih terkunci sampai Sesi 3 selesai |
+| 17 | Kode baru, belum Pre-test P1 | Belajar & Latihan terkunci ("Kerjakan Pre-test Pertemuan 1 dulu"); instrumen lain "Belum dibuka" |
+| 18 | Pre-test P1 dikumpulkan | "✓ Sudah dikerjakan"; Belajar terbuka; Sesi 3 terkunci sampai Post-test P1 & Pre-test P2 |
 | 19 | Sesi 3 selesai, latihan < 5 soal | Kuesioner Pertemuan 2 belum dibuka ("Latihan Soal minimal 5 soal") |
-| 20 | Kirim pre-test kedua (kode sama) ke backend | ditolak 409 `sudah_dikerjakan` |
+| 20 | Kirim Pre-test P1 kedua (kode sama) ke backend | ditolak 409 `sudah_dikerjakan` |
 | 21 | Kode kelompok "Uji coba peneliti" | semua bagian terbuka; data tidak ikut analisis |
-| 22 | Kerjakan pre-test | 4 soal cerita dengan kotak uraian; setelah dikumpulkan "akan dinilai oleh guru", skor kosong |
+| 22 | Kerjakan Pre-test P1 | 2 soal cerita (Tali Penyangga Tenda, Ukuran Layar Televisi) dengan kotak uraian; setelah dikumpulkan "akan dinilai oleh guru", skor kosong |
 
 ## 3. Uji perangkat Android
 

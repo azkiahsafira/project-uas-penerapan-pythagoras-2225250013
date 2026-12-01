@@ -108,7 +108,7 @@ Dari rumus tersebut diperoleh tiga bentuk:
   - **Cek kewajaran**: jawaban yang mustahil (mis. sisi miring lebih pendek) tidak langsung dinilai; siswa diajak memeriksa dulu (GL2).
   - **Refleksi "Mengapa…?"** setiap soal ke-3, dengan alasan tertulis opsional (GL4).
 - **Tes penelitian** (menu Tes):
-  - **Pre-test** (awal Pertemuan 1) dan **post-test** (akhir Pertemuan 2): tes Mathematical Literacy 4 soal uraian, tanpa umpan balik benar/salah agar tes tidak ikut mengajari.
+  - **Pre-test dan post-test di setiap pertemuan** (awal & akhir Pertemuan 1, awal & akhir Pertemuan 2): tes Mathematical Literacy 2 soal uraian per tes, tanpa umpan balik benar/salah agar tes tidak ikut mengajari.
   - **Kuesioner Harian Cognitive Load** (lembar dari dosen; rujukan Paas 1992, Paas dkk. 2003, Sweller dkk. 1998, Leppink dkk. 2013, Klepsch dkk. 2017): 10 butir usaha mental skala **1–9** (1 = sangat rendah, 5 = sedang, 9 = amat sangat tinggi), diisi di **akhir Pertemuan 1 dan akhir Pertemuan 2**. Butir 1–3 extraneous, 4–6 intrinsic, 7–10 germane load; tampil sebagai tombol angka 1–9 per butir.
   - Identitas memakai **kode siswa** (mis. 8A-01), bukan nama. Durasi pengerjaan dan nilai dicatat. Menu lain disembunyikan selama tes.
   - Hasil disimpan di perangkat lalu dikirim ke database **Supabase**. Jika internet putus, hasil tetap aman di perangkat dan dikirim ulang otomatis. Hasil juga bisa diunduh sebagai CSV.
@@ -150,55 +150,62 @@ Materi di [src/materi.js](src/materi.js) dirancang mengikuti *Cognitive Load The
 
 ## Alur Penelitian
 
-Penelitian berlangsung **2 pertemuan** (sesuai instrumen Kuesioner Harian Cognitive Load dari dosen yang diisi di akhir
-setiap pertemuan), untuk kelompok yang memakai aplikasi maupun yang diajar tanpa aplikasi:
+Penelitian berlangsung **2 pertemuan**. **Setiap pertemuan** memiliki **pre-test** di awal, kegiatan belajar dengan
+pendekatan RMT, **Kuesioner Cognitive Load** di akhir kegiatan belajar, lalu **post-test**:
 
 | Pertemuan | Urutan kegiatan | Menu di aplikasi |
 | --------- | --------------- | ---------------- |
-| 1 | Pre-test → cek prasyarat → Sesi 1 → Sesi 2 → **Kuesioner Pertemuan 1** | Tes → Pre-test, Belajar → cek prasyarat, Sesi 1, Sesi 2, lalu Tes → Kuesioner Pertemuan 1 |
-| 2 | Sesi 3 → Latihan Soal (min. 5 soal) → **Kuesioner Pertemuan 2** → post-test | Belajar → Sesi 3, Latihan Soal (label "Pertemuan 2 · Latihan"), Tes → Kuesioner Pertemuan 2, Tes → Post-test |
+| 1 | **Pre-test P1** → cek prasyarat → Sesi 1 → Sesi 2 → **Kuesioner P1** → **Post-test P1** | Tes → Pre-test Pertemuan 1, Belajar → cek prasyarat, Sesi 1, Sesi 2, Tes → Kuesioner Pertemuan 1, Tes → Post-test Pertemuan 1 |
+| 2 | **Pre-test P2** → Sesi 3 → Latihan Soal (min. 5 soal) → **Kuesioner P2** → **Post-test P2** | Tes → Pre-test Pertemuan 2, Belajar → Sesi 3, Latihan Soal, Tes → Kuesioner Pertemuan 2, Tes → Post-test Pertemuan 2 |
 
-**Urutan ini dikunci di aplikasi** ([src/alur.js](src/alur.js)) agar data valid: Belajar baru terbuka setelah pre-test; sesi
-harus berurutan; Kuesioner Pertemuan 1 terbuka setelah Sesi 1 & 2; **Sesi 3 baru terbuka setelah Kuesioner Pertemuan 1**
-(penanda Pertemuan 2); Latihan Soal setelah Sesi 3; Kuesioner Pertemuan 2 setelah Latihan minimal 5 soal; post-test setelah
-Kuesioner Pertemuan 2. Pre-test, kedua kuesioner, dan post-test **hanya sekali** per kode siswa (backend juga menolak percobaan kedua). Kode kelompok
-`Uji coba peneliti` (mis. `8Z-99`, untuk demo ke dosen) tidak dikunci dan tidak ikut dianalisis.
+**Urutan ini dikunci di aplikasi** ([src/alur.js](src/alur.js)) agar data valid: Belajar baru terbuka setelah Pre-test P1;
+sesi harus berurutan; Kuesioner P1 terbuka setelah Sesi 1 & 2; Post-test P1 setelah Kuesioner P1; Pre-test P2 setelah
+Post-test P1; **Sesi 3 baru terbuka setelah Pre-test P2**; Latihan Soal setelah Sesi 3; Kuesioner P2 setelah Latihan minimal
+5 soal; Post-test P2 setelah Kuesioner P2. Setiap instrumen **hanya sekali** per kode siswa (backend juga menolak percobaan
+kedua). Kode kelompok `Uji coba peneliti` (mis. `8Z-99`, untuk demo ke dosen) tidak dikunci dan tidak ikut dianalisis.
 
 **Desain uji coba (arahan dosen):** 2 siswa, 2 pertemuan. **Siswa 1** belajar matematika dengan **pendekatan RMT tanpa
-aplikasi** (guru mengajar dengan lembar cetak). **Siswa 2** belajar dengan **pendekatan RMT dan bantuan aplikasi PELITA**.
-Keduanya mengerjakan pre-test Mathematical Literacy sebelum pembelajaran, Kuesioner Cognitive Load di akhir setiap
-pertemuan, dan post-test Mathematical Literacy di akhir pembelajaran. Isi kedua jalur **sama** (soal tes, butir kuesioner,
-materi, langkah RMT); yang berbeda hanya medianya.
+aplikasi** (mahasiswa mengajar dengan lembar cetak). **Siswa 2** belajar dengan **pendekatan RMT dan bantuan aplikasi PELITA**.
+Keduanya mengerjakan pre-test & post-test Mathematical Literacy dan Kuesioner Cognitive Load di **setiap pertemuan**. Isi kedua
+jalur **sama** (soal tes, butir kuesioner, materi, langkah RMT); yang berbeda hanya medianya.
 
 | Kegiatan | Siswa 2: RMT + aplikasi | Siswa 1: RMT tanpa aplikasi (PDF dicetak) |
 | --- | --- | --- |
-| Pre-test (awal P1) | menu Tes → Pre-test | [1-Pre-test-Mathematical-Literacy.pdf](docs/instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.pdf) |
-| Cek prasyarat, Sesi 1–2 (P1) | menu Belajar | [LKPD Sesi 1 & 2](docs/pembelajaran-tanpa-aplikasi) (cek prasyarat ada di LKPD Sesi 1) |
-| Kuesioner akhir P1 | menu Tes → Kuesioner Pertemuan 1 | [3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf](docs/instrumen-cetak/3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf) |
-| Sesi 3 (P2) | menu Belajar | [LKPD Sesi 3](docs/pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.pdf) |
-| Latihan Soal (P2) | menu Latihan Soal (min. 5 soal) | [lembar latihan](docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf) (min. 5 soal) |
-| Kuesioner akhir P2 | menu Tes → Kuesioner Pertemuan 2 | [4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf](docs/instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf) |
-| Post-test (akhir P2) | menu Tes → Post-test | [2-Post-test-Mathematical-Literacy.pdf](docs/instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.pdf) |
+| Pre-test P1 | menu Tes → Pre-test Pertemuan 1 | [1-Pre-test-Pertemuan-1.pdf](docs/instrumen-cetak-literasi/1-Pre-test-Pertemuan-1.pdf) |
+| Cek prasyarat, Sesi 1–2 | menu Belajar | [LKPD Sesi 1 & 2](docs/pembelajaran-tanpa-aplikasi) (cek prasyarat ada di LKPD Sesi 1) |
+| Kuesioner P1 | menu Tes → Kuesioner Pertemuan 1 | [3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf](docs/instrumen-cetak/3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf) |
+| Post-test P1 | menu Tes → Post-test Pertemuan 1 | [2-Post-test-Pertemuan-1.pdf](docs/instrumen-cetak-literasi/2-Post-test-Pertemuan-1.pdf) |
+| Pre-test P2 | menu Tes → Pre-test Pertemuan 2 | [3-Pre-test-Pertemuan-2.pdf](docs/instrumen-cetak-literasi/3-Pre-test-Pertemuan-2.pdf) |
+| Sesi 3 | menu Belajar | [LKPD Sesi 3](docs/pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.pdf) |
+| Latihan Soal | menu Latihan Soal (min. 5 soal) | [lembar latihan](docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf) (min. 5 soal) |
+| Kuesioner P2 | menu Tes → Kuesioner Pertemuan 2 | [4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf](docs/instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf) |
+| Post-test P2 | menu Tes → Post-test Pertemuan 2 | [4-Post-test-Pertemuan-2.pdf](docs/instrumen-cetak-literasi/4-Post-test-Pertemuan-2.pdf) |
 
-Guru memakai [Modul Ajar RMT](docs/pembelajaran-tanpa-aplikasi/0-Modul-Ajar-RMT-Teorema-Pythagoras.pdf) untuk kedua siswa,
-serta [kunci LKPD](docs/pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.pdf),
+Mahasiswa memakai [Modul Ajar RMT](docs/pembelajaran-tanpa-aplikasi/0-Modul-Ajar-RMT-Teorema-Pythagoras.pdf) untuk kedua
+siswa, serta [kunci LKPD](docs/pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.pdf),
 [kunci latihan](docs/latihan-cetak/2-Kunci-Latihan-Pertemuan-2.pdf), dan
-[rubrik tes](docs/instrumen-cetak-literasi/3-Rubrik-Penilaian-Mathematical-Literacy.pdf). Materi ringkas:
+[rubrik tes](docs/instrumen-cetak-literasi/5-Rubrik-Penilaian-Mathematical-Literacy.pdf). Materi ringkas:
 [docs/materi](docs/materi/Materi-Teorema-Pythagoras.pdf). Semua PDF dibuat otomatis dari isi aplikasi
 (`python scripts/buat_modul_rmt.py`, `python scripts/buat_tes_literasi.py`, `node scripts/buat-lembar-tes.mjs`,
-`python scripts/buat_lembar_latihan.py`), sehingga isinya selalu sama dengan aplikasi.
+`python scripts/buat_lembar_latihan.py`), lalu disusun per pertemuan dengan `python scripts/buat_paket_cetak.py`.
 
 Sebelum uji ke siswa (tahap Development ADDIE), aplikasi divalidasi ahli memakai **lembar validasi ahli materi dan ahli media**
 ([docs/validasi](docs/validasi), dibuat dengan `node scripts/buat-lembar-validasi.mjs`).
 
 ### Instrumen
 
-- **Pre-test & post-test Mathematical Literacy**: 4 soal uraian penerapan teorema Pythagoras sesuai kisi-kisi dosen
-  ([src/data/soal-literasi.json](src/data/soal-literasi.json)), satu per indikator: Mathematical Reasoning, Formulating,
-  Employing, Interpreting & Evaluating; skor per tahap, maks. 6 per soal, total 24. Pre-test dan post-test memakai soal yang
-  sama, di aplikasi maupun di kertas. Jawaban uraian dinilai manual dengan rubrik
+- **Pre-test & post-test Mathematical Literacy di setiap pertemuan**: 4 soal uraian sesuai kisi-kisi dosen
+  ([src/data/soal-literasi.json](src/data/soal-literasi.json)), dibagi sesuai materi tiap pertemuan; pre-test dan post-test
+  satu pertemuan memakai soal yang sama, di aplikasi maupun di kertas:
+
+  | Pertemuan | Materi | Soal (indikator) | Skor maks. per tes |
+  | --- | --- | --- | --- |
+  | 1 | Sesi 1–2: segitiga siku-siku, rumus Pythagoras, menghitung sisi miring | Tali Penyangga Tenda (Formulating), Ukuran Layar Televisi (Employing) | 12 |
+  | 2 | Sesi 3: penerapan dalam masalah sehari-hari | Memilih Tangga (Mathematical Reasoning), Papan Miring untuk Gerobak (Interpreting & Evaluating) | 12 |
+
+  Skor per tahap, maks. 6 per soal. Jawaban uraian dinilai manual dengan rubrik
   ([docs/instrumen-cetak-literasi](docs/instrumen-cetak-literasi), `python scripts/buat_tes_literasi.py`); analisis:
-  `python analisis/analisis_literasi.py skor_literasi.csv` (skor /24, nilai 0–100, N-gain).
+  `python analisis/analisis_literasi.py skor_literasi.csv` (skor /12, nilai 0–100, N-gain per pertemuan dan gabungan /24).
 
 - **Kuesioner Harian Cognitive Load** (lembar dari dosen; rujukan Paas 1992, Paas dkk. 2003, Sweller dkk. 1998, Leppink dkk. 2013, Klepsch dkk. 2017): 10 butir usaha mental skala **1–9** (1 = sangat rendah, 5 = sedang, 9 = amat sangat tinggi), diisi di **akhir Pertemuan 1 dan akhir Pertemuan 2**. Setiap butir berbentuk "Seberapa besar usaha berpikir yang kamu keluarkan untuk … hari ini?".
   Skor tiap komponen per pertemuan adalah rata-rata butirnya, lalu dibandingkan Pertemuan 1 vs 2 dan dirata-rata:
@@ -300,7 +307,7 @@ Ada dua tabel. Skema dan aturan keamanannya ada di [supabase/schema.sql](supabas
 
 | Tabel | Isi |
 | ----- | --- |
-| `hasil` | pre-test, post-test, dan Kuesioner Harian (`beban1` = Pertemuan 1, `beban2` = Pertemuan 2; jawaban, durasi, IL/EL/GL) |
+| `hasil` | pre-test & post-test tiap pertemuan (`pretest1`, `posttest1`, `pretest2`, `posttest2`; jawaban uraian, durasi) dan Kuesioner Harian (`beban1`, `beban2`; IL/EL/GL) |
 | `aktivitas` | proses belajar di menu Belajar: tiap **langkah** (lama waktu, berapa kali salah, hasil pertanyaan: benar / jawaban dibuka, berapa kali tombol Bacakan dipakai) dan tiap **sesi** (total waktu, total salah, selesai / keluar di tengah); serta tiap soal **latihan** Pertemuan 2 (`sesi` = 4 sebagai kode latihan, `langkah` = nomor soal, hasil benar / salah / menyerah) |
 
 Sebelum mulai Sesi 1, siswa mengisi nama sekali ("Kenalan dulu, yuk!"); nama yang sama dipakai juga di menu Tes.
@@ -353,7 +360,7 @@ Untuk menyambungkan aplikasi ke backend, isi `VITE_API_URL` di `.env` (mis. `htt
 
 ## Analisis Data (Python)
 
-Script [analisis/analisis_literasi.py](analisis/analisis_literasi.py) mengolah skor rubrik pre-test & post-test Mathematical Literacy (skor /24, nilai, N-gain, skor per indikator, perbandingan kedua siswa). Script [analisis/analisis.py](analisis/analisis.py) mengolah Kuesioner Harian Cognitive Load (EL, IL, GL Pertemuan 1, Pertemuan 2, perubahan & rata-ratanya, perbandingan kelompok) dari CSV ekspor tabel `hasil` dan lembar kertas, serta grafik SVG. Dengan opsi `--aktivitas`, script juga menganalisis tabel `aktivitas`: rata-rata waktu dan jumlah salah tiap langkah materi, waktu tiap sesi, langkah yang paling lama/paling banyak salah (indikasi intrinsic load), serta rekap Latihan Soal Pertemuan 2 per siswa (jumlah soal, persentase benar, rata-rata waktu per soal). Hanya memakai library bawaan Python. Petunjuk lengkap ada di [analisis/README.md](analisis/README.md).
+Script [analisis/analisis_literasi.py](analisis/analisis_literasi.py) mengolah skor rubrik pre-test & post-test Mathematical Literacy tiap pertemuan (skor /12, nilai, N-gain per pertemuan & gabungan, skor per indikator, perbandingan kedua siswa). Script [analisis/analisis.py](analisis/analisis.py) mengolah Kuesioner Harian Cognitive Load (EL, IL, GL Pertemuan 1, Pertemuan 2, perubahan & rata-ratanya, perbandingan kelompok) dari CSV ekspor tabel `hasil` dan lembar kertas, serta grafik SVG. Dengan opsi `--aktivitas`, script juga menganalisis tabel `aktivitas`: rata-rata waktu dan jumlah salah tiap langkah materi, waktu tiap sesi, langkah yang paling lama/paling banyak salah (indikasi intrinsic load), serta rekap Latihan Soal Pertemuan 2 per siswa (jumlah soal, persentase benar, rata-rata waktu per soal). Hanya memakai library bawaan Python. Petunjuk lengkap ada di [analisis/README.md](analisis/README.md).
 
 ```bash
 cd analisis
@@ -403,7 +410,7 @@ aplikasi-pythagoras/
     ├── Hewan.jsx     anak ayam, bebek, panda, katak, anjing + HewanHidup (hewan yang bisa ditaruh di mana saja)
     ├── kalimat.js    semua kalimat sapaan karakter & suara hewan (mudah diubah)
     ├── Ikon.jsx      ikon menu
-    ├── Tes.jsx       pre-test, post-test, Kuesioner Harian Pertemuan 1 & 2
+    ├── Tes.jsx       pre-test, kuesioner, post-test Pertemuan 1 & 2
     ├── tes.js        soal tes dan butir kuesioner
     ├── penyimpanan.js penyimpanan hasil, kirim ke Supabase, ekspor CSV
     ├── supabase.js   koneksi ke Supabase

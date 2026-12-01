@@ -1,39 +1,6 @@
 [
   {
-    "indikator": "Mathematical Reasoning",
-    "deskripsi": "Siswa mampu mengidentifikasi hubungan matematis, membandingkan alternatif, memberikan alasan, dan menentukan keputusan yang dapat dipertanggungjawabkan.",
-    "judul": "Memilih Tangga",
-    "teks": "Pak Rudi akan membersihkan AC yang terpasang di dinding rumah. Bagian bawah AC berada 240 cm di atas lantai. Agar aman, kaki tangga harus diletakkan 100 cm dari dinding dan ujung atas tangga harus menyentuh bagian bawah AC. Sebuah toko menjual tiga tangga: Tangga A panjangnya 250 cm seharga Rp280.000, Tangga B panjangnya 270 cm seharga Rp320.000, dan Tangga C panjangnya 300 cm seharga Rp390.000. Pak Rudi ingin tangga yang cukup panjang dengan harga semurah mungkin.",
-    "tanya": "Tangga mana yang sebaiknya dibeli Pak Rudi? Jelaskan alasan matematis Anda.",
-    "tahap": [
-      {
-        "label": "Memahami masalah (gambar/sketsa & rencana)",
-        "isi": "Tangga, dinding, dan lantai membentuk segitiga siku-siku dengan sudut siku-siku di kaki dinding. Tangga adalah sisi miring. Jadi saya harus menghitung dulu panjang tangga minimal yang dibutuhkan, baru membandingkan ketiga tangga dan harganya.",
-        "skor": 1
-      },
-      {
-        "label": "Perhitungan & perbandingan panjang",
-        "isi": "Panjang tangga minimal: c² = 100² + 240² = 10.000 + 57.600 = 67.600, sehingga c = √67.600 = 260 cm. Tangga A: 250 cm < 260 cm (tidak sampai ke AC). Tangga B: 270 cm ≥ 260 cm (cukup). Tangga C: 300 cm ≥ 260 cm (cukup).",
-        "skor": 2
-      },
-      {
-        "label": "Membandingkan pilihan",
-        "isi": "Tangga yang memenuhi syarat hanya B dan C. Dibandingkan harganya: Rp320.000 < Rp390.000.",
-        "skor": 1
-      },
-      {
-        "label": "Keputusan",
-        "isi": "Pak Rudi sebaiknya membeli Tangga B.",
-        "skor": 1
-      },
-      {
-        "label": "Alasan",
-        "isi": "Alasannya, Tangga A memang paling murah tetapi kurang 10 cm sehingga tidak sampai ke AC. Tangga B cukup panjang (270 cm ≥ 260 cm) dan lebih murah daripada Tangga C. Tangga C juga cukup, tetapi lebih mahal dan kelebihan panjangnya tidak dibutuhkan.",
-        "skor": 1
-      }
-    ]
-  },
-  {
+    "pertemuan": 1,
     "indikator": "Formulating Situations Mathematically",
     "deskripsi": "Siswa mampu mengidentifikasi informasi relevan, menentukan besaran, dan menerjemahkan situasi nyata menjadi model matematika.",
     "judul": "Tali Penyangga Tenda",
@@ -73,6 +40,7 @@
     ]
   },
   {
+    "pertemuan": 1,
     "indikator": "Employing Mathematical Concepts, Facts, and Procedures",
     "deskripsi": "Siswa mampu memilih serta menggunakan konsep, operasi, prosedur, dan strategi matematika untuk memperoleh solusi.",
     "judul": "Ukuran Layar Televisi",
@@ -102,6 +70,42 @@
     ]
   },
   {
+    "pertemuan": 2,
+    "indikator": "Mathematical Reasoning",
+    "deskripsi": "Siswa mampu mengidentifikasi hubungan matematis, membandingkan alternatif, memberikan alasan, dan menentukan keputusan yang dapat dipertanggungjawabkan.",
+    "judul": "Memilih Tangga",
+    "teks": "Pak Rudi akan membersihkan AC yang terpasang di dinding rumah. Bagian bawah AC berada 240 cm di atas lantai. Agar aman, kaki tangga harus diletakkan 100 cm dari dinding dan ujung atas tangga harus menyentuh bagian bawah AC. Sebuah toko menjual tiga tangga: Tangga A panjangnya 250 cm seharga Rp280.000, Tangga B panjangnya 270 cm seharga Rp320.000, dan Tangga C panjangnya 300 cm seharga Rp390.000. Pak Rudi ingin tangga yang cukup panjang dengan harga semurah mungkin.",
+    "tanya": "Tangga mana yang sebaiknya dibeli Pak Rudi? Jelaskan alasan matematis Anda.",
+    "tahap": [
+      {
+        "label": "Memahami masalah (gambar/sketsa & rencana)",
+        "isi": "Tangga, dinding, dan lantai membentuk segitiga siku-siku dengan sudut siku-siku di kaki dinding. Tangga adalah sisi miring. Jadi saya harus menghitung dulu panjang tangga minimal yang dibutuhkan, baru membandingkan ketiga tangga dan harganya.",
+        "skor": 1
+      },
+      {
+        "label": "Perhitungan & perbandingan panjang",
+        "isi": "Panjang tangga minimal: c² = 100² + 240² = 10.000 + 57.600 = 67.600, sehingga c = √67.600 = 260 cm. Tangga A: 250 cm < 260 cm (tidak sampai ke AC). Tangga B: 270 cm ≥ 260 cm (cukup). Tangga C: 300 cm ≥ 260 cm (cukup).",
+        "skor": 2
+      },
+      {
+        "label": "Membandingkan pilihan",
+        "isi": "Tangga yang memenuhi syarat hanya B dan C. Dibandingkan harganya: Rp320.000 < Rp390.000.",
+        "skor": 1
+      },
+      {
+        "label": "Keputusan",
+        "isi": "Pak Rudi sebaiknya membeli Tangga B.",
+        "skor": 1
+      },
+      {
+        "label": "Alasan",
+        "isi": "Alasannya, Tangga A memang paling murah tetapi kurang 10 cm sehingga tidak sampai ke AC. Tangga B cukup panjang (270 cm ≥ 260 cm) dan lebih murah daripada Tangga C. Tangga C juga cukup, tetapi lebih mahal dan kelebihan panjangnya tidak dibutuhkan.",
+        "skor": 1
+      }
+    ]
+  },
+  {
+    "pertemuan": 2,
     "indikator": "Interpreting, Applying, and Evaluating Mathematical Outcomes",
     "deskripsi": "Siswa mampu menafsirkan hasil matematika dalam konteks, menilai kewajaran hasil, dan mengambil keputusan berdasarkan hasil perhitungan.",
     "judul": "Papan Miring untuk Gerobak",

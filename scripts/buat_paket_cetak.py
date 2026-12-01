@@ -1,7 +1,7 @@
 """Menyusun folder PAKET CETAK untuk siswa yang belajar dengan pendekatan RMT TANPA aplikasi.
 
 Folder disusun dari sudut pandang mahasiswa yang mengajar & menguji:
-  0 Petunjuk - baca dulu.html/.pdf            cara memakai folder ini
+  0 Petunjuk - baca dulu.html/.pdf            cara memakai folder ini (tiap pertemuan: pre-test, belajar, kuesioner, post-test)
   1 Pertemuan 1 - dibagikan ke siswa/        dicetak, dikerjakan siswa di Pertemuan 1
   2 Pertemuan 2 - dibagikan ke siswa/        dicetak, dikerjakan siswa di Pertemuan 2
   3 Pegangan saya - jangan dibagikan/        panduan mengajar, kunci jawaban, rubrik penilaian
@@ -24,42 +24,48 @@ SAYA = "3 Pegangan saya - jangan dibagikan"
 
 # (folder, nama berkas di paket, sumber di docs/)
 BERKAS = [
-    (P1, "1 Pre-test.pdf", "instrumen-cetak-literasi/1-Pre-test-Mathematical-Literacy.pdf"),
+    (P1, "1 Pre-test Pertemuan 1.pdf", "instrumen-cetak-literasi/1-Pre-test-Pertemuan-1.pdf"),
     (P1, "2 LKPD Sesi 1 (diawali Cek Prasyarat).pdf", "pembelajaran-tanpa-aplikasi/1-LKPD-Sesi-1-Pertemuan-1.pdf"),
     (P1, "3 LKPD Sesi 2.pdf", "pembelajaran-tanpa-aplikasi/2-LKPD-Sesi-2-Pertemuan-1.pdf"),
     (P1, "4 Kuesioner Cognitive Load Pertemuan 1.pdf", "instrumen-cetak/3-Kuesioner-Cognitive-Load-Pertemuan-1.pdf"),
-    (P2, "1 LKPD Sesi 3.pdf", "pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.pdf"),
-    (P2, "2 Latihan Soal.pdf", "latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf"),
-    (P2, "3 Kuesioner Cognitive Load Pertemuan 2.pdf", "instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf"),
-    (P2, "4 Post-test.pdf", "instrumen-cetak-literasi/2-Post-test-Mathematical-Literacy.pdf"),
+    (P1, "5 Post-test Pertemuan 1.pdf", "instrumen-cetak-literasi/2-Post-test-Pertemuan-1.pdf"),
+    (P2, "1 Pre-test Pertemuan 2.pdf", "instrumen-cetak-literasi/3-Pre-test-Pertemuan-2.pdf"),
+    (P2, "2 LKPD Sesi 3.pdf", "pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.pdf"),
+    (P2, "3 Latihan Soal.pdf", "latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf"),
+    (P2, "4 Kuesioner Cognitive Load Pertemuan 2.pdf", "instrumen-cetak/4-Kuesioner-Cognitive-Load-Pertemuan-2.pdf"),
+    (P2, "5 Post-test Pertemuan 2.pdf", "instrumen-cetak-literasi/4-Post-test-Pertemuan-2.pdf"),
     (SAYA, "1 Modul Ajar RMT (panduan cara mengajar).pdf", "pembelajaran-tanpa-aplikasi/0-Modul-Ajar-RMT-Teorema-Pythagoras.pdf"),
     (SAYA, "2 Kunci Jawaban LKPD Sesi 1-3.pdf", "pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.pdf"),
     (SAYA, "3 Kunci Jawaban Latihan Soal.pdf", "latihan-cetak/2-Kunci-Latihan-Pertemuan-2.pdf"),
-    (SAYA, "4 Rubrik Nilai Pre-test & Post-test.pdf", "instrumen-cetak-literasi/3-Rubrik-Penilaian-Mathematical-Literacy.pdf"),
+    (SAYA, "4 Rubrik Nilai Pre-test & Post-test.pdf", "instrumen-cetak-literasi/5-Rubrik-Penilaian-Mathematical-Literacy.pdf"),
     (SAYA, "5 Materi Ringkas (bacaan tambahan).pdf", "materi/Materi-Teorema-Pythagoras.pdf"),
 ]
 
 # Urutan kegiatan: (lembar, yang dikerjakan siswa, yang Anda lakukan, waktu)
 LANGKAH = {
     1: [
-        ("1 Pre-test", "Mengerjakan 4 soal sendiri, tanpa bantuan.",
-         "Bagikan, tunggu sampai selesai, kumpulkan. Jangan dibantu dan jangan diajari dulu.", "30 menit"),
+        ("1 Pre-test P1", "Mengerjakan 2 soal sendiri, tanpa bantuan.",
+         "Bagikan, tunggu sampai selesai, kumpulkan. Jangan dibantu dan jangan diajari dulu.", "15 menit"),
         ("2 LKPD Sesi 1", "Mengerjakan Cek Prasyarat di halaman pertama, lalu LKPD Sesi 1.",
          "Mengajar mengikuti Modul Ajar bagian Sesi 1. Cocokkan jawaban siswa dengan Kunci LKPD.", "40 menit"),
         ("3 LKPD Sesi 2", "Mengerjakan LKPD Sesi 2.",
          "Mengajar mengikuti Modul Ajar bagian Sesi 2. Cocokkan dengan Kunci LKPD.", "35 menit"),
-        ("4 Kuesioner Pertemuan 1", "Mencentang angka 1–9 untuk 10 pertanyaan.",
-         "Bagikan di akhir pertemuan, kumpulkan. Tidak dinilai benar/salah.", "10 menit"),
+        ("4 Kuesioner P1", "Mencentang angka 1–9 untuk 10 pertanyaan.",
+         "Bagikan setelah Sesi 2, kumpulkan. Tidak dinilai benar/salah.", "10 menit"),
+        ("5 Post-test P1", "Mengerjakan 2 soal yang SAMA dengan Pre-test P1, sendiri.",
+         "Bagikan paling akhir, kumpulkan. Jangan dibantu.", "15 menit"),
     ],
     2: [
-        ("1 LKPD Sesi 3", "Mengerjakan LKPD Sesi 3 (soal cerita).",
+        ("1 Pre-test P2", "Mengerjakan 2 soal baru (berbeda dari Pertemuan 1), sendiri.",
+         "Bagikan di awal, kumpulkan. Jangan dibantu.", "15 menit"),
+        ("2 LKPD Sesi 3", "Mengerjakan LKPD Sesi 3 (soal cerita).",
          "Ulas singkat Sesi 1–2, lalu mengajar mengikuti Modul Ajar bagian Sesi 3.", "40 menit"),
-        ("2 Latihan Soal", "Mengerjakan minimal 5 soal latihan.",
-         "Dampingi dengan petunjuk bertingkat (lihat Modul Ajar). Periksa dengan Kunci Latihan.", "35 menit"),
-        ("3 Kuesioner Pertemuan 2", "Mencentang angka 1–9 untuk 10 pertanyaan.",
+        ("3 Latihan Soal", "Mengerjakan minimal 5 soal latihan.",
+         "Dampingi dengan petunjuk bertingkat (lihat Modul Ajar). Periksa dengan Kunci Latihan.", "30 menit"),
+        ("4 Kuesioner P2", "Mencentang angka 1–9 untuk 10 pertanyaan.",
          "Bagikan setelah latihan, kumpulkan.", "10 menit"),
-        ("4 Post-test", "Mengerjakan 4 soal yang sama dengan pre-test, sendiri.",
-         "Bagikan paling akhir, kumpulkan. Jangan dibantu.", "30 menit"),
+        ("5 Post-test P2", "Mengerjakan 2 soal yang SAMA dengan Pre-test P2, sendiri.",
+         "Bagikan paling akhir, kumpulkan. Jangan dibantu.", "15 menit"),
     ],
 }
 
@@ -90,7 +96,8 @@ th {{ background: #eef6ff; }} .catatan {{ background: #fff5fa; border-left: 4px 
 ul {{ margin: 4px 0; padding-left: 18px; }}
 </style></head><body>
 <div class="kepala"><h1>Petunjuk Folder Bahan Cetak · PELITA</h1>
-<div>Uji coba pembelajaran Teorema Pythagoras dengan pendekatan RMT · 2 pertemuan · Azkiah Safira (2225250013)</div></div>
+<div>Uji coba pembelajaran Teorema Pythagoras dengan pendekatan RMT · 2 pertemuan · setiap pertemuan: pre-test → belajar →
+kuesioner → post-test · Azkiah Safira (2225250013)</div></div>
 
 <div class="catatan">Folder ini untuk <b>siswa yang belajar TANPA aplikasi</b>. Anda (mahasiswa) yang mengajar dan
 menguji siswa itu. Siswa yang belajar <b>dengan aplikasi PELITA</b> tidak memakai kertas ini; ia mengerjakan pre-test,
@@ -107,8 +114,9 @@ materi, latihan, kuesioner, dan post-test yang <b>sama isinya</b> di aplikasi.</
 <h2>3. Pertemuan 2 (3 × 40 menit)</h2>{tabel_langkah(2)}
 
 <h2>4. Setelah kedua pertemuan selesai</h2>
-<ul><li><b>Nilai pre-test dan post-test</b> memakai <i>4 Rubrik Nilai Pre-test &amp; Post-test</i> (skor tiap soal 0–6, total 24).
-Tulis skornya di tabel rekap pada halaman terakhir rubrik, lalu hitung nilai dan N-gain.</li>
+<ul><li><b>Nilai keempat tes</b> (pre &amp; post Pertemuan 1, pre &amp; post Pertemuan 2) memakai <i>4 Rubrik Nilai Pre-test &amp; Post-test</i>
+(skor tiap soal 0–6, total 12 per tes). Tulis skornya di tabel rekap pada halaman terakhir rubrik, lalu hitung nilai dan
+N-gain tiap pertemuan.</li>
 <li><b>Kuesioner Pertemuan 1 &amp; 2</b> tidak dinilai benar/salah: rata-ratakan angka butir 1–3 (EL), 4–6 (IL), dan 7–10 (GL).
 Bisa dihitung otomatis dengan <code>analisis/analisis.py</code> (lihat analisis/README.md di GitHub).</li>
 <li>Bandingkan hasilnya dengan siswa yang memakai aplikasi (datanya ada di Supabase).</li></ul>
