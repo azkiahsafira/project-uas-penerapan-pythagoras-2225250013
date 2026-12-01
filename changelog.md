@@ -14,6 +14,10 @@ Format: tanggal · versi · perubahan utama. Rincian lengkap ada di riwayat comm
 - LKPD Sesi 1 diawali **Cek Prasyarat** (2 kuadrat + 2 akar, siap bila benar ≥ 3), sama dengan aplikasi; kuncinya di Kunci LKPD.
 - `analisis.py` kini khusus Kuesioner Harian (EL/IL/GL P1, P2, perubahan, rata-rata, grafik per pertemuan) + jejak belajar;
   skor tes diolah `analisis_literasi.py`. Label kelompok kertas: "Tanpa aplikasi (RMT)".
+- Paket cetak tanpa aplikasi disusun dari sudut pandang mahasiswa yang menguji (`scripts/buat_paket_cetak.py`): folder
+  Pertemuan 1 & 2 "dibagikan ke siswa", folder "Pegangan saya - jangan dibagikan" (modul, kunci, rubrik), dan PDF petunjuk
+  berisi urutan lembar, yang dikerjakan siswa, yang dilakukan mahasiswa, dan waktunya. Label "untuk guru" di kunci & modul
+  diganti "pegangan mahasiswa (pengajar)".
 - Lembar validasi ahli, gambar tampilan README, dan dokumen disesuaikan; `render.yaml` (tidak dipakai) dihapus.
   Bukti percakapan AI diperbarui (336 pesan mahasiswa, 995 jawaban AI). Versi cache PWA `pythagoras-v17`.
 

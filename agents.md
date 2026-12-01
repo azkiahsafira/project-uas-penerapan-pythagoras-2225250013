@@ -15,7 +15,7 @@ konsisten dengan rancangan penelitian, teori beban kognitif, dan aturan privasi.
 | Backend | FastAPI (Python 3.11+) | `python -m venv backend/.venv`, `pip install -r backend/requirements.txt`, `python -m pytest backend -q`, `uvicorn backend.main:app --reload` |
 | Analisis | Python (pustaka bawaan) | `python analisis/analisis.py analisis/contoh_data.csv`, `python analisis/analisis_literasi.py`, `python -m pytest analisis -q` |
 | Uji JavaScript | Node (`node:test`, tanpa library tambahan) | `npm test` |
-| Bahan cetak | Node & Python | `node scripts/buat-lembar-tes.mjs` (kuesioner), `python scripts/buat_tes_literasi.py` (tes ML), `python scripts/buat_modul_rmt.py` (modul & LKPD RMT) |
+| Bahan cetak | Node & Python | `node scripts/buat-lembar-tes.mjs` (kuesioner), `python scripts/buat_tes_literasi.py` (tes ML), `python scripts/buat_modul_rmt.py` (modul & LKPD RMT), `python scripts/buat_paket_cetak.py` (folder cetak per pertemuan) |
 
 Sebelum menyelesaikan pekerjaan: **`npm run lint` dan `npm run build` harus lolos**, dan perubahan tampilan dicek di ukuran HP (375×812) dan laptop.
 

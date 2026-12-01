@@ -7,7 +7,7 @@ materi PDF dan tidak memakai tripel butir pre-test/post-test (konten.md §5).
 
 Pemakaian:  python scripts/buat_lembar_latihan.py
 Hasil:      docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.html  (untuk siswa)
-            docs/latihan-cetak/2-Kunci-Latihan-Pertemuan-2.html   (untuk guru/peneliti)
+            docs/latihan-cetak/2-Kunci-Latihan-Pertemuan-2.html   (pegangan mahasiswa pengajar)
 """
 import os
 
@@ -163,7 +163,7 @@ def lembar_kunci():
             peran = "sisi miring" if s["cari"] == "c" else f"sisi siku-siku (sisi miringnya {s['sisi'][2]} {s['satuan']})"
             tambahan = f"Yang ditanya = {peran}. "
         baris.append(f"<tr><td>{i}</td><td>{NAMA_TINGKAT[s['tingkat']].split(' · ')[0]}</td><td>{tambahan}{hitung}</td><td>{cek}</td></tr>")
-    isi = (kepala("Kunci Latihan Soal · Pertemuan 2", "Untuk guru/peneliti — jangan dibagikan ke siswa", identitas=False)
+    isi = (kepala("Kunci Latihan Soal · Pertemuan 2", "Pegangan mahasiswa (pengajar) — jangan dibagikan ke siswa", identitas=False)
            + "<table><tr><th>No</th><th>Tingkat</th><th>Pembahasan</th><th>Cek kewajaran</th></tr>" + "".join(baris) + "</table>"
            + '<p class="kecil">Penilaian sederhana: catat jumlah soal yang dikerjakan dan yang benar (seperti skor di menu Latihan Soal '
              'aplikasi). Target Pertemuan 2: minimal 5 soal (sama dengan aplikasi).</p>')

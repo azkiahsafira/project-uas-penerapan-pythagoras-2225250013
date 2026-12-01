@@ -5,11 +5,11 @@ langkah, fase & langkah RMT, fungsi kognitif, mediasi MLE (tujuan, makna, transe
 
 Pemakaian:  python scripts/buat_modul_rmt.py   (butuh Node.js untuk membaca src/materi.js)
 Hasil (HTML, cetak ke PDF dengan browser):
-  docs/pembelajaran-tanpa-aplikasi/0-Modul-Ajar-RMT-Teorema-Pythagoras.html   (untuk guru)
+  docs/pembelajaran-tanpa-aplikasi/0-Modul-Ajar-RMT-Teorema-Pythagoras.html   (pegangan mahasiswa pengajar)
   docs/pembelajaran-tanpa-aplikasi/1-LKPD-Sesi-1-Pertemuan-1.html             (lembar kerja siswa)
   docs/pembelajaran-tanpa-aplikasi/2-LKPD-Sesi-2-Pertemuan-1.html
   docs/pembelajaran-tanpa-aplikasi/3-LKPD-Sesi-3-Pertemuan-2.html
-  docs/pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.html                 (untuk guru)
+  docs/pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.html                 (pegangan mahasiswa pengajar)
 Penelitian berlangsung 2 pertemuan (sama dengan kelompok aplikasi):
   Pertemuan 1 = pre-test, Sesi 1 & Sesi 2, Kuesioner Cognitive Load Pertemuan 1
   Pertemuan 2 = Sesi 3, Latihan Soal (docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf), Kuesioner Pertemuan 2, post-test
@@ -188,7 +188,7 @@ def lkpd(sesi):
 
 
 def kunci():
-    isi = [kepala("Kunci Jawaban LKPD Sesi 1–3", "Untuk guru · jangan dibagikan ke siswa", identitas=False)]
+    isi = [kepala("Kunci Jawaban LKPD Sesi 1–3", "Pegangan mahasiswa (pengajar) · jangan dibagikan ke siswa", identitas=False)]
     isi.append('<h2>Cek Prasyarat (sebelum Sesi 1)</h2><table><tr><th>Soal</th><th style="width:14%">Jawaban</th><th>Penjelasan</th></tr>'
                + "".join(f'<tr><td>{escape(t)}</td><td><b>{j}</b></td><td>{"kuadrat: angka dikali dirinya sendiri" if "²" in t else "akar: bilangan yang jika dikuadratkan menghasilkan angka di dalam akar"}</td></tr>'
                          for t, j in PRASYARAT)
@@ -219,11 +219,11 @@ def modul():
             (6, "Siswa berlatih memakai alat untuk memecahkan masalah, lalu merefleksikan cara berpikirnya (metakognisi)."),
         ])
     isi = [kepala("Modul Ajar: Teorema Pythagoras dengan Model RMT",
-                  "Untuk guru · Matematika SMP Kelas VIII · Rigorous Mathematical Thinking (Kinard & Kozulin, 2008) · 2 pertemuan × 3 JP (3 × 40 menit)",
+                  "Pegangan mahasiswa (pengajar) · Matematika SMP Kelas VIII · Rigorous Mathematical Thinking (Kinard & Kozulin, 2008) · 2 pertemuan × 3 JP (3 × 40 menit)",
                   identitas=False),
            '<h2>A. Model pembelajaran: Rigorous Mathematical Thinking (RMT)</h2>'
            '<p>RMT memandang kesulitan matematika sering berasal dari fungsi kognitif yang belum berkembang, bukan dari '
-           'kurangnya pengetahuan. Guru berperan sebagai <b>mediator</b> (Mediated Learning Experience, MLE) yang membantu siswa '
+           'kurangnya pengetahuan. Guru (dalam uji coba ini: <b>mahasiswa yang mengajar</b>) berperan sebagai <b>mediator</b> (Mediated Learning Experience, MLE) yang membantu siswa '
            'memakai alat berpikir (psychological tools) untuk membangun konsep. Prosesnya tiga fase dan enam langkah, tidak '
            'kaku tetapi semuanya harus muncul:</p>'
            f'<table><tr><th style="width:20%">Fase</th><th style="width:26%">Langkah</th><th>Yang dilakukan siswa (dimediasi guru)</th></tr>{tabel_rmt}</table>'
