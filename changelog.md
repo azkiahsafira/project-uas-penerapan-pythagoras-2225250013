@@ -2,6 +2,15 @@
 
 Format: tanggal · versi · perubahan utama. Rincian lengkap ada di riwayat commit GitHub.
 
+## [3.5] · 2 Desember 2026 — PDF cetak murni untuk pembelajaran tanpa aplikasi
+- Semua PDF cetak (pre-test/post-test, kuesioner, LKPD, latihan, kunci, rubrik, modul ajar, petunjuk) kini khusus untuk
+  siswa yang belajar dengan kertas: pilihan kelompok "dengan/tanpa aplikasi" dan semua rujukan ke aplikasi atau folder
+  repo dihapus. Siswa yang memakai aplikasi mengerjakan isi yang sama langsung di aplikasi.
+- Rubrik: tabel rekap skor hanya untuk siswa yang dinilai dengan kertas (pre & post tiap pertemuan).
+- Lembar Latihan Soal ditambah refleksi "Mengapa…?" setelah soal 3, 6, 9, 12 (sama dengan menu Latihan Soal) beserta
+  kuncinya; petunjuk latihan merujuk ke Tabel kuadrat & contoh di LKPD, bukan materi lain.
+- Paket folder tanpa Materi Ringkas (seluruh materi menu Belajar sudah ada di LKPD Sesi 1–3).
+
 ## [3.4] · 1 Desember 2026 — Pre-test & post-test di setiap pertemuan
 - Sesuai arahan dosen, **setiap pertemuan** kini punya pre-test dan post-test sendiri:
   Pertemuan 1 = Pre-test P1 → cek prasyarat → Sesi 1–2 → Kuesioner P1 → Post-test P1;

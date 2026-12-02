@@ -192,7 +192,7 @@ def kunci():
     isi.append('<h2>Cek Prasyarat (sebelum Sesi 1)</h2><table><tr><th>Soal</th><th style="width:14%">Jawaban</th><th>Penjelasan</th></tr>'
                + "".join(f'<tr><td>{escape(t)}</td><td><b>{j}</b></td><td>{"kuadrat: angka dikali dirinya sendiri" if "²" in t else "akar: bilangan yang jika dikuadratkan menghasilkan angka di dalam akar"}</td></tr>'
                          for t, j in PRASYARAT)
-               + '</table><p class="kecil">Siap lanjut bila benar minimal 3 dari 4 (sama dengan aplikasi).</p>')
+               + '</table><p class="kecil">Siap lanjut bila benar minimal 3 dari 4.</p>')
     for sesi in SESI:
         baris = ""
         for no, l in enumerate(sesi["langkah"], 1):
@@ -237,10 +237,7 @@ def modul():
            'hubungan, mempertahankan keajegan (segitiga diputar tetap sama), mendefinisikan masalah, merencanakan, dan '
            'refleksi metakognitif.</p>']
     isi.append(
-        '<h2>B. Alur dua pertemuan (sama dengan kelompok yang memakai aplikasi)</h2>'
-        '<p>Uji coba melibatkan <b>2 siswa</b>: siswa pertama belajar dengan <b>pendekatan RMT tanpa aplikasi</b> memakai '
-        'modul & LKPD ini, siswa kedua belajar dengan <b>pendekatan RMT dan bantuan aplikasi PELITA</b>. Isi materi, urutan '
-        'langkah RMT, soal pre-test/post-test, dan kuesioner keduanya sama; yang berbeda hanya medianya (kertas atau aplikasi).</p>'
+        '<h2>B. Alur dua pertemuan</h2>'
         '<table><tr><th style="width:16%">Pertemuan</th><th>Kegiatan berurutan</th><th style="width:14%">Waktu</th></tr>'
         '<tr><td><b>Pertemuan 1</b><br><span class="kecil">3 JP</span></td><td>1) <b>Pre-test Pertemuan 1</b> (2 soal) · '
         '2) Cek prasyarat singkat (kuadrat & akar) · 3) <b>Sesi 1</b> dengan LKPD Sesi 1 · 4) <b>Sesi 2</b> dengan LKPD Sesi 2 · '
@@ -252,8 +249,7 @@ def modul():
         '<td>15 + 40 + 30 + 10 + 15 menit</td></tr></table>'
         '<p class="kecil">Soal tes Mathematical Literacy dibagi sesuai materi: Pertemuan 1 (Sesi 1–2, rumus & menghitung sisi miring) '
         '= soal Tali Penyangga Tenda (Formulating) dan Ukuran Layar Televisi (Employing); Pertemuan 2 (Sesi 3, penerapan) = soal '
-        'Memilih Tangga (Reasoning) dan Papan Miring untuk Gerobak (Interpreting & Evaluating). Lembarnya di '
-        'docs/instrumen-cetak-literasi/ (1–4), rubrik di nomor 5. '
+        'Memilih Tangga (Reasoning) dan Papan Miring untuk Gerobak (Interpreting & Evaluating). '
         'Kuesioner diisi di akhir kegiatan belajar setiap pertemuan, sebelum post-test, agar yang dinilai siswa '
         'adalah usaha berpikir saat belajar hari itu. Identitas di semua lembar memakai <b>kode siswa</b> (mis. 8A-01), bukan nama.</p>')
     for sesi in SESI:
@@ -286,10 +282,10 @@ def modul():
                    f'Diskusikan jawaban cek pemahaman tiap langkah.</td><td>{30 if sesi["id"] == 3 else 25} menit</td></tr>'
                    '<tr><td>Penutup</td><td><b>Refleksi metakognitif:</b> siswa mengisi bagian Refleksi LKPD (fungsi berpikir apa '
                    f'yang dipakai). <b>Transendensi:</b> {escape(sesi["transendensi"])}{tutup_akhir}</td><td>5 menit</td></tr></table>'
-                   '<table><tr><th style="width:15%">Fase · langkah RMT</th><th style="width:22%">Kegiatan (sama dengan aplikasi)</th>'
+                   '<table><tr><th style="width:15%">Fase · langkah RMT</th><th style="width:22%">Kegiatan</th>'
                    f'<th style="width:20%">Fungsi kognitif</th><th>Isi singkat & cek pemahaman</th></tr>{baris}</table>')
     isi.append('<h2 class="halaman-baru">Pertemuan 2 · Latihan Soal (Fase III), Kuesioner, dan Post-test</h2>'
-               '<p>Setelah Sesi 3, siswa mengerjakan <b>Lembar Latihan Soal Pertemuan 2</b> (docs/latihan-cetak/1-Lembar-Latihan-Pertemuan-2.pdf, '
+               '<p>Setelah Sesi 3, siswa mengerjakan <b>Lembar Latihan Soal</b> (folder 2 Pertemuan 2, '
                '30 menit, minimal 5 soal): soal berjenjang dari angka langsung, gambar yang diputar, sampai soal cerita, memakai '
                'Strategi 5 Langkah. Guru memediasi dengan petunjuk bertingkat: (1) pertanyaan umum, (2) arahkan ke label sisi/sketsa, '
                '(3) sebutkan rumus yang tepat, (4) tunjukkan langkah tanpa hasil akhir.</p>'
@@ -303,11 +299,10 @@ def modul():
                '<tr><td>Evaluatif</td><td>Nilai = total skor ÷ 12 × 100; N-gain pre → post dihitung per pertemuan dan gabungan '
                'kedua pertemuan (skor maks. 24).</td></tr></table>'
                '<h2>Daftar bahan cetak</h2><ul>'
-               '<li>LKPD Sesi 1 & 2 (Pertemuan 1), LKPD Sesi 3 (Pertemuan 2), dan Kunci Jawaban LKPD (folder ini)</li>'
-               '<li>Materi ringkas: docs/materi/Materi-Teorema-Pythagoras.pdf</li>'
-               '<li>Latihan Soal Pertemuan 2 dan kuncinya: docs/latihan-cetak/</li>'
-               '<li>Kuesioner Cognitive Load Pertemuan 1 & 2: docs/instrumen-cetak/</li>'
-               '<li>Pre-test & post-test Pertemuan 1 dan 2, serta rubriknya: docs/instrumen-cetak-literasi/</li></ul>')
+               '<li>Folder <b>1 Pertemuan 1</b>: Pre-test P1, LKPD Sesi 1 (diawali Cek Prasyarat), LKPD Sesi 2, '
+               'Kuesioner P1, Post-test P1</li>'
+               '<li>Folder <b>2 Pertemuan 2</b>: Pre-test P2, LKPD Sesi 3, Latihan Soal, Kuesioner P2, Post-test P2</li>'
+               '<li>Folder <b>3 Pegangan saya</b>: modul ajar ini, Kunci Jawaban LKPD, Kunci Latihan Soal, Rubrik Penilaian</li></ul>')
     return halaman("Modul Ajar RMT Teorema Pythagoras", "".join(isi))
 
 

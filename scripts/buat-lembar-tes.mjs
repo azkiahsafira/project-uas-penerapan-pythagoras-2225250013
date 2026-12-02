@@ -1,7 +1,7 @@
 // Membuat lembar KUESIONER HARIAN COGNITIVE LOAD versi cetak (HTML) dari src/tes.js agar butirnya PERSIS sama
 // dengan di aplikasi (pre-test & post-test memakai tes Mathematical Literacy: scripts/buat_tes_literasi.py).
-// Kuesioner diisi di akhir SETIAP pertemuan (Pertemuan 1 dan Pertemuan 2), oleh kelompok dengan aplikasi
-// maupun kelompok tanpa aplikasi. Butir dan skala (Paas 1–9) mengikuti lembar blanko dari dosen.
+// Lembar ini untuk siswa yang belajar TANPA aplikasi (siswa dengan aplikasi mengisi kuesioner yang sama di menu Tes).
+// Diisi di akhir kegiatan belajar SETIAP pertemuan (Pertemuan 1 dan Pertemuan 2). Butir dan skala (Paas 1–9) mengikuti lembar blanko dari dosen.
 //
 // Pemakaian:  node scripts/buat-lembar-tes.mjs
 // Hasil:      docs/instrumen-cetak/*.html  (lalu dicetak/diubah ke PDF lewat browser)
@@ -64,7 +64,6 @@ function lembarHarian(pertemuan) {
       <div>Kelas: 8</div>
       <div>Sekolah: </div>
       <div>Tanggal: </div>
-      <div style="grid-column: 1 / -1">Kelompok:<span class="kotak"></span>RMT dengan aplikasi PELITA<span class="kotak"></span>RMT tanpa aplikasi</div>
     </div>
   </div>
   <div class="petunjuk"><strong>Petunjuk</strong>

@@ -123,14 +123,38 @@ def kepala(judul, sub, identitas=True):
     return f'<div class="kepala"><h1>{judul}</h1><p class="sub">{sub}</p>{isi}</div>'
 
 
+def refleksi(i, s):
+    """Refleksi "Mengapa…?" setiap soal ke-3, sama dengan menu Latihan Soal di aplikasi (src/bantuan.js buatRefleksi).
+    Mengembalikan (pertanyaan, pilihan, jawaban benar, penjelasan) atau None."""
+    if i % 3:
+        return None
+    a, b, c = s["sisi"]
+    if (i // 3) % 2 == 1:
+        return ("Mengapa soal ini bisa diselesaikan dengan teorema Pythagoras?",
+                ["Karena di soal ada dua angka", "Karena di dalam soal ada segitiga siku-siku", "Karena satuannya sama"],
+                "Karena di dalam soal ada segitiga siku-siku",
+                "Teorema Pythagoras hanya berlaku pada segitiga siku-siku, jadi langkah pertama selalu mencari sudut siku-sikunya.")
+    if s["cari"] == "c":
+        return (f"Mengapa jawabanmu ({c}) harus lebih panjang dari {a} dan {b}?",
+                ["Karena hasil penjumlahan selalu besar", "Karena sisi miring berhadapan dengan sudut siku-siku, sisi terpanjang",
+                 "Karena c huruf terakhir"],
+                "Karena sisi miring berhadapan dengan sudut siku-siku, sisi terpanjang",
+                "Sisi miring berada di depan sudut terbesar (90°), jadi sisi miring selalu paling panjang.")
+    return (f"Mengapa di soal ini kita MENGURANGI ({c}² − …), bukan menjumlah?",
+            ["Karena angkanya terlalu besar", "Karena yang dicari sisi siku-siku, sedangkan sisi miring sudah diketahui",
+             "Karena soalnya tentang tinggi"],
+            "Karena yang dicari sisi siku-siku, sedangkan sisi miring sudah diketahui",
+            "c² = a² + b², jadi sisi siku-siku = c² dikurangi kuadrat sisi siku-siku lainnya.")
+
+
 def lembar_siswa():
     bagian = [kepala("Latihan Soal · Pertemuan 2", "Penerapan Teorema Pythagoras dalam Menyelesaikan Masalah · Matematika SMP Kelas VIII"),
               """<div class="petunjuk"><strong>Petunjuk</strong><ol>
               <li>Kerjakan berurutan dari tingkat 1. Targetmu <b>minimal 5 soal</b>; kalau masih ada waktu, lanjutkan sebanyak mungkin.</li>
-              <li>Tuliskan cara mengerjakannya, jangan hanya jawaban akhir. Boleh memakai tabel kuadrat di materi.</li>
+              <li>Tuliskan cara mengerjakannya, jangan hanya jawaban akhir. Boleh memakai Tabel kuadrat 11–20 di LKPD Sesi 1.</li>
               <li>Soal cerita: pakai <b>Strategi 5 Langkah</b> — tandai angka, tulis Diketahui–Ditanya, gambar segitiga siku-siku,
               pilih rumus &amp; hitung, lalu cek kewajaran (sisi miring harus paling panjang).</li>
-              <li>Kalau buntu, lihat lagi contoh di materi Bagian 3–5, lalu coba lagi.</li></ol></div>"""]
+              <li>Kalau buntu, lihat lagi contoh di LKPD Sesi 2 (mencari sisi miring & sisi siku-siku) dan LKPD Sesi 3 (Contoh 1–3), lalu coba lagi.</li></ol></div>"""]
     tingkat = None
     for i, s in enumerate(SOAL, 1):
         if s["tingkat"] != tingkat:
@@ -148,6 +172,11 @@ def lembar_siswa():
                           f'<div class="baris"><span>Diketahui:</span><span>Ditanya:</span></div>'
                           f'<div class="cara tinggi">gambar segitiga siku-siku &amp; cara:</div>'
                           f'<div class="baris"><span>Jawaban:</span><span>Cek kewajaran:</span></div></div>')
+        r = refleksi(i, s)
+        if r:
+            pilihan = "".join(f'<div>☐ {o}</div>' for o in r[1])
+            bagian.append(f'<div class="soal"><b>🪞 Refleksi setelah soal {i}:</b> {r[0]}<div style="margin:4px 0 0 6px">{pilihan}</div>'
+                          '<div class="baris"><span>Alasanku (boleh dikosongkan):</span></div></div>')
     bagian.append('<p class="kecil">Angka pada lembar ini berbeda dari soal pre-test dan post-test.</p>')
     return halaman("Lembar Latihan Soal Pertemuan 2", "".join(bagian))
 
@@ -165,8 +194,11 @@ def lembar_kunci():
         baris.append(f"<tr><td>{i}</td><td>{NAMA_TINGKAT[s['tingkat']].split(' · ')[0]}</td><td>{tambahan}{hitung}</td><td>{cek}</td></tr>")
     isi = (kepala("Kunci Latihan Soal · Pertemuan 2", "Pegangan mahasiswa (pengajar) — jangan dibagikan ke siswa", identitas=False)
            + "<table><tr><th>No</th><th>Tingkat</th><th>Pembahasan</th><th>Cek kewajaran</th></tr>" + "".join(baris) + "</table>"
-           + '<p class="kecil">Penilaian sederhana: catat jumlah soal yang dikerjakan dan yang benar (seperti skor di menu Latihan Soal '
-             'aplikasi). Target Pertemuan 2: minimal 5 soal (sama dengan aplikasi).</p>')
+           + "<h2>Refleksi \"Mengapa…?\" (setiap soal ke-3)</h2><table><tr><th>Setelah soal</th><th>Pertanyaan</th><th>Jawaban</th></tr>"
+           + "".join(f"<tr><td>{i}</td><td>{r[0]}</td><td><b>{r[2]}</b>. {r[3]}</td></tr>"
+                     for i, s in enumerate(SOAL, 1) if (r := refleksi(i, s))) + "</table>"
+           + '<p class="kecil">Penilaian sederhana: catat jumlah soal yang dikerjakan dan yang benar. '
+             'Target Pertemuan 2: minimal 5 soal.</p>')
     return halaman("Kunci Latihan Soal Pertemuan 2", isi)
 
 

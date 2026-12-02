@@ -6,7 +6,8 @@ Folder disusun dari sudut pandang mahasiswa yang mengajar & menguji:
   2 Pertemuan 2 - dibagikan ke siswa/        dicetak, dikerjakan siswa di Pertemuan 2
   3 Pegangan saya - jangan dibagikan/        panduan mengajar, kunci jawaban, rubrik penilaian
 
-Semua PDF diambil dari docs/ (dibuat dari isi aplikasi), jadi jalankan dulu pembuat bahan cetak lainnya.
+Semua PDF diambil dari docs/ (dibuat dari isi aplikasi: src/materi.js, soal-literasi.json, tes.js, Latihan), jadi jalankan
+dulu pembuat bahan cetak lainnya. Isi PDF tidak menyebut aplikasi karena khusus untuk pembelajaran dengan kertas.
 Pemakaian:  python scripts/buat_paket_cetak.py "<folder tujuan>"
 Lalu cetak "0 Petunjuk - baca dulu.html" ke PDF (Edge/Chrome → Print → Save as PDF).
 """
@@ -38,7 +39,6 @@ BERKAS = [
     (SAYA, "2 Kunci Jawaban LKPD Sesi 1-3.pdf", "pembelajaran-tanpa-aplikasi/4-Kunci-Jawaban-LKPD.pdf"),
     (SAYA, "3 Kunci Jawaban Latihan Soal.pdf", "latihan-cetak/2-Kunci-Latihan-Pertemuan-2.pdf"),
     (SAYA, "4 Rubrik Nilai Pre-test & Post-test.pdf", "instrumen-cetak-literasi/5-Rubrik-Penilaian-Mathematical-Literacy.pdf"),
-    (SAYA, "5 Materi Ringkas (bacaan tambahan).pdf", "materi/Materi-Teorema-Pythagoras.pdf"),
 ]
 
 # Urutan kegiatan: (lembar, yang dikerjakan siswa, yang Anda lakukan, waktu)
@@ -99,16 +99,15 @@ ul {{ margin: 4px 0; padding-left: 18px; }}
 <div>Uji coba pembelajaran Teorema Pythagoras dengan pendekatan RMT · 2 pertemuan · setiap pertemuan: pre-test → belajar →
 kuesioner → post-test · Azkiah Safira (2225250013)</div></div>
 
-<div class="catatan">Folder ini untuk <b>siswa yang belajar TANPA aplikasi</b>. Anda (mahasiswa) yang mengajar dan
-menguji siswa itu. Siswa yang belajar <b>dengan aplikasi PELITA</b> tidak memakai kertas ini; ia mengerjakan pre-test,
-materi, latihan, kuesioner, dan post-test yang <b>sama isinya</b> di aplikasi.</div>
+<div class="catatan">Folder ini berisi semua <b>lembar cetak</b> untuk pembelajaran Teorema Pythagoras dengan pendekatan
+RMT memakai kertas. Anda (mahasiswa) yang mengajar dan menguji siswa. Materi di LKPD, Cek Prasyarat, Latihan Soal, soal
+pre-test/post-test, dan kuesioner di sini sudah lengkap untuk 2 pertemuan.</div>
 
 <h2>1. Isi folder</h2>
 <table><tr><th style="width:28%">Folder</th><th style="width:30%">Untuk siapa</th><th>Isi</th></tr>{isi_folder}</table>
-<ul><li>Cetak <b>1 lembar per siswa</b> untuk setiap file di folder 1 dan 2 (siswa tanpa aplikasi hanya 1 orang).</li>
+<ul><li>Cetak <b>1 eksemplar per siswa</b> untuk setiap file di folder 1 dan 2.</li>
 <li>Folder 3 boleh dibaca di laptop saja; cetak bila perlu.</li>
-<li>Di semua lembar, siswa menulis <b>kode siswa</b> (mis. 8A-01), bukan nama, dan mencentang kelompok
-"RMT tanpa aplikasi".</li></ul>
+<li>Di semua lembar, siswa menulis <b>kode siswa</b> (mis. 8A-01), bukan nama.</li></ul>
 
 <h2>2. Pertemuan 1 (3 × 40 menit)</h2>{tabel_langkah(1)}
 <h2>3. Pertemuan 2 (3 × 40 menit)</h2>{tabel_langkah(2)}
@@ -117,9 +116,8 @@ materi, latihan, kuesioner, dan post-test yang <b>sama isinya</b> di aplikasi.</
 <ul><li><b>Nilai keempat tes</b> (pre &amp; post Pertemuan 1, pre &amp; post Pertemuan 2) memakai <i>4 Rubrik Nilai Pre-test &amp; Post-test</i>
 (skor tiap soal 0–6, total 12 per tes). Tulis skornya di tabel rekap pada halaman terakhir rubrik, lalu hitung nilai dan
 N-gain tiap pertemuan.</li>
-<li><b>Kuesioner Pertemuan 1 &amp; 2</b> tidak dinilai benar/salah: rata-ratakan angka butir 1–3 (EL), 4–6 (IL), dan 7–10 (GL).
-Bisa dihitung otomatis dengan <code>analisis/analisis.py</code> (lihat analisis/README.md di GitHub).</li>
-<li>Bandingkan hasilnya dengan siswa yang memakai aplikasi (datanya ada di Supabase).</li></ul>
+<li><b>Kuesioner Pertemuan 1 &amp; 2</b> tidak dinilai benar/salah: rata-ratakan angka butir 1–3 (EL), 4–6 (IL), dan 7–10 (GL)
+untuk tiap pertemuan.</li></ul>
 </body></html>"""
 
 

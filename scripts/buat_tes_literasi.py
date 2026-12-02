@@ -2,7 +2,7 @@
 
 Soal dibaca dari src/data/soal-literasi.json (sama persis dengan pre-test & post-test di menu Tes aplikasi),
 kisi-kisi & skor per tahap dari scripts/kisi-literasi.json (sama dengan Tabel 2 tugas kisi-kisi dosen).
-Kedua siswa penelitian (RMT tanpa aplikasi & RMT dengan aplikasi) mengerjakan soal yang sama.
+Lembar cetak ini untuk siswa yang belajar TANPA aplikasi; soalnya sama dengan menu Tes di aplikasi.
 SETIAP pertemuan punya pre-test & post-test sendiri (2 soal sesuai materi pertemuan itu; soal pre = soal post).
 
 Pemakaian:  python scripts/buat_tes_literasi.py
@@ -169,7 +169,8 @@ def soal_pertemuan(p):
 
 
 def lembar_tes(jenis, pertemuan):
-    """Lembar pre-test / post-test satu pertemuan (soal pre = soal post) untuk siswa kelas 8, dengan maupun tanpa aplikasi."""
+    """Lembar pre-test / post-test satu pertemuan (soal pre = soal post) untuk siswa yang belajar TANPA aplikasi.
+    Siswa dengan aplikasi mengerjakan soal yang sama di menu Tes, jadi lembar ini tidak menyebut aplikasi."""
     kelas = 8
     pasangan = soal_pertemuan(pertemuan)
     nama_tes = f'{"Pre-test" if jenis == "pretest" else "Post-test"} Pertemuan {pertemuan}'
@@ -177,8 +178,7 @@ def lembar_tes(jenis, pertemuan):
     # kode siswa sama dengan kode masuk aplikasi (kelas + huruf kelas - nomor absen), tanpa nama asli (privasi.md)
     judul = f"{nama_tes} · Mathematical Literacy"
     sub = f"Penerapan Teorema Pythagoras dalam Menyelesaikan Masalah · Matematika SMP Kelas VIII · {waktu}"
-    tes = ('<div style="grid-column: 1 / -1">Kelompok:<span class="kotak"></span>RMT dengan aplikasi PELITA'
-           '<span class="kotak"></span>RMT tanpa aplikasi</div>')
+    tes = ''
     isi = [f'<div class="kepala">{MEREK}<span class="ucap">Kamu pasti bisa! ✨</span>{MASKOT_KEPALA}<h1>{judul}</h1><p class="sub">{sub}</p><p class="penyusun">{PENYUSUN_HTML}</p>'
            f'<div class="identitas"><div>Kode siswa: </div><div>Kelas: {kelas}</div><div>Tanggal: </div>{tes}'
            '<div>Jam mulai: </div><div>Jam selesai: </div></div>'
@@ -237,19 +237,16 @@ def rubrik():
                '<li>Skor parsial tetap diberikan bila tahapan berpikir benar tetapi terjadi kesalahan hitung pada tahap berikutnya.</li>'
                '<li>Instrumen mengukur <b>proses</b> mathematical literacy, bukan hanya ketepatan jawaban akhir.</li></ul>')
     kosong = "<td></td><td></td>"
-    # rekap penelitian: 2 siswa (RMT tanpa aplikasi & RMT dengan aplikasi), pre-test vs post-test di tiap pertemuan
-    baris = "".join(
-        f'<tr><td rowspan="4" style="height:28px">{kel}</td><td rowspan="4"></td>'
-        + "</tr><tr>".join(f'{f"<td rowspan=2>P{p}</td>" if j == "Pre-test" else ""}<td>{j}</td>{kosong}<td></td><td></td>'
-                           f'{"<td rowspan=2></td>" if j == "Pre-test" else ""}'
-                           for p in (1, 2) for j in ("Pre-test", "Post-test")) + '</tr>'
-        for kel in ("RMT tanpa aplikasi", "RMT dengan aplikasi PELITA"))
-    isi.append('<h2 class="halaman-baru">Lembar rekap skor pre-test & post-test per pertemuan</h2>'
-               '<p class="kecil">Diisi setelah menilai lembar jawaban (kertas untuk siswa tanpa aplikasi; jawaban di aplikasi '
-               'dicetak lewat analisis/ekspor_jawaban_literasi.py). Skor tiap soal 0–6, total per tes 12. '
+    # rekap skor siswa yang belajar tanpa aplikasi: pre-test vs post-test di tiap pertemuan
+    baris = ('<tr><td rowspan="4" style="height:28px"></td>'
+             + "</tr><tr>".join(f'{f"<td rowspan=2>Pertemuan {p}</td>" if j == "Pre-test" else ""}<td>{j}</td>{kosong}<td></td><td></td>'
+                                f'{"<td rowspan=2></td>" if j == "Pre-test" else ""}'
+                                for p in (1, 2) for j in ("Pre-test", "Post-test")) + '</tr>')
+    isi.append('<h2 class="halaman-baru">Lembar rekap skor pre-test & post-test</h2>'
+               '<p class="kecil">Diisi setelah menilai lembar jawaban siswa. Skor tiap soal 0–6, total per tes 12. '
                'Nilai = total skor ÷ 12 × 100. N-gain = (nilai post − nilai pre) ÷ (100 − nilai pre); '
                '≥ 0,7 tinggi, 0,3–0,7 sedang, &lt; 0,3 rendah.</p>'
-               '<table><tr><th>Kelompok</th><th>Kode siswa</th><th>Pertemuan</th><th>Tes</th><th class="c">Soal 1</th>'
+               '<table><tr><th style="width:16%">Kode siswa</th><th>Pertemuan</th><th>Tes</th><th class="c">Soal 1</th>'
                '<th class="c">Soal 2</th><th class="c">Total<br>(0–12)</th><th class="c">Nilai<br>(0–100)</th>'
                f'<th class="c">N-gain</th></tr>{baris}</table>')
     return halaman("Rubrik Penilaian Tes Mathematical Literacy", "".join(isi))
