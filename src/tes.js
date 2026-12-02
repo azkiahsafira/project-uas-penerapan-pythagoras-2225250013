@@ -4,7 +4,8 @@
 // Kuesioner Harian Cognitive Load (instrumen dari dosen pembimbing; rujukan Paas 1992, Paas dkk. 2003, Sweller dkk. 1998,
 // Leppink dkk. 2013, Klepsch dkk. 2017): 10 butir usaha mental skala 1–9 (Paas), diisi di AKHIR Pertemuan 1 dan AKHIR
 // Pertemuan 2. Butir 1–3 extraneous load (EL), 4–6 intrinsic load (IL), 7–10 germane load (GL). Teks butir SAMA PERSIS
-// dengan lembar dosen agar kelompok aplikasi dan kelompok tanpa aplikasi mengisi instrumen yang sama.
+// dengan lembar dosen (kecuali kata "guru" di butir 1 & 3 diganti netral) agar kelompok aplikasi dan tanpa aplikasi
+// mengisi instrumen yang sama.
 export const SKALA_PAAS = [
   'Sangat rendah',
   'Sangat rendah hingga rendah',
@@ -24,9 +25,9 @@ export const BAGIAN_KUESIONER = {
 }
 
 export const KUESIONER_HARIAN = [
-  { id: 'b1', dimensi: 'EL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk memahami maksud penjelasan dan petunjuk dari guru hari ini?' },
+  { id: 'b1', dimensi: 'EL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk memahami maksud penjelasan dan petunjuk yang diberikan hari ini?' },
   { id: 'b2', dimensi: 'EL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk memahami tampilan media atau lembar kerja yang digunakan hari ini?' },
-  { id: 'b3', dimensi: 'EL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk mencari dan mencocokkan informasi dari penjelasan guru, papan tulis, dan lembar kerja hari ini?' },
+  { id: 'b3', dimensi: 'EL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk mencari dan mencocokkan informasi dari penjelasan, papan tulis, dan lembar kerja hari ini?' },
   { id: 'b4', dimensi: 'IL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk memahami materi matematika yang dipelajari hari ini?' },
   { id: 'b5', dimensi: 'IL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk menyelesaikan soal-soal matematika hari ini?' },
   { id: 'b6', dimensi: 'IL', teks: 'Seberapa besar usaha berpikir yang kamu keluarkan untuk memahami hubungan antara konsep, rumus, dan langkah penyelesaian yang dipelajari hari ini?' },

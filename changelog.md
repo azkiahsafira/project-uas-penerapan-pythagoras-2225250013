@@ -2,6 +2,11 @@
 
 Format: tanggal · versi · perubahan utama. Rincian lengkap ada di riwayat commit GitHub.
 
+## [3.6] · 2 Desember 2026 — Kuesioner Cognitive Load tanpa kata "guru"
+- Butir 1 & 3 Kuesioner Harian Cognitive Load dinetralkan (di aplikasi dan lembar cetak): "petunjuk dari guru" menjadi
+  "petunjuk yang diberikan hari ini", dan "penjelasan guru, papan tulis, ..." menjadi "penjelasan, papan tulis, ...".
+  Dimensi, skala 1–9, dan butir lain tidak berubah. Versi cache PWA `pythagoras-v19`.
+
 ## [3.5] · 2 Desember 2026 — PDF cetak murni untuk pembelajaran tanpa aplikasi
 - Semua PDF cetak (pre-test/post-test, kuesioner, LKPD, latihan, kunci, rubrik, modul ajar, petunjuk) kini khusus untuk
   siswa yang belajar dengan kertas: pilihan kelompok "dengan/tanpa aplikasi" dan semua rujukan ke aplikasi atau folder
